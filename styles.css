@@ -198,7 +198,7 @@ svg { display: block; }
 
 .main-nav a:hover { color: var(--text); background: var(--bg-tint); }
 
-@media (max-width: 1060px) {
+@media (max-width: 1140px) {
   .main-nav { display: none; }
 }
 
@@ -235,13 +235,20 @@ svg { display: block; }
   color: var(--on-accent);
 }
 
-@media (max-width: 1060px) {
+@media (max-width: 1140px) {
   .lang-switch { margin-left: auto; }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .header-inner .header-cta { display: none; }
-  .header-inner { gap: 12px; }
+  .header-inner { gap: 10px; }
+  /* DE | EN | RU: kompakter, Ziele bleiben 44x44 px */
+  .lang-switch { padding: 2px; }
+  .lang-switch a { min-width: 44px; padding: 0 8px; letter-spacing: 0.02em; }
+}
+
+@media (max-width: 380px) {
+  .brand-sub { display: none; }
 }
 
 /* ---------- Buttons ---------- */
@@ -1335,3 +1342,6 @@ svg { display: block; }
   color: var(--muted);
   font-size: 1rem;
 }
+
+/* EN: kurze Wörter, automatische Silbentrennung wirkt hier störend */
+html[lang="en"] body * { hyphens: manual; -webkit-hyphens: manual; }
