@@ -1,4 +1,4 @@
-/* Premium-Site – Artur, KI-Systeme für Unternehmen
+/* Premium-Site – Tikoro, KI-Systeme für Unternehmen
    Palette: Tiefes Tinten-Blau (Graphit-Navy) + warmes Papier + ein Messing-Akzent.
    Keine externen Ressourcen. Systemschriften. */
 
@@ -73,11 +73,11 @@ a { color: inherit; }
 }
 
 /* ---------- Header (nicht sticky) ---------- */
-.site-header { position: relative; background: var(--ink); color: var(--on-dark); border-bottom: 1px solid var(--ink-line); }
+.site-header { position: relative; background: linear-gradient(180deg, var(--ink-2) 0%, var(--ink) 100%); color: var(--on-dark); border-bottom: 1px solid rgba(255,255,255,.07); box-shadow: 0 12px 32px -20px rgba(0,0,0,.7); }
 .header-inner { display: flex; align-items: center; gap: 24px; min-height: 84px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; min-height: 48px; margin-right: auto; }
-.brand-mark { width: 42px; height: 42px; flex: none; }
-.brand-text { display: flex; flex-direction: column; line-height: 1.15; font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
+.brand-mark { width: 44px; height: 44px; flex: none; display: block; filter: drop-shadow(0 4px 12px rgba(0,0,0,.35)); }
+.brand-text { display: flex; flex-direction: column; gap: 2px; line-height: 1.1; font-weight: 800; font-size: 22px; letter-spacing: -.015em; }
 .brand-sub { font-weight: 500; font-size: 16px; color: var(--on-dark-muted); letter-spacing: 0; }
 .main-nav { display: flex; gap: 4px; }
 .main-nav a {
@@ -85,13 +85,13 @@ a { color: inherit; }
   text-decoration: none; color: var(--on-dark-muted); font-size: 16px; font-weight: 500; border-radius: 10px;
 }
 .main-nav a:hover { color: var(--on-dark); background: rgba(255,255,255,.06); }
-.lang-switch { display: inline-flex; border: 1px solid var(--ink-line); border-radius: 999px; padding: 3px; }
+.lang-switch { display: inline-flex; gap: 2px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 3px; }
 .lang-switch a {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 46px; min-height: 44px; padding: 0 8px; border-radius: 999px;
   font-size: 16px; font-weight: 700; letter-spacing: .04em; text-decoration: none; color: var(--on-dark-muted);
 }
-.lang-switch a[aria-current="page"] { background: var(--on-dark); color: var(--ink); }
+.lang-switch a[aria-current="page"] { background: rgba(200,161,90,.16); color: #F1DFB8; box-shadow: inset 0 0 0 1px rgba(200,161,90,.55); }
 .lang-switch a:not([aria-current]):hover { color: var(--on-dark); }
 
 /* ---------- Buttons ---------- */
@@ -399,6 +399,7 @@ select:focus, input:focus, textarea:focus { outline: 3px solid var(--brass); out
 
 /* ---------- Footer ---------- */
 .site-footer { background: #0A1320; color: var(--on-dark-muted); padding: 56px 0 40px; font-size: 16px; }
+.footer-legend { margin-top: 12px; font-style: italic; color: var(--on-dark-muted); }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
 .site-footer .brand { margin: 0 0 12px; color: var(--on-dark); }
 .site-footer h2 { font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--on-dark); margin: 0 0 8px; font-weight: 700; }
@@ -460,8 +461,9 @@ select:focus, input:focus, textarea:focus { outline: 3px solid var(--brass); out
   .container { padding: 0 20px; }
   .header-inner { min-height: 76px; gap: 12px; }
   .header-cta { display: none; }
-  .brand-mark { width: 38px; height: 38px; }
-  .brand-text { font-size: 18px; }
+  .brand { gap: 10px; }
+  .brand-mark { width: 40px; height: 40px; }
+  .brand-text { font-size: 20px; }
   .lang-switch a { min-width: 44px; padding: 0 4px; }
   .hero-desc { font-size: 18px; }
   .cta-row .btn { width: 100%; }
