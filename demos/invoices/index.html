@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- BRAND: the name "Tikoro" appears in the header blocks marked BRAND, in aria-labels next to them and in doc_title strings (index only). -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n-doctitle="doc_title">Invoice automation — demo</title>
+<meta name="description" content="Demo of an invoice automation pipeline: extraction, validation and CSV export, with fictional invoices.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/tikoro.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-banner" role="note" data-i18n="banner">Demo — fictional business, no real customer data</div>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <!-- BRAND -->
+    <a class="brand" href="../index.html" aria-label="Tikoro demos — overview">
+      <img src="../assets/tikoro.svg" alt="" width="40" height="40">
+      <span class="brand-text">Tikoro<span class="brand-sub" data-i18n="brand_sub">AI automation demos</span></span>
+    </a>
+    <!-- /BRAND -->
+    <a class="top-link" href="../index.html" data-i18n="all_demos">← All demos</a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="page-head">
+    <p class="eyebrow" data-i18n="eyebrow">Demo 2 · Back office</p>
+    <h1 data-i18n="h1">Invoice automation</h1>
+    <p class="lead" data-i18n="lead">Supplier invoices arrive as PDFs. The pipeline reads them, extracts the fields, checks the numbers and hands a clean export to the accountant. Pick one of the three sample files.</p>
+  </div>
+
+  <ol class="pipeline" id="pipeline" aria-label="Pipeline">
+    <li data-stage="1"><span class="num">1</span><span class="pl-text"><strong data-i18n="st1">Inbox / upload</strong><span data-i18n="st1d">PDF arrives</span></span></li>
+    <li data-stage="2"><span class="num">2</span><span class="pl-text"><strong data-i18n="st2">AI extraction</strong><span data-i18n="st2d">OCR + language model</span></span></li>
+    <li data-stage="3"><span class="num">3</span><span class="pl-text"><strong data-i18n="st3">Validation</strong><span data-i18n="st3d">Sums, VAT, duplicates</span></span></li>
+    <li data-stage="4"><span class="num">4</span><span class="pl-text"><strong data-i18n="st4">Export</strong><span data-i18n="st4d">CSV → accountant</span></span></li>
+  </ol>
+
+  <section class="block" aria-labelledby="files-h">
+    <h2 id="files-h" data-i18n="files_h">1 · Choose a sample invoice</h2>
+    <div class="files" id="files" role="group" data-i18n-aria="files_h"></div>
+    <p class="note" data-i18n="files_note">Built-in sample files — nothing is uploaded. In production, invoices come from an e-mail inbox or a shared folder.</p>
+  </section>
+
+  <section class="work" aria-label="Processing">
+    <div class="doc-wrap">
+      <h2 data-i18n="doc_h">Document</h2>
+      <div class="doc" id="doc" aria-live="off">
+        <div class="doc-empty" data-i18n="doc_empty">Choose a sample invoice above to start.</div>
+      </div>
+    </div>
+    <div class="result-wrap">
+      <h2 data-i18n="res_h">2 · Extracted data</h2>
+      <p class="status-line" id="status" role="status" aria-live="polite"></p>
+      <div class="table-scroll">
+        <table class="fields" id="fields">
+          <caption class="sr" data-i18n="res_h">Extracted data</caption>
+          <thead><tr><th scope="col" data-i18n="col_field">Field</th><th scope="col" data-i18n="col_value">Value</th><th scope="col" data-i18n="col_conf">Confidence</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <h2 class="mt" data-i18n="chk_h">3 · Validation</h2>
+      <ul class="checks" id="checks"></ul>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="batch-h">
+    <h2 id="batch-h" data-i18n="batch_h">4 · Batch &amp; export</h2>
+    <div class="table-scroll">
+      <table class="batch" id="batch">
+        <thead><tr>
+          <th scope="col" data-i18n="b_supplier">Supplier</th><th scope="col" data-i18n="b_no">Invoice no.</th>
+          <th scope="col" data-i18n="b_date">Date</th><th scope="col" class="num-col" data-i18n="b_gross">Gross</th><th scope="col" data-i18n="b_status">Status</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="csv" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        <span data-i18n="btn_csv">Download CSV</span>
+      </button>
+      <button type="button" class="btn btn-brass" id="send" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m10 13 2 2 4-4"/></svg>
+        <span data-i18n="btn_send">Send to accountant folder</span>
+      </button>
+      <button type="button" class="btn btn-ghost" id="reset" data-i18n="btn_reset">Reset demo</button>
+    </div>
+    <div class="folder" id="folder" hidden>
+      <p class="folder-path"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span id="folder-path"></span></p>
+      <ul id="folder-list"></ul>
+      <p class="folder-msg" id="folder-msg" role="status"></p>
+    </div>
+  </section>
+
+  <section class="block prod" aria-labelledby="prod-h">
+    <h2 id="prod-h" data-i18n="prod_h">How it works in production</h2>
+    <ol class="prod-steps">
+      <li><strong data-i18n="p1h">Inbox</strong><span data-i18n="p1">Suppliers keep sending invoices to a dedicated e-mail address (e.g. invoices@…). An n8n or Make workflow picks up every PDF attachment.</span></li>
+      <li><strong data-i18n="p2h">OCR + LLM</strong><span data-i18n="p2">OCR turns scans into text; a language model extracts supplier, dates, amounts, VAT and IBAN into a fixed schema, with a confidence score per field.</span></li>
+      <li><strong data-i18n="p3h">Rules</strong><span data-i18n="p3">Plain code — not the AI — checks sums, VAT rates, duplicates and IBAN changes. Anything unusual goes to a person for approval.</span></li>
+      <li><strong data-i18n="p4h">Google Drive</strong><span data-i18n="p4">The PDF is renamed consistently (date_supplier_number) and filed in a monthly folder; a sheet keeps the log.</span></li>
+      <li><strong data-i18n="p5h">DATEV export</strong><span data-i18n="p5">At month end a CSV in the format your tax advisor’s software imports (e.g. DATEV) lands in the shared folder. Booking and tax questions stay with your tax advisor.</span></li>
+    </ol>
+  </section>
+
+  <p class="honest-note" data-i18n="honest">Simulated demo: the “extraction” replays prepared results for three fictional invoices. In a real project the same steps run on your own inbox, with OCR and an LLM, and every unusual invoice is checked by a person.</p>
+</main>
+<footer class="container site-foot">
+  <p><span data-i18n="foot">Fictional suppliers, fictional numbers, masked IBANs. No data leaves your browser.</span> · <a href="../index.html" data-i18n="all_demos_short">All demos</a></p>
+</footer>
+<script src="i18n-dict.js"></script>
+<script src="../assets/i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

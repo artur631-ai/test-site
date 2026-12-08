@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- BRAND: the name "Tikoro" appears in the header blocks marked BRAND, in aria-labels next to them and in doc_title strings (index only). -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n-doctitle="doc_title">AI booking assistant — demo</title>
+<meta name="description" content="Scripted demo of an AI booking assistant for a fictional salon.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/tikoro.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-banner" role="note" data-i18n="banner">Demo — fictional business, no real customer data</div>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <!-- BRAND -->
+    <a class="brand" href="../index.html" aria-label="Tikoro demos — overview">
+      <img src="../assets/tikoro.svg" alt="" width="40" height="40">
+      <span class="brand-text">Tikoro<span class="brand-sub" data-i18n="brand_sub">AI automation demos</span></span>
+    </a>
+    <!-- /BRAND -->
+    <a class="top-link" href="../index.html" data-i18n="all_demos">← All demos</a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="page-head">
+    <p class="eyebrow" data-i18n="eyebrow">Demo 1 · Customer messaging</p>
+    <h1 data-i18n="h1">AI booking assistant</h1>
+    <p class="lead" data-i18n="lead">A chat assistant for “Salon Lumi” (fictional) answers prices and opening hours, offers free slots and books the appointment. On the right you see what the salon owner gets at the same time.</p>
+  </div>
+
+  <div class="toolbar">
+    <button type="button" class="btn btn-primary" id="restart">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      <span data-i18n="restart">Restart demo</span>
+    </button>
+    <p class="toolbar-hint" data-i18n="hint">Try the buttons or type, e.g. “how much is a haircut?”, “opening hours”, “I want to talk to a person”.</p>
+  </div>
+
+  <div class="layout">
+    <section class="phone" aria-labelledby="chat-title">
+      <div class="chat-head">
+        <div class="avatar" aria-hidden="true">L</div>
+        <div class="chat-head-text">
+          <h2 id="chat-title" class="chat-name">Salon Lumi</h2>
+          <p class="chat-status"><span class="dot" aria-hidden="true"></span><span data-i18n="chat_status">AI assistant · online</span></p>
+        </div>
+      </div>
+      <div class="chat-body" id="chat" role="log" aria-live="polite" aria-relevant="additions" data-i18n-aria="chat_aria" aria-label="Chat with Salon Lumi"></div>
+      <form class="chat-input" id="chat-form" autocomplete="off">
+        <label for="msg" class="sr" data-i18n="input_label">Your message</label>
+        <input id="msg" name="msg" type="text" maxlength="200" data-i18n-ph="ph_default" placeholder="Type a message…">
+        <button type="submit" class="send" data-i18n-aria="send" aria-label="Send">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg>
+        </button>
+      </form>
+    </section>
+
+    <section class="owner" aria-labelledby="owner-title">
+      <h2 id="owner-title" data-i18n="owner_title">What the owner sees</h2>
+      <p class="owner-sub" data-i18n="owner_sub">Notifications and the mini-CRM update live while the customer chats.</p>
+
+      <h3 class="panel-h" data-i18n="notif_title">Notifications</h3>
+      <ul class="notifs" id="notifs" aria-live="polite"></ul>
+
+      <h3 class="panel-h" data-i18n="crm_title">Mini-CRM · requests today</h3>
+      <ul class="crm" id="crm"></ul>
+    </section>
+  </div>
+
+  <p class="honest-note" data-i18n="honest">Scripted demo. In a real project the assistant runs on WhatsApp Business API with an LLM and your real calendar.</p>
+</main>
+<footer class="container site-foot">
+  <p><span data-i18n="foot">Fictional salon, fictional data. Nothing you type leaves your browser.</span> · <a href="../index.html" data-i18n="all_demos_short">All demos</a></p>
+</footer>
+<script src="i18n-dict.js"></script>
+<script src="../assets/i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- BRAND: the name "Tikoro" appears in the header blocks marked BRAND, in aria-labels next to them and in doc_title strings (index only). -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n-doctitle="doc_title">Mini CRM &amp; dashboard — demo</title>
+<meta name="description" content="Demo of a mini CRM with a lead kanban, KPIs and a weekly chart, using fictional leads.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/tikoro.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-banner" role="note" data-i18n="banner">Demo — fictional business, no real customer data</div>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <!-- BRAND -->
+    <a class="brand" href="../index.html" aria-label="Tikoro demos — overview">
+      <img src="../assets/tikoro.svg" alt="" width="40" height="40">
+      <span class="brand-text">Tikoro<span class="brand-sub" data-i18n="brand_sub">AI automation demos</span></span>
+    </a>
+    <!-- /BRAND -->
+    <a class="top-link" href="../index.html" data-i18n="all_demos">← All demos</a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="page-head">
+    <p class="eyebrow" data-i18n="eyebrow">Demo 3 · Sales</p>
+    <h1 data-i18n="h1">Mini CRM &amp; dashboard</h1>
+    <p class="lead" data-i18n="lead">Leads of “Brightfix Repairs” (fictional) in one board: drag cards between stages or use the arrow buttons. KPIs and the chart update instantly. Changes are saved in this browser only.</p>
+  </div>
+
+  <section class="kpis" aria-label="KPIs" id="kpis"></section>
+
+  <section class="chart-card card" aria-labelledby="chart-h">
+    <div class="chart-head">
+      <h2 id="chart-h" data-i18n="chart_h">New leads per week</h2>
+      <p class="chart-sub" data-i18n="chart_sub">Last 8 weeks · hover or focus a bar for details</p>
+    </div>
+    <div class="chart-wrap" id="chart"></div>
+    <details class="chart-table">
+      <summary data-i18n="chart_table">Show as table</summary>
+      <div id="chart-table"></div>
+    </details>
+  </section>
+
+  <section class="board-section" aria-labelledby="board-h">
+    <div class="board-head">
+      <h2 id="board-h" data-i18n="board_h">Pipeline</h2>
+      <div class="filters" role="search">
+        <label class="field">
+          <span data-i18n="f_search">Search</span>
+          <input type="search" id="q" data-i18n-ph="f_search_ph" placeholder="Name, company…">
+        </label>
+        <label class="field">
+          <span data-i18n="f_source">Source</span>
+          <select id="src"></select>
+        </label>
+        <button type="button" class="btn btn-primary" id="add" data-i18n="add">+ New lead</button>
+        <button type="button" class="btn btn-ghost" id="reset" data-i18n="reset">Reset demo data</button>
+      </div>
+    </div>
+    <p class="filter-info" id="filter-info" role="status" aria-live="polite"></p>
+    <div class="board" id="board"></div>
+  </section>
+
+  <p class="honest-note" data-i18n="honest">Demo with 18 fictional leads stored in your browser (localStorage). In a real project the board is connected to your website form, WhatsApp and e-mail, and to a CRM such as Pipedrive, HubSpot or a Google Sheet.</p>
+</main>
+<footer class="container site-foot">
+  <p><span data-i18n="foot">Fictional company, fictional leads. Nothing is sent anywhere.</span> · <a href="../index.html" data-i18n="all_demos_short">All demos</a></p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <form method="dialog" id="dlg-form">
+    <div class="dlg-head">
+      <h2 id="dlg-title"></h2>
+      <button type="submit" value="cancel" class="icon-btn" data-i18n-aria="close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="dlg-body" id="dlg-body"></div>
+    <div class="dlg-actions">
+      <button type="submit" value="cancel" class="btn btn-ghost" data-i18n="cancel">Cancel</button>
+      <button type="submit" value="save" class="btn btn-primary" id="dlg-save" data-i18n="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="i18n-dict.js"></script>
+<script src="../assets/i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
