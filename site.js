@@ -1,0 +1,91 @@
+/* NanoIT – kleine Helfer, ohne Cookies, ohne externe Dienste.
+   1) Analyse-Vorbereitung: window.nanoTrack(event, data) schreibt nur in window.dataLayer
+      (Format von Google Tag Manager). Es wird NICHTS gesendet, solange kein Tag-Manager
+      eingebunden ist. Einbindung von GTM/GA4/Google Ads erst nach Freigabe durch Artur
+      und mit Cookie-Einwilligung (TTDSG/DSGVO) – dann hier unten im Block ANALYTICS.
+   2) UTM: utm_source/medium/campaign/term/content und gclid aus der Adresse werden
+      an die Telegram-Nachricht angehängt und an die Sprachlinks weitergegeben.
+      Keine Speicherung im Browser.
+   3) Sanftes Einblenden beim Scrollen, Rechner. */
+(function () {
+  "use strict";
+  var d = document, root = d.documentElement;
+  var lang = (root.lang || "de").slice(0, 2);
+
+  /* ---------- 1) Analyse-Vorbereitung ---------- */
+  window.dataLayer = window.dataLayer || [];
+  window.nanoTrack = function (event, data) {
+    var o = { event: event, page_lang: lang };
+    if (data) for (var k in data) if (Object.prototype.hasOwnProperty.call(data, k)) o[k] = data[k];
+    window.dataLayer.push(o);
+  };
+  /* ANALYTICS: hier später GTM-Snippet laden (nur nach Einwilligung). */
+
+  /* ---------- 2) UTM ---------- */
+  var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"];
+  var params = {};
+  try {
+    var sp = new URLSearchParams(location.search);
+    KEYS.forEach(function (k) { var v = sp.get(k); if (v) params[k] = v.slice(0, 80); });
+  } catch (e) { /* alter Browser */ }
+  var hasUtm = Object.keys(params).length > 0;
+  if (hasUtm) window.nanoTrack("landing_utm", params);
+
+  function utmTag() {
+    var p = [];
+    if (params.utm_source || params.utm_medium) p.push((params.utm_source || "?") + "/" + (params.utm_medium || "?"));
+    if (params.utm_campaign) p.push(params.utm_campaign);
+    if (params.utm_term) p.push(params.utm_term);
+    if (params.gclid) p.push("gclid");
+    return p.join(" · ");
+  }
+
+  d.querySelectorAll("a[data-tg]").forEach(function (a) {
+    if (hasUtm) {
+      try {
+        var u = new URL(a.href);
+        var text = u.searchParams.get("text") || "";
+        text = text.replace(/\]\s*$/, " · " + utmTag() + "]");
+        u.searchParams.set("text", text);
+        a.href = u.toString();
+      } catch (e) { /* ignorieren */ }
+    }
+    a.addEventListener("click", function () { window.nanoTrack("cta_telegram", { cta_position: a.getAttribute("data-tg") || "" }); });
+  });
+  if (hasUtm) {
+    var qs = "?" + Object.keys(params).map(function (k) { return k + "=" + encodeURIComponent(params[k]); }).join("&");
+    d.querySelectorAll(".lang-switch a").forEach(function (a) { a.href = a.href.split("?")[0].split("#")[0] + qs; });
+  }
+  d.querySelectorAll("a[data-demo]").forEach(function (a) {
+    a.addEventListener("click", function () { window.nanoTrack("demo_open", { demo: a.getAttribute("data-demo") }); });
+  });
+
+  /* ---------- 3) Einblenden beim Scrollen ---------- */
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var items = d.querySelectorAll(".reveal");
+  if (!reduce && "IntersectionObserver" in window) {
+    root.classList.add("js-reveal");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  /* Rechner */
+  var calc = d.getElementById("calc");
+  if (calc) {
+    var h = calc.querySelector("#calc-h"), r = calc.querySelector("#calc-r");
+    var oh = calc.querySelector("#calc-h-out"), or = calc.querySelector("#calc-r-out"), out = calc.querySelector("#calc-out");
+    var loc = { de: "de-DE", en: "en-IE", uk: "uk-UA" }[lang] || "de-DE";
+    var fmt = function (n) { return new Intl.NumberFormat(loc, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n); };
+    var upd = function () {
+      oh.textContent = h.value + " " + (calc.getAttribute("data-h-unit") || "h");
+      or.textContent = fmt(+r.value);
+      out.textContent = fmt(h.value * r.value * 46);
+    };
+    h.addEventListener("input", upd); r.addEventListener("input", upd);
+    upd();
+  }
+})();

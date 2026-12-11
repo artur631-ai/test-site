@@ -8,6 +8,7 @@
   var listeners = [];
   var lang = 'en';
   try { var saved = localStorage.getItem(KEY); if (LANGS.indexOf(saved) >= 0) lang = saved; } catch (e) { /* storage unavailable */ }
+  try { var q = new URLSearchParams(location.search).get('lang'); if (LANGS.indexOf(q) >= 0) { lang = q; try { localStorage.setItem(KEY, q); } catch (e2) { /* ignore */ } } } catch (e) { /* old browser */ }
 
   function t(key, vars) {
     var d = window.DICT || {};
