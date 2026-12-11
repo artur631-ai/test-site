@@ -46,8 +46,7 @@
         var u = new URL(a.href);
         var text = u.searchParams.get("text") || "";
         text = text.replace(/\]\s*$/, " · " + utmTag() + "]");
-        u.searchParams.set("text", text);
-        a.href = u.toString();
+        a.href = u.origin + u.pathname + "?text=" + encodeURIComponent(text);
       } catch (e) { /* ignorieren */ }
     }
     a.addEventListener("click", function () { window.nanoTrack("cta_telegram", { cta_position: a.getAttribute("data-tg") || "" }); });
