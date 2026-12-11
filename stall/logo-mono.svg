@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 112" role="img" aria-labelledby="t">
-  <title id="t">Gerhard White GmbH</title>
+  <title id="t">Gerhard Weitz GmbH</title>
   <!-- Einfarbig (z. B. zum Sticken auf Arbeitskleidung). Farbe: alle "#1f4228" ersetzen, z. B. durch #000 oder #fff. -->
-  <!-- Firmenname: bei Änderung in ALLEN Dateien "Gerhard White" suchen und ersetzen -->
+  <!-- Firmenname: bei Änderung in ALLEN Dateien "Gerhard Weitz" suchen und ersetzen -->
   <defs>
     <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="112">
       <rect width="100" height="112" fill="#fff"/>
@@ -13,6 +13,6 @@
     </mask>
   </defs>
   <path d="M50 4 92 17v39c0 26-18 43-42 52C26 99 8 82 8 56V17Z" fill="#1f4228" mask="url(#m)"/>
-  <text x="114" y="58" font-family="system-ui, 'Segoe UI', Roboto, Arial, sans-serif" font-size="40" font-weight="800" fill="#1f4228" textLength="278" lengthAdjust="spacingAndGlyphs">Gerhard White</text>
+  <text x="114" y="58" font-family="system-ui, 'Segoe UI', Roboto, Arial, sans-serif" font-size="40" font-weight="800" fill="#1f4228" textLength="278" lengthAdjust="spacingAndGlyphs">Gerhard Weitz</text>
   <text x="115" y="91" font-family="system-ui, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f4228" letter-spacing="1" textLength="276" lengthAdjust="spacingAndGlyphs">GmbH · FUTTERTISCH · STALL</text>
 </svg>
