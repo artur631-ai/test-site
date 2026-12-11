@@ -256,3 +256,52 @@ p { margin: 0 0 1em; }
 .legal h2 { font-size: 24px; margin-top: 1.6em; }
 .placeholder { background: var(--warn-bg); padding: 0 4px; border-radius: 4px; }
 .notice { background: var(--warn-bg); border: 1px solid #e6d58a; border-radius: 10px; padding: 14px 16px; margin: 0 0 24px; }
+
+/* ---------- Sprach-Assistentin "Jetzt anrufen" (voice.js) ---------- */
+.btn-voice { border-color: var(--green-700); }
+.btn-voice.is-active { background: var(--green-100); }
+.voice-note { font-size: 16px; }
+.final-cta .btn-voice { background: transparent; color: #fff; border-color: #cfe3cf; }
+.final-cta .btn-voice:hover, .final-cta .btn-voice.is-active { background: rgba(255,255,255,.12); color: #fff; }
+.final-cta .voice-note { color: #d9e6d6; }
+@media (max-width: 560px) { .final-cta .cta-row .btn { width: 100%; } }
+@media (max-width: 760px) {
+  .sticky-cta .btn { flex: 1 1 0; min-width: 0; padding: 10px 6px; font-size: 16px; gap: 6px; min-height: 54px; }
+  .header-voice { display: none; }
+  .sticky-cta .btn svg { width: 20px; height: 20px; flex-basis: 20px; }
+}
+
+.voice-panel {
+  position: fixed; z-index: 80; left: 50%; bottom: 20px; transform: translateX(-50%);
+  width: min(560px, calc(100% - 24px));
+  background: var(--paper); color: var(--text);
+  border: 2px solid var(--green-700); border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.22);
+}
+.voice-panel[hidden] { display: none; }
+@media (max-width: 760px) {
+  .voice-panel { bottom: 0; width: 100%; border-radius: 16px 16px 0 0; border-width: 2px 0 0;
+                 padding-bottom: env(safe-area-inset-bottom); }
+}
+.voice-panel-inner { display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
+.voice-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.voice-status { font-size: 20px; color: var(--green-900); }
+.voice-hint { font-size: 16px; color: var(--muted); }
+.voice-dot { flex: 0 0 18px; width: 18px; height: 18px; border-radius: 50%; background: #c9a227; }
+.voice-panel[data-state="listening"] .voice-dot { background: var(--green-600); animation: voice-pulse 1.4s ease-in-out infinite; }
+.voice-panel[data-state="speaking"] .voice-dot { background: #2f7fd0; animation: voice-pulse .7s ease-in-out infinite; }
+.voice-panel[data-state="connecting"] .voice-dot { animation: voice-pulse 1s ease-in-out infinite; }
+.voice-panel[data-state="ended"] .voice-dot { background: #8a8a80; }
+.voice-panel[data-state="error"] .voice-dot { background: #b3261e; }
+@keyframes voice-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .voice-dot { animation: none !important; } }
+.voice-hangup { flex: 0 0 auto; background: #b3261e; color: #fff; min-height: 56px; padding: 10px 18px; box-shadow: 0 2px 0 #6e1712; }
+.voice-hangup:hover { background: #8f1d17; color: #fff; }
+.voice-panel[data-state="ended"] .voice-hangup, .voice-panel[data-state="error"] .voice-hangup { background: var(--green-700); box-shadow: 0 2px 0 var(--green-900); }
+.voice-panel[data-state="ended"] .voice-hangup svg, .voice-panel[data-state="error"] .voice-hangup svg { display: none; }
+.header-cta { display: flex; gap: 10px; align-items: center; }
+@media (max-width: 760px) {
+  .voice-panel-inner { flex-wrap: wrap; gap: 10px 12px; padding: 14px 16px 16px; }
+  .voice-text { flex-basis: calc(100% - 40px); }
+  .voice-hangup { flex: 1 1 100%; }
+}

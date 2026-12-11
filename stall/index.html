@@ -74,6 +74,10 @@
       <img src="logo.svg" alt="Gerhard Weitz GmbH" width="400" height="112">
     </a>
     <div class="header-cta">
+      <button type="button" class="btn btn-secondary btn-voice header-voice" data-voice aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
+        Jetzt anrufen
+      </button>
       <a class="btn btn-primary" data-link="tg" href="https://t.me/evahelll?text=Guten%20Tag%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Sanierung%20meines%20Futtertisches." target="_blank" rel="noopener">Fotos schicken</a>
     </div>
   </div>
@@ -94,9 +98,15 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 3.6 2.9 10.7c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.3ZM9.6 14.2l-.4 4-1.4-4.6 10.6-6.7-8.8 7.3Z"/></svg>
             Fotos schicken – Einschätzung bekommen
           </a>
+          <!-- SPRACH-ASSISTENTIN: Knopf startet Gespräch mit "Eva" im Browser (voice.js) -->
+          <button type="button" class="btn btn-secondary btn-big btn-voice" data-voice aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
+            Jetzt anrufen
+          </button>
         </div>
         <!-- TODO bestätigen: "Antwort meist am selben Tag" -->
         <p class="cta-note">3 Fotos vom Futtertisch genügen. Antwort meist am selben Tag, per Telegram-Chat.</p>
+        <p class="cta-note voice-note">Sprechen Sie direkt im Browser mit unserer digitalen Assistentin. Mikrofon erlauben – fertig.</p>
         <ul class="trust-list">
           <!-- TODO bestätigen: Besichtigung kostenlos -->
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2f6b3b"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Besichtigung vor Ort kostenlos</li>
@@ -438,7 +448,7 @@
   </section>
 
   <!-- ===== 10. LETZTER AUFRUF ===== -->
-  <!-- WhatsApp/Anrufen-Knöpfe bewusst entfernt: ein Ziel pro Seite. Bei echter Nummer ggf. wieder ergänzen (data-link="wa" / "tel", siehe app.js). -->
+  <!-- WhatsApp/Telefonnummer-Knöpfe bewusst entfernt. "Jetzt anrufen" = Sprach-Assistentin im Browser (voice.js, ElevenLabs), keine Telefonnummer nötig. -->
   <section class="section-dark final-cta" aria-labelledby="final-h">
     <div class="container">
       <h2 id="final-h">Schicken Sie 3 Fotos vom Futtertisch</h2>
@@ -448,9 +458,14 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 3.6 2.9 10.7c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.3ZM9.6 14.2l-.4 4-1.4-4.6 10.6-6.7-8.8 7.3Z"/></svg>
           Fotos schicken – Einschätzung bekommen
         </a>
+        <button type="button" class="btn btn-secondary btn-big btn-voice" data-voice aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
+          Jetzt anrufen
+        </button>
       </div>
       <!-- TODO bestätigen: "Antwort meist am selben Tag" -->
       <p class="cta-note">Antwort meist am selben Tag, per Telegram-Chat.</p>
+      <p class="cta-note voice-note">Sprechen Sie direkt im Browser mit unserer digitalen Assistentin. Mikrofon erlauben – fertig.</p>
     </div>
   </section>
 </main>
@@ -473,11 +488,13 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 3.6 2.9 10.7c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.3ZM9.6 14.2l-.4 4-1.4-4.6 10.6-6.7-8.8 7.3Z"/></svg>
     Fotos schicken
   </a>
-  <a class="btn btn-ghost" data-link="tel" data-hide-soon href="#" aria-label="Anrufen">
+  <button type="button" class="btn btn-secondary btn-voice" data-voice aria-pressed="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
-  </a>
+    Jetzt anrufen
+  </button>
 </div>
 
 <script src="app.js"></script>
+<script src="voice.js"></script>
 </body>
 </html>
