@@ -88,3 +88,80 @@
     upd();
   }
 })();
+
+/* ---------- Demo im Fenster + schwebender Knopf ---------- */
+(function () {
+  var d = document, root = d.documentElement;
+  var modal = d.querySelector(".demo-modal");
+  var frame = modal && modal.querySelector(".demo-frame");
+  var titleEl = modal && modal.querySelector(".demo-modal-title");
+  var closeBtn = modal && modal.querySelector(".demo-close");
+  var opener = null, pushed = false, scrollY = 0;
+
+  function openDemo(a) {
+    opener = a; scrollY = window.pageYOffset;
+    var u = new URL(a.href, location.href);
+    u.searchParams.set("embed", "1");
+    /* neues iframe je Öffnen: keine Einträge im Browser-Verlauf durch das iframe */
+    var nf = d.createElement("iframe");
+    nf.className = "demo-frame"; nf.title = frame.title; nf.src = u.pathname + u.search;
+    frame.parentNode.replaceChild(nf, frame); frame = nf;
+    titleEl.textContent = a.getAttribute("data-modal-title") || "";
+    modal.hidden = false; root.classList.add("modal-open");
+    try { history.pushState({ nanoDemo: 1 }, ""); pushed = true; } catch (e) { pushed = false; }
+    closeBtn.focus();
+    updFloat();
+  }
+  function closeDemo(fromPop) {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true; root.classList.remove("modal-open");
+    var ef = d.createElement("iframe");
+    ef.className = "demo-frame"; ef.title = frame.title;
+    frame.parentNode.replaceChild(ef, frame); frame = ef;
+    window.scrollTo(0, scrollY);
+    if (pushed && !fromPop) { pushed = false; history.back(); }
+    pushed = false;
+    if (opener) opener.focus({ preventScroll: true });
+    updFloat();
+  }
+  if (modal) {
+    d.querySelectorAll("a[data-demo]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;
+        e.preventDefault(); openDemo(a);
+      });
+    });
+    closeBtn.addEventListener("click", function () { closeDemo(false); });
+    d.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) closeDemo(false); });
+    window.addEventListener("popstate", function () { if (!modal.hidden) closeDemo(true); });
+    window.addEventListener("message", function (e) { if (e.origin === location.origin && e.data === "nanoit-demo-close") closeDemo(false); });
+  }
+
+  var fl = d.querySelector(".float-tg");
+  var hero = d.querySelector(".hero");
+  var hideZones = [].slice.call(d.querySelectorAll(".final, .site-footer"));
+  var inZone = {};
+  function updFloat() {
+    if (!fl) return;
+    var pastHero = hero ? hero.getBoundingClientRect().bottom < 0 : window.pageYOffset > window.innerHeight;
+    var voiceOpen = !!d.querySelector(".voice-panel:not([hidden])");
+    var zone = Object.keys(inZone).some(function (k) { return inZone[k]; });
+    var show = pastHero && !zone && !voiceOpen && !(modal && !modal.hidden);
+    fl.classList.toggle("show", show);
+    fl.setAttribute("aria-hidden", show ? "false" : "true");
+    fl.tabIndex = show ? 0 : -1;
+  }
+  if (fl) {
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { inZone[hideZones.indexOf(e.target)] = e.isIntersecting; });
+        updFloat();
+      });
+      hideZones.forEach(function (z) { io.observe(z); });
+    }
+    window.addEventListener("scroll", updFloat, { passive: true });
+    window.addEventListener("resize", updFloat);
+    if ("MutationObserver" in window) new MutationObserver(updFloat).observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    updFloat();
+  }
+})();

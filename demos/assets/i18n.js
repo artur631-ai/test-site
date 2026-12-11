@@ -5,10 +5,26 @@
 (function () {
   var KEY = 'nanoit-demo-lang';
   var LANGS = ['en', 'de', 'uk'];
+  /* NanoIT: gemeinsame Texte für Zurück-Knopf und Telegram-CTA (alle Demos) */
+  var SITE = { uk: '/', de: '/de/', en: '/en/' };
+  var SHARED = {
+    uk: { back_site: '← Назад на сайт', cta_h: 'Хочете таке у своєму бізнесі?', cta_p: 'Напишіть, що забирає у вас час. Отримаєте чесну оцінку й фіксовану ціну – безкоштовно.',
+          cta_btn: 'Безкоштовна консультація в Telegram', cta_site: 'Повернутися на сайт', tg: 'Вітаю! Хочу безкоштовну консультацію щодо ШІ-автоматизації. [nanoitstudio.com · UA · demo]' },
+    de: { back_site: '← Zurück zur Website', cta_h: 'So etwas für Ihr Unternehmen?', cta_p: 'Schreiben Sie uns, was Sie Zeit kostet. Sie bekommen eine ehrliche Einschätzung und einen Festpreis – kostenlos.',
+          cta_btn: 'Kostenlose Beratung in Telegram', cta_site: 'Zurück zur Website', tg: 'Guten Tag! Ich möchte eine kostenlose Beratung zu KI-Automatisierung. [nanoitstudio.com · DE · demo]' },
+    en: { back_site: '← Back to website', cta_h: 'Want this in your business?', cta_p: 'Tell us what costs you time. You get an honest assessment and a fixed price – free.',
+          cta_btn: 'Free consultation on Telegram', cta_site: 'Back to website', tg: "Hello! I'd like a free consultation on AI automation. [nanoitstudio.com · EN · demo]" }
+  };
   var listeners = [];
-  var lang = 'en';
+  var lang = 'uk';
   try { var saved = localStorage.getItem(KEY); if (LANGS.indexOf(saved) >= 0) lang = saved; } catch (e) { /* storage unavailable */ }
   try { var q = new URLSearchParams(location.search).get('lang'); if (LANGS.indexOf(q) >= 0) { lang = q; try { localStorage.setItem(KEY, q); } catch (e2) { /* ignore */ } } } catch (e) { /* old browser */ }
+
+  /* ?embed=1: Demo läuft im Fenster auf der Hauptseite – ohne eigene Navigation */
+  try { if (new URLSearchParams(location.search).get('embed') === '1') { document.documentElement.classList.add('embed');
+    /* Esc im Demo schließt das Fenster auf der Hauptseite */
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && window.parent !== window) { try { window.parent.postMessage('nanoit-demo-close', location.origin); } catch (e2) { /* ignore */ } } });
+  } } catch (e) { /* ignore */ }
 
   function t(key, vars) {
     var d = window.DICT || {};
@@ -23,6 +39,9 @@
     root.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
     root.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
     root.querySelectorAll('[data-i18n-title]').forEach(function (el) { el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
+    root.querySelectorAll('[data-shared]').forEach(function (el) { el.textContent = SHARED[lang][el.getAttribute('data-shared')]; });
+    root.querySelectorAll('[data-site-href]').forEach(function (el) { el.setAttribute('href', SITE[lang]); });
+    root.querySelectorAll('[data-tg-cta]').forEach(function (el) { el.setAttribute('href', 'https://t.me/evahelll?text=' + encodeURIComponent(SHARED[lang].tg)); });
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
     var tt = document.querySelector('[data-i18n-doctitle]');

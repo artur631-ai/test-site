@@ -5,7 +5,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var KEY = 'nanoit-demo-crm-v1';
   var STAGES = ['new', 'contacted', 'offer', 'won', 'lost'];
-  var DOTS = { new: '#3C5A85', contacted: '#7F5B1C', offer: '#C8A15A', won: '#2F6B4F', lost: '#8A3A2E' };
+  var DOTS = { new: '#1F7A63', contacted: '#8A6410', offer: '#E2B54E', won: '#2F6B4F', lost: '#8A3A2E' };
   var SOURCES = ['website', 'whatsapp', 'phone', 'referral', 'google'];
   var DAY = 86400000;
 

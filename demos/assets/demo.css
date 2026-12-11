@@ -1,19 +1,19 @@
 /* Shared styles for NanoIT demos (BRAND). No external resources, system fonts only. */
 :root {
-  --ink: #0E1A2B;
-  --ink-2: #13233A;
-  --ink-3: #1C2F4C;
-  --ink-line: #2A3D5C;
+  --ink: #0C2B25;
+  --ink-2: #113A32;
+  --ink-3: #1A4A40;
+  --ink-line: #2A5248;
   --paper: #F6F4EF;
   --surface: #FFFFFF;
   --line: #E2DDD2;
-  --text: #141A22;
-  --muted: #4B5563;
-  --brass: #C8A15A;
-  --brass-soft: #E7D3A8;
-  --brass-ink: #7F5B1C;
-  --on-dark: #EEF1F5;
-  --on-dark-muted: #AEB8C7;
+  --text: #13201D;
+  --muted: #4A5754;
+  --brass: #E2B54E;
+  --brass-soft: #F1DCA5;
+  --brass-ink: #8A6410;
+  --on-dark: #EEF3F0;
+  --on-dark-muted: #B9CBC4;
   --ok: #2F6B4F;
   --ok-bg: #E6F2EB;
   --warn: #8A5A00;
@@ -22,8 +22,8 @@
   --no-bg: #FBE9E6;
   --radius: 18px;
   --radius-sm: 12px;
-  --shadow: 0 1px 2px rgba(14, 26, 43, .05), 0 12px 32px -12px rgba(14, 26, 43, .18);
-  --font: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --shadow: 0 1px 2px rgba(12,43,37, .05), 0 12px 32px -12px rgba(12,43,37, .18);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Roboto, "Noto Sans", Ubuntu, Arial, sans-serif;
   color-scheme: light;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -47,9 +47,8 @@ button, input, select, textarea { font: inherit; font-size: 17px; }
 
 /* Demo disclaimer */
 .demo-banner {
-  background: repeating-linear-gradient(135deg, #E7D3A8 0 14px, #DFC795 14px 28px);
-  color: var(--ink); text-align: center; font-size: 16px; font-weight: 700;
-  letter-spacing: .02em; padding: 10px 16px;
+  background: #08201b; color: var(--brass); text-align: center; font-size: 16px; font-weight: 600;
+  padding: 4px 16px; letter-spacing: .02em;
 }
 
 /* Top bar */
@@ -62,7 +61,7 @@ button, input, select, textarea { font: inherit; font-size: 17px; }
 .top-link {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px;
   text-decoration: none; color: var(--on-dark); font-size: 16px; font-weight: 600;
-  border: 1px solid rgba(238,241,245,.25);
+  border: 1px solid rgba(238,243,240,.25);
 }
 .top-link:hover { border-color: var(--on-dark); }
 .lang-switch { display: inline-flex; gap: 2px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 3px; }
@@ -70,7 +69,7 @@ button, input, select, textarea { font: inherit; font-size: 17px; }
   min-width: 46px; min-height: 44px; padding: 0 8px; border-radius: 999px; border: 0; cursor: pointer;
   background: transparent; color: var(--on-dark-muted); font-size: 16px; font-weight: 700; letter-spacing: .04em;
 }
-.lang-switch button[aria-pressed="true"] { background: rgba(200,161,90,.18); color: #F1DFB8; box-shadow: inset 0 0 0 1px rgba(200,161,90,.6); }
+.lang-switch button[aria-pressed="true"] { background: rgba(226,181,78,.18); color: #F1DFB8; box-shadow: inset 0 0 0 1px rgba(226,181,78,.6); }
 .lang-switch button:hover { color: var(--on-dark); }
 @media (max-width: 520px) {
   .brand-sub { display: none; }
@@ -96,7 +95,7 @@ button, input, select, textarea { font: inherit; font-size: 17px; }
 .btn-primary { background: var(--ink); color: var(--on-dark); }
 .btn-primary:hover { background: var(--ink-3); }
 .btn-brass { background: var(--brass); color: var(--ink); }
-.btn-brass:hover { background: #D4B06B; }
+.btn-brass:hover { background: #D2A23A; }
 .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--line); }
 .btn-ghost:hover { border-color: var(--text); }
 .btn svg { width: 18px; height: 18px; flex: none; }
@@ -111,3 +110,26 @@ button, input, select, textarea { font: inherit; font-size: 17px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* NanoIT: zurück zur Website + Telegram-CTA (wie auf der Hauptseite) */
+.topbar { background: var(--ink); border-bottom: 1px solid rgba(255,255,255,.12); }
+.back-site { min-height: 48px; padding: 0 20px; font-size: 17px; box-shadow: 0 6px 20px rgba(226,181,78,.25); }
+@media (max-width: 520px) {
+  .topbar-inner .top-link { display: none; }
+  .back-site { order: 3; width: 100%; }
+}
+.cta-band { background: var(--ink); color: var(--on-dark); text-align: center; padding: 56px 0; margin-top: 40px; }
+.cta-band h2 { color: #fff; font-size: clamp(26px, 4vw, 38px); margin-bottom: 10px; }
+.cta-band p { color: var(--on-dark-muted); font-size: 18px; max-width: 640px; margin: 0 auto 24px; }
+.cta-band .btn { min-height: 60px; padding: 0 28px; font-size: 18px; }
+.cta-band .btn svg { width: 22px; height: 22px; }
+.cta-band .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.cta-band .btn-outline-light { background: transparent; color: var(--on-dark); border: 2px solid rgba(255,255,255,.45); }
+.cta-band .btn-outline-light:hover { background: rgba(255,255,255,.1); }
+@media (max-width: 520px) { .cta-band .btn { width: 100%; } }
+
+/* Im Fenster der Hauptseite (?embed=1): keine eigene Navigation */
+html.embed .topbar, html.embed .site-foot, html.embed [data-site-href] { display: none !important; }
+html.embed .cta-band { padding: 40px 0; }
+.topbar-inner .top-link { display: none; }
+.site-foot a { display: inline-flex; align-items: center; min-height: 44px; }

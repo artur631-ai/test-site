@@ -14,7 +14,7 @@
   body { background: var(--ink); color: var(--on-dark); }
   .hero { position: relative; overflow: hidden; padding: 64px 0 40px; }
   .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(800px 400px at 85% -10%, rgba(200,161,90,.18), transparent 60%), radial-gradient(600px 400px at -10% 110%, rgba(42,69,112,.5), transparent 60%);
+    background: radial-gradient(800px 400px at 85% -10%, rgba(226,181,78,.18), transparent 60%), radial-gradient(600px 400px at -10% 110%, rgba(26,74,64,.5), transparent 60%);
     -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
   .hero .container { position: relative; }
   .eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); margin: 0 0 18px; }
@@ -25,41 +25,41 @@
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 24px 0 56px; }
   @media (max-width: 980px) { .grid { grid-template-columns: minmax(0, 1fr); max-width: 620px; } }
   .demo-card { display: flex; flex-direction: column; background: var(--ink-2); border: 1px solid var(--ink-line); border-radius: var(--radius); overflow: hidden; transition: transform .2s, border-color .2s, box-shadow .2s; }
-  .demo-card:hover { transform: translateY(-3px); border-color: rgba(200,161,90,.6); box-shadow: 0 24px 50px -24px rgba(0,0,0,.8); }
-  .preview { aspect-ratio: 16 / 10; background: linear-gradient(160deg, #1C2F4C, #13233A); border-bottom: 1px solid var(--ink-line); display: grid; place-items: center; padding: 18px; }
+  .demo-card:hover { transform: translateY(-3px); border-color: rgba(226,181,78,.6); box-shadow: 0 24px 50px -24px rgba(0,0,0,.8); }
+  .preview { aspect-ratio: 16 / 10; background: linear-gradient(160deg, #1A4A40, #113A32); border-bottom: 1px solid var(--ink-line); display: grid; place-items: center; padding: 18px; }
   .preview svg { width: 100%; height: 100%; }
   .demo-body { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .num { font-size: 16px; font-weight: 700; letter-spacing: .12em; color: var(--brass); text-transform: uppercase; margin: 0; }
   .demo-body h2 { font-size: 1.45rem; margin: 0; color: #fff; }
   .demo-body p.desc { color: var(--on-dark-muted); margin: 0; font-size: 17px; }
   .tags { list-style: none; margin: 2px 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .tags li { font-size: 16px; padding: 2px 10px; border-radius: 999px; border: 1px solid rgba(200,161,90,.4); color: var(--brass-soft); }
+  .tags li { font-size: 16px; padding: 2px 10px; border-radius: 999px; border: 1px solid rgba(226,181,78,.4); color: var(--brass-soft); }
   .demo-body .btn { margin-top: auto; align-self: flex-start; min-height: 52px; }
   .btn-brass svg { width: 18px; height: 18px; }
   .info { border-top: 1px solid var(--ink-line); padding: 32px 0 8px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; align-items: center; }
   @media (max-width: 800px) { .info { grid-template-columns: minmax(0, 1fr); } }
   .info p { color: var(--on-dark-muted); margin: 0; font-size: 17px; }
   .info .btn { justify-self: start; }
-  .btn-outline { background: transparent; color: var(--on-dark); border-color: rgba(238,241,245,.3); }
+  .btn-outline { background: transparent; color: var(--on-dark); border-color: rgba(238,243,240,.3); }
   .btn-outline:hover { border-color: var(--on-dark); }
   .site-foot { color: var(--on-dark-muted); }
 </style>
 </head>
 <body>
-<div class="demo-banner" role="note" data-i18n="banner">Demos — fictional businesses, no real customer data</div>
+<div class="demo-banner" role="note" data-i18n="banner">Приклади · вигадані дані</div>
 <header class="topbar">
   <div class="container topbar-inner">
     <!-- BRAND -->
-    <a class="brand" href="../premium/" aria-label="NanoIT — main website">
+    <a class="brand" href="/" data-site-href aria-label="NanoIT — main website">
       <img src="assets/nanoit.svg" alt="" width="40" height="40">
       <span class="brand-text">NanoIT<span class="brand-sub" data-i18n="brand_sub">AI systems for businesses</span></span>
     </a>
     <!-- /BRAND -->
-    <a class="top-link" href="../premium/" data-i18n="back">← Back to website</a>
+    <a class="btn btn-brass back-site" href="/" data-site-href data-shared="back_site">← Назад на сайт</a>
     <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="uk" aria-pressed="true">UA</button>
       <button type="button" data-lang="de" aria-pressed="false">DE</button>
-      <button type="button" data-lang="uk" aria-pressed="false">UK</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
   </div>
 </header>
@@ -84,10 +84,10 @@
             <rect x="30" y="50" width="100" height="26" rx="8" fill="#fff"/><rect x="60" y="84" width="100" height="18" rx="8" fill="#D3F2C4"/>
             <rect x="30" y="110" width="110" height="30" rx="8" fill="#fff"/>
             <rect x="30" y="148" width="58" height="16" rx="8" fill="none" stroke="#1D6B50" stroke-width="2"/><rect x="94" y="148" width="58" height="16" rx="8" fill="#1D6B50"/>
-            <rect x="185" y="30" width="120" height="44" rx="10" fill="#1C2F4C" stroke="#C8A15A" stroke-width="2"/>
-            <circle cx="201" cy="52" r="7" fill="#C8A15A"/><rect x="214" y="44" width="80" height="7" rx="3.5" fill="#EEF1F5"/><rect x="214" y="56" width="56" height="6" rx="3" fill="#AEB8C7"/>
+            <rect x="185" y="30" width="120" height="44" rx="10" fill="#1A4A40" stroke="#E2B54E" stroke-width="2"/>
+            <circle cx="201" cy="52" r="7" fill="#E2B54E"/><rect x="214" y="44" width="80" height="7" rx="3.5" fill="#EEF3F0"/><rect x="214" y="56" width="56" height="6" rx="3" fill="#B9CBC4"/>
             <rect x="185" y="86" width="120" height="86" rx="10" fill="#fff"/>
-            <rect x="196" y="98" width="60" height="8" rx="4" fill="#141A22"/><rect x="262" y="96" width="34" height="12" rx="6" fill="#E6F2EB"/>
+            <rect x="196" y="98" width="60" height="8" rx="4" fill="#13201D"/><rect x="262" y="96" width="34" height="12" rx="6" fill="#E6F2EB"/>
             <rect x="196" y="116" width="96" height="6" rx="3" fill="#C9CED6"/><rect x="196" y="130" width="80" height="6" rx="3" fill="#C9CED6"/><rect x="196" y="144" width="88" height="6" rx="3" fill="#C9CED6"/>
           </svg>
         </div>
@@ -104,19 +104,19 @@
         <div class="preview" aria-hidden="true">
           <svg viewBox="0 0 320 200">
             <rect x="18" y="14" width="96" height="128" rx="6" fill="#fff"/>
-            <rect x="28" y="26" width="50" height="8" rx="4" fill="#141A22"/><rect x="28" y="42" width="70" height="5" rx="2.5" fill="#C9CED6"/><rect x="28" y="54" width="62" height="5" rx="2.5" fill="#C9CED6"/>
+            <rect x="28" y="26" width="50" height="8" rx="4" fill="#13201D"/><rect x="28" y="42" width="70" height="5" rx="2.5" fill="#C9CED6"/><rect x="28" y="54" width="62" height="5" rx="2.5" fill="#C9CED6"/>
             <rect x="28" y="70" width="76" height="5" rx="2.5" fill="#C9CED6"/><rect x="28" y="82" width="76" height="5" rx="2.5" fill="#C9CED6"/>
-            <rect x="60" y="104" width="44" height="12" rx="3" fill="#E7D3A8"/><rect x="18" y="58" width="96" height="10" fill="#C8A15A" opacity=".45"/>
-            <path d="M124 78h26" stroke="#C8A15A" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>
+            <rect x="60" y="104" width="44" height="12" rx="3" fill="#F1DCA5"/><rect x="18" y="58" width="96" height="10" fill="#E2B54E" opacity=".45"/>
+            <path d="M124 78h26" stroke="#E2B54E" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>
             <rect x="158" y="14" width="146" height="128" rx="10" fill="#fff"/>
-            <rect x="168" y="26" width="40" height="6" rx="3" fill="#4B5563"/><rect x="226" y="26" width="64" height="6" rx="3" fill="#141A22"/>
-            <rect x="168" y="44" width="40" height="6" rx="3" fill="#4B5563"/><rect x="226" y="44" width="50" height="6" rx="3" fill="#141A22"/>
-            <rect x="168" y="62" width="40" height="6" rx="3" fill="#4B5563"/><rect x="226" y="62" width="58" height="6" rx="3" fill="#141A22"/>
+            <rect x="168" y="26" width="40" height="6" rx="3" fill="#4A5754"/><rect x="226" y="26" width="64" height="6" rx="3" fill="#13201D"/>
+            <rect x="168" y="44" width="40" height="6" rx="3" fill="#4A5754"/><rect x="226" y="44" width="50" height="6" rx="3" fill="#13201D"/>
+            <rect x="168" y="62" width="40" height="6" rx="3" fill="#4A5754"/><rect x="226" y="62" width="58" height="6" rx="3" fill="#13201D"/>
             <rect x="162" y="76" width="138" height="20" rx="4" fill="#FBE9E6"/><rect x="168" y="83" width="40" height="6" rx="3" fill="#8A3A2E"/><rect x="226" y="83" width="54" height="6" rx="3" fill="#8A3A2E"/>
-            <rect x="168" y="104" width="40" height="6" rx="3" fill="#4B5563"/><rect x="226" y="104" width="44" height="6" rx="3" fill="#141A22"/>
-            <rect x="168" y="120" width="40" height="6" rx="3" fill="#4B5563"/><rect x="226" y="120" width="60" height="6" rx="3" fill="#141A22"/>
-            <rect x="18" y="156" width="130" height="30" rx="15" fill="#EEF1F5"/><text x="83" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#0E1A2B" font-family="Arial, sans-serif">CSV ↓</text>
-            <rect x="158" y="156" width="146" height="30" rx="15" fill="#C8A15A"/><rect x="190" y="168" width="82" height="7" rx="3.5" fill="#0E1A2B"/>
+            <rect x="168" y="104" width="40" height="6" rx="3" fill="#4A5754"/><rect x="226" y="104" width="44" height="6" rx="3" fill="#13201D"/>
+            <rect x="168" y="120" width="40" height="6" rx="3" fill="#4A5754"/><rect x="226" y="120" width="60" height="6" rx="3" fill="#13201D"/>
+            <rect x="18" y="156" width="130" height="30" rx="15" fill="#EEF3F0"/><text x="83" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#0C2B25" font-family="Arial, sans-serif">CSV ↓</text>
+            <rect x="158" y="156" width="146" height="30" rx="15" fill="#E2B54E"/><rect x="190" y="168" width="82" height="7" rx="3.5" fill="#0C2B25"/>
           </svg>
         </div>
         <div class="demo-body">
@@ -131,13 +131,13 @@
       <article class="demo-card">
         <div class="preview" aria-hidden="true">
           <svg viewBox="0 0 320 200">
-            <rect x="14" y="12" width="66" height="34" rx="8" fill="#0E1A2B" stroke="#2A3D5C"/><rect x="22" y="20" width="30" height="5" rx="2.5" fill="#AEB8C7"/><rect x="22" y="30" width="40" height="9" rx="3" fill="#fff"/>
-            <rect x="88" y="12" width="66" height="34" rx="8" fill="#0E1A2B" stroke="#2A3D5C"/><rect x="96" y="20" width="30" height="5" rx="2.5" fill="#AEB8C7"/><rect x="96" y="30" width="34" height="9" rx="3" fill="#fff"/>
+            <rect x="14" y="12" width="66" height="34" rx="8" fill="#0C2B25" stroke="#2A5248"/><rect x="22" y="20" width="30" height="5" rx="2.5" fill="#B9CBC4"/><rect x="22" y="30" width="40" height="9" rx="3" fill="#fff"/>
+            <rect x="88" y="12" width="66" height="34" rx="8" fill="#0C2B25" stroke="#2A5248"/><rect x="96" y="20" width="30" height="5" rx="2.5" fill="#B9CBC4"/><rect x="96" y="30" width="34" height="9" rx="3" fill="#fff"/>
             <rect x="162" y="12" width="144" height="34" rx="8" fill="#fff"/>
-            <rect x="174" y="30" width="10" height="10" rx="2" fill="#3C5A85"/><rect x="190" y="24" width="10" height="16" rx="2" fill="#3C5A85"/><rect x="206" y="28" width="10" height="12" rx="2" fill="#3C5A85"/><rect x="222" y="20" width="10" height="20" rx="2" fill="#3C5A85"/><rect x="238" y="26" width="10" height="14" rx="2" fill="#3C5A85"/><rect x="254" y="18" width="10" height="22" rx="2" fill="#0E1A2B"/><rect x="270" y="24" width="10" height="16" rx="2" fill="#3C5A85"/><rect x="286" y="22" width="10" height="18" rx="2" fill="#3C5A85"/>
+            <rect x="174" y="30" width="10" height="10" rx="2" fill="#1F7A63"/><rect x="190" y="24" width="10" height="16" rx="2" fill="#1F7A63"/><rect x="206" y="28" width="10" height="12" rx="2" fill="#1F7A63"/><rect x="222" y="20" width="10" height="20" rx="2" fill="#1F7A63"/><rect x="238" y="26" width="10" height="14" rx="2" fill="#1F7A63"/><rect x="254" y="18" width="10" height="22" rx="2" fill="#0C2B25"/><rect x="270" y="24" width="10" height="16" rx="2" fill="#1F7A63"/><rect x="286" y="22" width="10" height="18" rx="2" fill="#1F7A63"/>
             <g fill="#ECE8DF"><rect x="14" y="56" width="54" height="132" rx="8"/><rect x="73" y="56" width="54" height="132" rx="8"/><rect x="132" y="56" width="54" height="132" rx="8"/><rect x="191" y="56" width="54" height="132" rx="8"/><rect x="250" y="56" width="56" height="132" rx="8"/></g>
             <g fill="#fff"><rect x="19" y="64" width="44" height="26" rx="5"/><rect x="19" y="96" width="44" height="26" rx="5"/><rect x="19" y="128" width="44" height="26" rx="5"/><rect x="78" y="64" width="44" height="26" rx="5"/><rect x="78" y="96" width="44" height="26" rx="5"/><rect x="137" y="64" width="44" height="26" rx="5"/><rect x="196" y="64" width="44" height="26" rx="5"/><rect x="196" y="96" width="44" height="26" rx="5"/><rect x="255" y="64" width="46" height="26" rx="5"/></g>
-            <rect x="133" y="98" width="48" height="28" rx="5" fill="#fff" stroke="#C8A15A" stroke-width="2" transform="rotate(-6 157 112)"/>
+            <rect x="133" y="98" width="48" height="28" rx="5" fill="#fff" stroke="#E2B54E" stroke-width="2" transform="rotate(-6 157 112)"/>
             <rect x="196" y="64" width="44" height="4" rx="2" fill="#2F6B4F"/><rect x="196" y="96" width="44" height="4" rx="2" fill="#2F6B4F"/>
           </svg>
         </div>
@@ -153,17 +153,27 @@
 
     <div class="info">
       <p data-i18n="info">These are simplified demos. In a real project we connect the same logic to your WhatsApp, e-mail inbox, calendar and accounting — and agree up front what the system may do on its own and what a person approves.</p>
-      <a class="btn btn-outline" href="../premium/" data-i18n="back_btn">Back to the website</a>
+      <a class="btn btn-outline" href="/" data-site-href data-shared="cta_site">Back to the website</a>
     </div>
   </div>
 </main>
+<section class="cta-band">
+  <div class="container">
+    <h2 data-shared="cta_h">Хочете таке у своєму бізнесі?</h2>
+    <p data-shared="cta_p"></p>
+    <div class="cta-row">
+      <a class="btn btn-brass" data-tg-cta href="https://t.me/evahelll" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.4l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.4 3.2c.9-.3 1.7.2 1.5 1.4Z"/></svg><span data-shared="cta_btn">Безкоштовна консультація в Telegram</span></a>
+      <a class="btn btn-outline-light" href="/" data-site-href data-shared="cta_site">Повернутися на сайт</a>
+    </div>
+  </div>
+</section>
 <footer class="container site-foot">
   <p data-i18n="foot">All businesses, names and numbers in these demos are fictional. The demos make no network requests.</p>
 </footer>
 <script>
 window.DICT = {
   en: {
-    doc_title: 'Demos — NanoIT', banner: 'Demos — fictional businesses, no real customer data',
+    doc_title: 'Demos — NanoIT', banner: 'Examples · fictional data',
     brand_sub: 'AI systems for businesses', back: '← Back to website', back_btn: 'Back to the website',
     eyebrow: 'Portfolio · interactive demos',
     h1: 'Try it yourself: <em>three small systems</em> we build for businesses',
@@ -174,12 +184,12 @@ window.DICT = {
     d2_p: 'PDF invoice in, clean data out: AI extraction, automatic checks that catch a wrong total, and a CSV export for the accountant.',
     d3_num: 'Demo 3 · Sales', d3_h: 'Mini CRM & dashboard',
     d3_p: 'All leads on one board — drag them from “New” to “Won”. KPIs and a weekly chart show at a glance where the money is.',
-    tag_cal: 'Calendar', tag_sheet: 'Google Sheet / CRM', open: 'Open demo',
+    tag_cal: 'Calendar', tag_sheet: 'Google Sheet / CRM', open: 'See how it works',
     info: 'These are simplified demos. In a real project we connect the same logic to your WhatsApp, e-mail inbox, calendar and accounting — and agree up front what the system may do on its own and what a person approves.',
     foot: 'All businesses, names and numbers in these demos are fictional. The demos make no network requests.'
   },
   de: {
-    doc_title: 'Demos — NanoIT', banner: 'Demos — fiktive Unternehmen, keine echten Kundendaten',
+    doc_title: 'Demos — NanoIT', banner: 'Beispiele · fiktive Daten',
     brand_sub: 'KI-Systeme für Unternehmen', back: '← Zur Website', back_btn: 'Zurück zur Website',
     eyebrow: 'Portfolio · interaktive Demos',
     h1: 'Selbst ausprobieren: <em>drei kleine Systeme</em>, die wir für Unternehmen bauen',
@@ -190,12 +200,12 @@ window.DICT = {
     d2_p: 'PDF-Rechnung rein, saubere Daten raus: KI-Extraktion, automatische Prüfung, die eine falsche Summe findet, und CSV-Export fürs Steuerbüro.',
     d3_num: 'Demo 3 · Vertrieb', d3_h: 'Mini-CRM & Dashboard',
     d3_p: 'Alle Anfragen auf einem Board — von „Neu“ nach „Gewonnen“ ziehen. Kennzahlen und Wochendiagramm zeigen auf einen Blick, wo das Geld liegt.',
-    tag_cal: 'Kalender', tag_sheet: 'Google-Tabelle / CRM', open: 'Demo öffnen',
+    tag_cal: 'Kalender', tag_sheet: 'Google-Tabelle / CRM', open: 'So funktioniert\'s ansehen',
     info: 'Das sind vereinfachte Demos. Im echten Projekt verbinden wir dieselbe Logik mit Ihrem WhatsApp, E-Mail-Postfach, Kalender und Ihrer Buchhaltung — und legen vorher fest, was das System allein darf und was ein Mensch freigibt.',
     foot: 'Alle Unternehmen, Namen und Zahlen in diesen Demos sind fiktiv. Die Demos stellen keine Netzwerkanfragen.'
   },
   uk: {
-    doc_title: 'Демо — NanoIT', banner: 'Демо — вигадані компанії, жодних реальних даних клієнтів',
+    doc_title: 'Демо — NanoIT', banner: 'Приклади · вигадані дані',
     brand_sub: 'ШІ-системи для бізнесу', back: '← На сайт', back_btn: 'Повернутися на сайт',
     eyebrow: 'Портфоліо · інтерактивні демо',
     h1: 'Спробуйте самі: <em>три невеликі системи</em>, які ми робимо для бізнесу',
@@ -206,19 +216,12 @@ window.DICT = {
     d2_p: 'На вході PDF-рахунок, на виході чисті дані: ШІ-видобування, автоматична перевірка, яка ловить неправильну суму, і CSV для бухгалтера.',
     d3_num: 'Демо 3 · Продажі', d3_h: 'Міні-CRM і дашборд',
     d3_p: 'Усі заявки на одній дошці — перетягуйте з «Нових» у «Виграно». Показники й тижневий графік одразу показують, де гроші.',
-    tag_cal: 'Календар', tag_sheet: 'Google-таблиця / CRM', open: 'Відкрити демо',
+    tag_cal: 'Календар', tag_sheet: 'Google-таблиця / CRM', open: 'Подивитись, як працює',
     info: 'Це спрощені демо. У реальному проєкті та сама логіка підключається до вашого WhatsApp, пошти, календаря й бухгалтерії — і ми заздалегідь домовляємося, що система робить сама, а що підтверджує людина.',
     foot: 'Усі компанії, імена й цифри в цих демо вигадані. Демо не роблять мережевих запитів.'
   }
 };
 </script>
 <script src="assets/i18n.js"></script>
-<script>
-  (function () {
-    var map = { de: '../premium/', en: '../premium/en/', uk: '../premium/uk/' };
-    function upd(l) { document.querySelectorAll('a[href^="../premium/"]').forEach(function (a) { a.href = map[l] || map.de; }); }
-    upd(window.I18N.lang); window.I18N.onChange(upd);
-  })();
-</script>
 </body>
 </html>

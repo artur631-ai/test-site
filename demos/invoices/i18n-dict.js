@@ -1,7 +1,7 @@
 window.DICT = {
   en: {
     doc_title: 'Invoice automation — Demo',
-    banner: 'Demo — fictional business, no real customer data',
+    banner: 'Example · fictional data',
     brand_sub: 'AI automation demos', all_demos: '← All demos', all_demos_short: 'All demos',
     eyebrow: 'Demo 2 · Back office', h1: 'Invoice automation',
     lead: 'Supplier invoices arrive as PDFs. The pipeline reads them, extracts the fields, checks the numbers and hands a clean export to the accountant. Pick one of the three sample files.',
@@ -37,7 +37,7 @@ window.DICT = {
   },
   de: {
     doc_title: 'Rechnungsautomatisierung — Demo',
-    banner: 'Demo — fiktives Unternehmen, keine echten Kundendaten',
+    banner: 'Beispiel · fiktive Daten',
     brand_sub: 'Demos KI-Automatisierung', all_demos: '← Alle Demos', all_demos_short: 'Alle Demos',
     eyebrow: 'Demo 2 · Backoffice', h1: 'Rechnungsautomatisierung',
     lead: 'Lieferantenrechnungen kommen als PDF. Die Pipeline liest sie, extrahiert die Felder, prüft die Zahlen und übergibt einen sauberen Export an die Buchhaltung. Wählen Sie eine der drei Beispieldateien.',
@@ -73,7 +73,7 @@ window.DICT = {
   },
   uk: {
     doc_title: 'Автоматизація рахунків — демо',
-    banner: 'Демо — вигаданий бізнес, жодних реальних даних клієнтів',
+    banner: 'Приклад · вигадані дані',
     brand_sub: 'Демо ШІ-автоматизації', all_demos: '← Усі демо', all_demos_short: 'Усі демо',
     eyebrow: 'Демо 2 · Бек-офіс', h1: 'Автоматизація вхідних рахунків',
     lead: 'Рахунки постачальників надходять у PDF. Конвеєр читає їх, видобуває поля, перевіряє суми й віддає бухгалтерові чистий експорт. Виберіть один із трьох прикладів.',

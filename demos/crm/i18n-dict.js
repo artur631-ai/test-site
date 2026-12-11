@@ -1,7 +1,7 @@
 window.DICT = {
   en: {
     doc_title: 'Mini CRM & dashboard — Demo',
-    banner: 'Demo — fictional business, no real customer data',
+    banner: 'Example · fictional data',
     brand_sub: 'AI automation demos', all_demos: '← All demos', all_demos_short: 'All demos',
     eyebrow: 'Demo 3 · Sales', h1: 'Mini CRM & dashboard',
     lead: 'Leads of “Brightfix Repairs” (fictional) in one board: drag cards between stages or use the arrow buttons. KPIs and the chart update instantly. Changes are saved in this browser only.',
@@ -28,7 +28,7 @@ window.DICT = {
   },
   de: {
     doc_title: 'Mini-CRM & Dashboard — Demo',
-    banner: 'Demo — fiktives Unternehmen, keine echten Kundendaten',
+    banner: 'Beispiel · fiktive Daten',
     brand_sub: 'Demos KI-Automatisierung', all_demos: '← Alle Demos', all_demos_short: 'Alle Demos',
     eyebrow: 'Demo 3 · Vertrieb', h1: 'Mini-CRM & Dashboard',
     lead: 'Anfragen von „Brightfix Repairs“ (fiktiv) auf einem Board: Karten zwischen Phasen ziehen oder Pfeil-Buttons nutzen. Kennzahlen und Diagramm aktualisieren sich sofort. Änderungen bleiben nur in diesem Browser.',
@@ -55,7 +55,7 @@ window.DICT = {
   },
   uk: {
     doc_title: 'Міні-CRM і дашборд — демо',
-    banner: 'Демо — вигаданий бізнес, жодних реальних даних клієнтів',
+    banner: 'Приклад · вигадані дані',
     brand_sub: 'Демо ШІ-автоматизації', all_demos: '← Усі демо', all_demos_short: 'Усі демо',
     eyebrow: 'Демо 3 · Продажі', h1: 'Міні-CRM і дашборд',
     lead: 'Заявки вигаданої «Brightfix Repairs» на одній дошці: перетягуйте картки між етапами або користуйтеся кнопками-стрілками. Показники й графік оновлюються одразу. Зміни зберігаються лише в цьому браузері.',

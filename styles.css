@@ -408,3 +408,49 @@ p { margin: 0 0 1em; }
 .voice-legal a { display: inline-flex; align-items: center; min-height: 44px; }
 .demo.live .voice-legal { margin-top: 4px; }
 .demo.live .btn { margin-top: auto; }
+
+/* ---------- Schwebender Knopf „Anna schreiben“ ---------- */
+.float-tg {
+  position: fixed; z-index: 70; right: 20px; bottom: 20px;
+  display: inline-flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 22px 8px 8px;
+  background: var(--gold); color: #1a1a12; border-radius: 999px; text-decoration: none;
+  font-size: 18px; font-weight: 700; box-shadow: 0 10px 30px rgba(12, 43, 37, .35);
+  opacity: 0; transform: translateY(16px); pointer-events: none; visibility: hidden;
+  transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+}
+.float-tg.show { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .25s ease, transform .25s ease; }
+.float-tg:hover { background: var(--gold-hover); color: #1a1a12; }
+.float-ava { position: relative; width: 48px; height: 48px; flex: 0 0 48px; }
+.float-ava svg { width: 48px; height: 48px; border-radius: 14px; }
+.float-ava::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 14px; height: 14px; border-radius: 50%; background: #1f8a5b; border: 3px solid var(--gold); }
+@media (max-width: 560px) {
+  .float-tg { right: 12px; bottom: 12px; min-height: 56px; padding: 6px 18px 6px 6px; font-size: 17px; gap: 10px; }
+  .float-ava, .float-ava svg { width: 44px; height: 44px; flex-basis: 44px; }
+}
+
+/* ---------- Demo im Fenster ---------- */
+.demo-modal { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; background: rgba(8, 24, 20, .72); padding: 24px; }
+.demo-modal[hidden] { display: none; }
+.demo-modal-bar {
+  display: flex; align-items: center; gap: 16px; justify-content: space-between;
+  max-width: 1240px; width: 100%; margin: 0 auto; padding: 10px 10px 10px 20px;
+  background: var(--dark); color: #fff; border-radius: 16px 16px 0 0;
+}
+.demo-modal-title { font-size: 18px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.demo-close {
+  flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px;
+  border-radius: 999px; border: 0; background: var(--gold); color: #1a1a12; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer;
+}
+.demo-close:hover { background: var(--gold-hover); }
+.demo-frame { flex: 1 1 auto; width: 100%; max-width: 1240px; margin: 0 auto; border: 0; background: #f6f4ee; border-radius: 0 0 16px 16px; }
+html.modal-open, html.modal-open body { overflow: hidden; }
+@media (max-width: 760px) {
+  .demo-modal { padding: 0; background: var(--dark); }
+  .demo-modal-bar, .demo-frame { border-radius: 0; }
+  .demo-modal-bar { padding: 8px 8px 8px 16px; }
+}
+
+/* Abschluss mit Anna */
+.final-ava { width: 88px; height: 88px; margin: 0 auto 20px; }
+.final-ava svg { width: 88px; height: 88px; }
+.site-footer .foot-premium { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-dark); }

@@ -1,7 +1,7 @@
 window.DICT = {
   en: {
     doc_title: 'AI booking assistant — Demo',
-    banner: 'Demo — fictional business, no real customer data',
+    banner: 'Example · fictional data',
     brand_sub: 'AI automation demos',
     all_demos: '← All demos', all_demos_short: 'All demos',
     eyebrow: 'Demo 1 · Customer messaging',
@@ -56,7 +56,7 @@ window.DICT = {
   },
   de: {
     doc_title: 'KI-Buchungsassistent — Demo',
-    banner: 'Demo — fiktives Unternehmen, keine echten Kundendaten',
+    banner: 'Beispiel · fiktive Daten',
     brand_sub: 'Demos KI-Automatisierung',
     all_demos: '← Alle Demos', all_demos_short: 'Alle Demos',
     eyebrow: 'Demo 1 · Kundenkommunikation',
@@ -111,7 +111,7 @@ window.DICT = {
   },
   uk: {
     doc_title: 'ШІ-асистент для запису — демо',
-    banner: 'Демо — вигаданий бізнес, жодних реальних даних клієнтів',
+    banner: 'Приклад · вигадані дані',
     brand_sub: 'Демо ШІ-автоматизації',
     all_demos: '← Усі демо', all_demos_short: 'Усі демо',
     eyebrow: 'Демо 1 · Листування з клієнтами',
