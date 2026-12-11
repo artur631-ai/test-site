@@ -67,45 +67,24 @@
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 <div class="draft-banner" role="note">Entwurf – Kontaktdaten folgen</div>
 
-<!-- Kein Menü, keine Knöpfe oben (Wunsch Inhaber): erst kennenlernen, Knöpfe weiter unten. -->
+<!-- Kein Menü: Ziel der Seite ist ein Klick in den Chat. Weniger Ablenkung = mehr Anfragen. -->
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="./" aria-label="Gerhard Weitz GmbH – Startseite">
       <img src="logo.svg" alt="Gerhard Weitz GmbH" width="400" height="112">
     </a>
-    <p class="header-tagline"><span>Bad Königshofen</span><span class="tl-sep"> · </span><span>über 30 Jahre Erfahrung</span></p>
   </div>
 </header>
 
 <main id="inhalt">
 
-  <!-- ===== 1. ERSTER BILDSCHIRM: Kennenlernen (bewusst OHNE Knöpfe) ===== -->
-  <section class="intro" aria-labelledby="intro-h">
-    <div class="container intro-grid">
-      <!-- FOTO: gerhard.jpg (Hochformat 4:5). Fehlt sie, erscheint der Platzhalter. -->
-      <figure class="intro-photo">
-        <img src="gerhard.jpg" alt="Gerhard, Inhaber der Gerhard Weitz GmbH, in Arbeitsjacke im Kuhstall" width="800" height="1000" fetchpriority="high" onerror="this.onerror=null;this.src='gerhard-platzhalter.svg';">
-      </figure>
-      <div class="intro-text">
-        <span class="eyebrow">Gerhard Weitz GmbH · Bad Königshofen</span>
-        <h1 id="intro-h">Handwerk statt Fließband. <span>Ehrlich, sorgfältig und mit Herz.</span></h1>
-        <ul class="intro-points">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2f6b3b"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Gerhard kommt selbst.</strong> Über 30 Jahre Erfahrung, und er packt mit an.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2f6b3b"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Wir behandeln Ihren Hof wie unseren eigenen.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2f6b3b"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Wir sagen ehrlich, was Ihr Stall braucht. Und was nicht.</span></li>
-        </ul>
-        <p class="intro-offer">Unser Schwerpunkt: <strong>Futtertisch neu – die Herde frisst weiter.</strong></p>
-        <a class="more-link" href="#angebot">Mehr erfahren <span aria-hidden="true">↓</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 1b. ANGEBOT KURZ (zweiter Bildschirm, ohne Knöpfe) ===== -->
-  <section id="angebot" class="offer" aria-labelledby="offer-h">
+  <!-- ===== 1. ERSTER BILDSCHIRM: Angebot + Nutzen (bewusst ohne Knöpfe, Wunsch Inhaber) ===== -->
+  <section class="hero">
     <div class="container hero-grid">
       <div>
         <span class="eyebrow">Futtertischsanierung · Bad Königshofen und Umgebung</span>
-        <h2 id="offer-h" class="offer-h">Futtertisch wieder glatt und säurefest. <span>Die Herde frisst weiter.</span></h2>
+        <h1>Futtertisch wieder glatt und säurefest. <span>Die Herde frisst weiter.</span></h1>
+        <p class="exp-badge"><img src="favicon.svg" alt="" width="28" height="31"><span><strong>Gerhard, über 30 Jahre Erfahrung.</strong> Er kommt selbst.</span></p>
         <p class="lead">Wir fräsen den zerfressenen Beton ab und beschichten neu. Abschnitt für Abschnitt: ein Teil des Futtertisches bleibt immer frei.</p>
         <ul class="trust-list">
           <!-- TODO bestätigen: Besichtigung kostenlos -->
@@ -278,6 +257,10 @@
           <p class="bonus"><strong>Dazu:</strong> Beim selben Termin schaut Gerhard auf Wunsch auch Laufgänge, Melkstand und Wände an. Ohne Aufpreis.</p>
         </div>
       </div>
+      <div class="block-cta">
+        <a class="btn btn-primary" data-link="tg" href="https://t.me/evahelll?text=Guten%20Tag%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Sanierung%20meines%20Futtertisches." target="_blank" rel="noopener">Fotos schicken – Einschätzung bekommen</a>
+        <p class="cta-note">3 Fotos und die ungefähre Länge genügen.</p>
+      </div>
     </div>
   </section>
 
@@ -309,14 +292,22 @@
   <!-- ===== 5. WER KOMMT / BELEGE ===== -->
   <section id="chef" aria-labelledby="warum-h">
     <div class="container">
-      <div class="chef-text">
-        <span class="eyebrow">Wer zu Ihnen kommt</span>
-        <h2 id="warum-h">Ein Ansprechpartner. Vom ersten Foto bis zur Abnahme.</h2>
-        <p class="lead">Kein Callcenter. Der Chef schaut sich Ihren Futtertisch an und arbeitet auf Ihrem Hof mit.</p>
-        <ul class="check-list">
-          <li>Klare Auskunft, was Ihr Beton braucht und was nicht</li>
-          <li>Lohnt sich eine Sanierung nicht, sagt er es Ihnen</li>
-        </ul>
+      <div class="chef-grid">
+        <!-- FOTO: einfach die Datei gerhard.jpg (Hochformat 4:5, z. B. 800×1000 px) in diesen Ordner legen. Solange sie fehlt, erscheint der Platzhalter. -->
+        <figure class="portrait">
+          <img src="gerhard.jpg" alt="Gerhard, Inhaber der Gerhard Weitz GmbH" width="800" height="1000" onerror="this.onerror=null;this.src='gerhard-platzhalter.svg';">
+          <figcaption>Gerhard, Inhaber</figcaption>
+        </figure>
+        <div>
+          <span class="eyebrow">Wer zu Ihnen kommt</span>
+          <h2 id="warum-h">Gerhard kommt selbst. Seit über 30 Jahren.</h2>
+          <p class="lead">Kein Callcenter. Der Chef schaut sich Ihren Futtertisch an und arbeitet auf Ihrem Hof mit.</p>
+          <ul class="check-list">
+            <li>Ein Ansprechpartner vom ersten Foto bis zur Abnahme</li>
+            <li>Klare Auskunft, was Ihr Beton braucht und was nicht</li>
+            <li>Lohnt sich eine Sanierung nicht, sagt er es Ihnen</li>
+          </ul>
+        </div>
       </div>
 
       <ul class="facts-row" aria-label="Kurz gesagt">
