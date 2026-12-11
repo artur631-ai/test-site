@@ -408,5 +408,3 @@ p { margin: 0 0 1em; }
 .voice-legal a { display: inline-flex; align-items: center; min-height: 44px; }
 .demo.live .voice-legal { margin-top: 4px; }
 .demo.live .btn { margin-top: auto; }
-.voice-ai { display: block; font-size: 16px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
-.voice-ai a { color: var(--teal); display: inline-flex; align-items: center; min-height: 44px; }
