@@ -9,11 +9,11 @@
   var SITE = { uk: '/', de: '/de/', en: '/en/' };
   var SHARED = {
     uk: { back_site: '← Назад на сайт', cta_h: 'Хочете таке у своєму бізнесі?', cta_p: 'Напишіть, що забирає у вас час. Отримаєте чесну оцінку й фіксовану ціну – безкоштовно.',
-          cta_btn: 'Безкоштовна консультація в Telegram', cta_site: 'Повернутися на сайт', tg: 'Вітаю! Хочу безкоштовну консультацію щодо ШІ-автоматизації. [nanoitstudio.com · UA · demo]' },
+          cta_btn: 'Безкоштовна консультація в Telegram', cta_site: 'Повернутися на сайт', tg: 'Вітаю, Анно! Хочу безкоштовну консультацію щодо ШІ-автоматизації. [nanoitstudio.com · UA · demo]' },
     de: { back_site: '← Zurück zur Website', cta_h: 'So etwas für Ihr Unternehmen?', cta_p: 'Schreiben Sie uns, was Sie Zeit kostet. Sie bekommen eine ehrliche Einschätzung und einen Festpreis – kostenlos.',
-          cta_btn: 'Kostenlose Beratung in Telegram', cta_site: 'Zurück zur Website', tg: 'Guten Tag! Ich möchte eine kostenlose Beratung zu KI-Automatisierung. [nanoitstudio.com · DE · demo]' },
+          cta_btn: 'Kostenlose Beratung in Telegram', cta_site: 'Zurück zur Website', tg: 'Hallo Anna! Ich möchte eine kostenlose Beratung zur KI-Automatisierung. [nanoitstudio.com · DE · demo]' },
     en: { back_site: '← Back to website', cta_h: 'Want this in your business?', cta_p: 'Tell us what costs you time. You get an honest assessment and a fixed price – free.',
-          cta_btn: 'Free consultation on Telegram', cta_site: 'Back to website', tg: "Hello! I'd like a free consultation on AI automation. [nanoitstudio.com · EN · demo]" }
+          cta_btn: 'Free consultation on Telegram', cta_site: 'Back to website', tg: "Hi Anna! I'd like a free consultation on AI automation. [nanoitstudio.com · EN · demo]" }
   };
   var listeners = [];
   var lang = 'uk';
