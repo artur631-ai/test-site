@@ -1,10 +1,10 @@
-/* Tiny i18n helper for the demos. Each page sets window.DICT = { en:{}, de:{}, ru:{} } before loading this file.
+/* Tiny i18n helper for the demos. Each page sets window.DICT = { en:{}, de:{}, uk:{} } before loading this file.
    Markup: data-i18n="key" (textContent), data-i18n-html="key" (innerHTML, trusted strings only),
    data-i18n-aria="key" (aria-label), data-i18n-ph="key" (placeholder), data-i18n-title="key" (title).
    Language buttons: <button data-lang="en">. Listeners: window.I18N.onChange(fn). */
 (function () {
-  var KEY = 'tikoro-demo-lang';
-  var LANGS = ['en', 'de', 'ru'];
+  var KEY = 'nanoit-demo-lang';
+  var LANGS = ['en', 'de', 'uk'];
   var listeners = [];
   var lang = 'en';
   try { var saved = localStorage.getItem(KEY); if (LANGS.indexOf(saved) >= 0) lang = saved; } catch (e) { /* storage unavailable */ }
@@ -34,7 +34,7 @@
     apply();
     listeners.forEach(function (fn) { fn(lang); });
   }
-  var locales = { en: 'en-GB', de: 'de-DE', ru: 'ru-RU' };
+  var locales = { en: 'en-GB', de: 'de-DE', uk: 'uk-UA' };
   window.I18N = {
     t: t, apply: apply, set: set,
     get lang() { return lang; },

@@ -45,15 +45,15 @@
 
   function norm(s) { return s.toLowerCase().replace(/ё/g, 'е'); }
   var KW = {
-    human: ['human', 'person', 'admin', 'manager', 'operator', 'staff', 'real person', 'mensch', 'mitarbeiter', 'personal', 'empfang', 'человек', 'админ', 'оператор', 'менеджер', 'живой', 'сотрудник'],
+    human: ['human', 'person', 'admin', 'manager', 'operator', 'staff', 'real person', 'mensch', 'mitarbeiter', 'personal', 'empfang', 'людин', 'адмін', 'оператор', 'менеджер', 'живий', 'працівник', 'человек', 'админ', 'живой', 'сотрудник'],
     svc_cut: ['haircut', 'hair cut', '=cut', 'hair', 'haar', 'schnitt', 'стриж', 'волос'],
-    svc_color: ['colour', 'color', 'dye', 'färb', 'farbe', 'окраш', 'покрас'],
-    svc_mani: ['mani', 'nail', 'nägel', 'nagel', 'маник', 'ногт'],
-    prices: ['price', 'cost', 'how much', '€', '=eur', 'preis', 'kost', 'wie viel', 'wieviel', 'цен', 'стоим', 'сколько', 'прайс'],
-    hours: ['hour', 'open', 'close', 'when are you', 'öffnung', 'geöffnet', 'offen', 'wann', 'час', 'работаете', 'открыт', 'график', 'режим'],
-    book: ['book', 'appointment', 'slot', 'reserv', 'schedule', 'termin', 'buch', 'запис', 'бронь', 'забронир', 'слот'],
-    thanks: ['thank', 'thx', 'danke', 'спасибо', 'благодар'],
-    greet: ['=hi', 'hello', '=hey', 'hallo', 'guten tag', 'moin', 'servus', 'привет', 'здравств', 'добрый']
+    svc_color: ['colour', 'color', 'dye', 'färb', 'farbe', 'фарбув', 'пофарб', 'окраш', 'покрас'],
+    svc_mani: ['mani', 'nail', 'nägel', 'nagel', 'манік', 'нігт', 'маник', 'ногт'],
+    prices: ['price', 'cost', 'how much', '€', '=eur', 'preis', 'kost', 'wie viel', 'wieviel', 'ціна', 'ціни', 'варт', 'скільки', 'кошту', 'цен', 'стоим', 'сколько', 'прайс'],
+    hours: ['hour', 'open', 'close', 'when are you', 'öffnung', 'geöffnet', 'offen', 'wann', 'годин', 'працюєте', 'відчин', 'графік', 'час', 'работаете', 'открыт', 'график', 'режим'],
+    book: ['book', 'appointment', 'slot', 'reserv', 'schedule', 'termin', 'buch', 'запис', 'бронюв', 'заброн', 'бронь', 'забронир', 'слот'],
+    thanks: ['thank', 'thx', 'danke', 'дякую', 'дяку', 'спасибо', 'благодар'],
+    greet: ['=hi', 'hello', '=hey', 'hallo', 'guten tag', 'moin', 'servus', 'вітаю', 'привіт', 'добрий день', 'доброго', 'привет', 'здравств', 'добрый']
   };
   function has(text, list) {
     return list.some(function (k) {
