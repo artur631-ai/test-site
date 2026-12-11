@@ -179,9 +179,69 @@
           </div>
         </div>
       </div>
-      <div class="block-cta">
-        <a class="btn btn-primary" data-link="tg" href="https://t.me/evahelll?text=Guten%20Tag%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Sanierung%20meines%20Futtertisches." target="_blank" rel="noopener">Fotos schicken – Einschätzung bekommen</a>
-        <p class="cta-note">Wir sagen Ihnen, wie schlimm es ist und was es braucht.</p>
+    </div>
+  </section>
+
+  <!-- ===== 2b. NUTZEN: Grafik + Rechner (nur belegte Zahlen, siehe Quellen; Rechnung in calc.js) ===== -->
+  <section id="nutzen" class="nutzen" aria-labelledby="nutzen-h">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Was die Kühe davon haben</span>
+        <h2 id="nutzen-h">Was bringt ein glatter Futtertisch?</h2>
+        <p class="lead">Auf glattem Beton bleibt das Futter sauber und frisch. Die Kuh frisst lieber. Und jedes Kilo Futter mehr wird zu Milch.</p>
+      </div>
+
+      <ol class="chain" aria-label="So hängt es zusammen">
+        <li><strong>Rauer Futtertisch</strong><span>Reste kleben in Löchern</span></li>
+        <li><strong>Futter wird warm</strong><span>gärt und riecht sauer</span></li>
+        <li><strong>Kuh frisst weniger</strong><span>warmes, saures Futter mag sie nicht</span></li>
+        <li><strong>Weniger Milch</strong><span>jeden Tag, das ganze Jahr</span></li>
+      </ol>
+      <p class="src chain-src">Quellen: top agrar 02/2025, Südplus 02/2021</p>
+
+      <div class="grid-2 nutzen-grid">
+        <figure class="card chart" aria-labelledby="chart-h">
+          <h3 id="chart-h">Mehr Futter = mehr Milch</h3>
+          <div class="bars">
+            <div class="bar-row">
+              <span class="bar-label">Kuh frisst 1 kg Futter mehr <small>(50 % Trockenmasse)</small></span>
+              <span class="bar"><span class="bar-fill bar-feed" style="--w:.8"></span><span class="bar-val">1 kg</span></span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Daraus wird Milch</span>
+              <span class="bar"><span class="bar-fill bar-milk" style="--w:.904"></span><span class="bar-val">1,13 kg</span></span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Ab so viel Futter mehr je Kuh und Tag rechnet sich ein neuer Futtertisch</span>
+              <span class="bar"><span class="bar-fill bar-min" style="--w:.2"></span><span class="bar-val">250 g</span></span>
+            </div>
+          </div>
+          <figcaption class="src">Prof. J. Fetrow, zitiert in top agrar 02/2025 und bei Prof. Dr. B. Benz, Wochenblatt 09/2020. 250 g: Beispielrechnung top agrar 02/2025 (100 Kühe, 5 Jahre Abschreibung).</figcaption>
+        </figure>
+
+        <div class="card calc" id="rechner">
+          <h3>Rechnen Sie selbst</h3>
+          <form class="calc-form" onsubmit="return false" novalidate>
+            <label for="calc-cows">Anzahl Kühe</label>
+            <div class="calc-input">
+              <input id="calc-cows" type="number" inputmode="numeric" min="1" max="2000" step="1" value="80">
+              <input id="calc-cows-range" type="range" min="10" max="300" step="5" value="80" aria-label="Anzahl Kühe (Schieber)">
+            </div>
+            <label for="calc-feed">Mehr Futter je Kuh und Tag <span class="annahme">Annahme</span></label>
+            <div class="calc-input">
+              <output id="calc-feed-val" for="calc-feed" class="calc-feed-val">0,25 kg</output>
+              <input id="calc-feed" type="range" min="0.1" max="1" step="0.05" value="0.25" aria-describedby="calc-feed-hint">
+            </div>
+            <p id="calc-feed-hint" class="calc-hint">0,25 kg = 250 g, die Grenze aus der Beispielrechnung oben.</p>
+          </form>
+          <div class="calc-result" aria-live="polite">
+            <span class="calc-result-label">Das wären im Jahr etwa</span>
+            <strong class="calc-result-num"><span id="calc-out">8.250</span> kg Milch mehr</strong>
+            <span class="calc-result-sub">im ganzen Stall, ≈ <span id="calc-out-day">23</span> kg am Tag</span>
+          </div>
+          <p class="calc-formula">Kühe × Futter je Kuh × 1,13 × 365 Tage</p>
+          <p class="calc-disclaimer"><strong>Beispielrechnung, kein Versprechen.</strong> Wie viel mehr Ihre Kühe wirklich fressen, hängt von Futter, Herde und Stall ab. Die 0,25 kg sind eine Annahme, keine Messung.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -247,9 +307,6 @@
           <li>Kurze Absprache zu Fütterungs- und Melkzeiten</li>
         </ul>
       </div>
-      <div class="block-cta">
-        <a class="btn btn-primary" data-link="tg" href="https://t.me/evahelll?text=Guten%20Tag%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Sanierung%20meines%20Futtertisches." target="_blank" rel="noopener">Schritt 1: Fotos schicken</a>
-      </div>
     </div>
   </section>
 
@@ -279,9 +336,6 @@
         <li class="fact"><span class="fact-num">250 g</span><p>mehr Futter pro Kuh und Tag reichen, damit sich ein neuer Futtertisch rechnet. Beispielrechnung top agrar 02/2025.</p></li>
         <li class="fact"><span class="fact-num">1 Ansprechpartner</span><p>Sie sprechen direkt mit dem Chef.</p></li>
       </ul>
-      <div class="block-cta">
-        <a class="btn btn-primary" data-link="tg" href="https://t.me/evahelll?text=Guten%20Tag%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Sanierung%20meines%20Futtertisches." target="_blank" rel="noopener">Gerhard Fotos schicken</a>
-      </div>
     </div>
   </section>
 
@@ -330,16 +384,12 @@
     </div>
   </section>
 
-  <!-- ===== 7. JETZT PLANEN (ehrliche Dringlichkeit) ===== -->
+  <!-- ===== 7. JETZT PLANEN (ehrliche Dringlichkeit) – ohne eigenen Knopf (Wunsch Inhaber: weniger Knöpfe) ===== -->
   <section id="anfrage" class="anfrage" aria-labelledby="anfrage-h">
     <div class="container">
       <h2 id="anfrage-h">Jetzt planen, im Frühjahr sanieren</h2>
       <!-- TODO bestätigen: Termine im Frühjahr/Sommer sind schnell vergeben -->
       <p class="lead">Wenn die Tiere auf der Weide sind, ist der Futtertisch frei. Diese Termine sind schnell vergeben. Schicken Sie die Fotos jetzt, dann planen wir in Ruhe.</p>
-      <a class="btn btn-primary btn-big" data-link="tg" href="https://t.me/evahelll?text=Guten%20Tag%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Sanierung%20meines%20Futtertisches." target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 3.6 2.9 10.7c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.3ZM9.6 14.2l-.4 4-1.4-4.6 10.6-6.7-8.8 7.3Z"/></svg>
-        Fotos schicken – Termin planen
-      </a>
     </div>
   </section>
 
@@ -408,9 +458,6 @@
         </div>
       </details>
 
-      <div class="block-cta">
-        <a class="btn btn-primary" data-link="tg" href="https://t.me/evahelll?text=Guten%20Tag%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Sanierung%20meines%20Futtertisches." target="_blank" rel="noopener">Andere Frage? Im Chat stellen</a>
-      </div>
     </div>
   </section>
 
@@ -440,9 +487,6 @@
             <li>Reparaturen: tropfende Armaturen, verstopfte Abflüsse</li>
           </ul>
         </div>
-      </div>
-      <div class="block-cta">
-        <a class="btn btn-primary" data-link="tg" data-tg-text="Guten Tag, ich habe eine Anfrage zu Haus &amp; Sanitär." href="https://t.me/evahelll?text=Guten%20Tag%2C%20ich%20habe%20eine%20Anfrage%20zu%20Haus%20%26%20Sanit%C3%A4r." target="_blank" rel="noopener">Anfrage zu Haus &amp; Sanitär</a>
       </div>
     </div>
   </section>
@@ -495,6 +539,7 @@
 </div>
 
 <script src="app.js"></script>
+<script src="calc.js"></script>
 <script src="voice.js"></script>
 </body>
 </html>
