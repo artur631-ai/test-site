@@ -67,46 +67,46 @@
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 <div class="draft-banner" role="note">Entwurf – Kontaktdaten folgen</div>
 
-<!-- Kein Menü: Ziel der Seite ist ein Klick in den Chat. Weniger Ablenkung = mehr Anfragen. -->
+<!-- Kein Menü, keine Knöpfe oben (Wunsch Inhaber): erst kennenlernen, Knöpfe weiter unten. -->
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="./" aria-label="Gerhard Weitz GmbH – Startseite">
       <img src="logo.svg" alt="Gerhard Weitz GmbH" width="400" height="112">
     </a>
-    <div class="header-cta">
-      <button type="button" class="btn btn-secondary btn-voice header-voice" data-voice aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
-        Jetzt anrufen
-      </button>
-      <a class="btn btn-primary" data-link="tg" href="https://t.me/evahelll?text=Guten%20Tag%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Sanierung%20meines%20Futtertisches." target="_blank" rel="noopener">Fotos schicken</a>
-    </div>
+    <p class="header-tagline"><span>Bad Königshofen</span><span class="tl-sep"> · </span><span>über 30 Jahre Erfahrung</span></p>
   </div>
 </header>
 
 <main id="inhalt">
 
-  <!-- ===== 1. ERSTER BILDSCHIRM: Angebot + Nutzen + Knopf ===== -->
-  <section class="hero">
+  <!-- ===== 1. ERSTER BILDSCHIRM: Kennenlernen (bewusst OHNE Knöpfe) ===== -->
+  <section class="intro" aria-labelledby="intro-h">
+    <div class="container intro-grid">
+      <!-- FOTO: gerhard.jpg (Hochformat 4:5). Fehlt sie, erscheint der Platzhalter. -->
+      <figure class="intro-photo">
+        <img src="gerhard.jpg" alt="Gerhard, Inhaber der Gerhard Weitz GmbH, in Arbeitsjacke im Kuhstall" width="800" height="1000" fetchpriority="high" onerror="this.onerror=null;this.src='gerhard-platzhalter.svg';">
+      </figure>
+      <div class="intro-text">
+        <span class="eyebrow">Gerhard Weitz GmbH · Bad Königshofen</span>
+        <h1 id="intro-h">Handwerk statt Fließband. <span>Ehrlich, sorgfältig und mit Herz.</span></h1>
+        <ul class="intro-points">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2f6b3b"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Gerhard kommt selbst.</strong> Über 30 Jahre Erfahrung, und er packt mit an.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2f6b3b"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Wir behandeln Ihren Hof wie unseren eigenen.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2f6b3b"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Wir sagen ehrlich, was Ihr Stall braucht. Und was nicht.</span></li>
+        </ul>
+        <p class="intro-offer">Unser Schwerpunkt: <strong>Futtertisch neu – die Herde frisst weiter.</strong></p>
+        <a class="more-link" href="#angebot">Mehr erfahren <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 1b. ANGEBOT KURZ (zweiter Bildschirm, ohne Knöpfe) ===== -->
+  <section id="angebot" class="offer" aria-labelledby="offer-h">
     <div class="container hero-grid">
       <div>
         <span class="eyebrow">Futtertischsanierung · Bad Königshofen und Umgebung</span>
-        <h1>Futtertisch wieder glatt und säurefest. <span>Die Herde frisst weiter.</span></h1>
-        <p class="exp-badge"><img src="favicon.svg" alt="" width="28" height="31"><span><strong>Gerhard, über 30 Jahre Erfahrung.</strong> Er kommt selbst.</span></p>
+        <h2 id="offer-h" class="offer-h">Futtertisch wieder glatt und säurefest. <span>Die Herde frisst weiter.</span></h2>
         <p class="lead">Wir fräsen den zerfressenen Beton ab und beschichten neu. Abschnitt für Abschnitt: ein Teil des Futtertisches bleibt immer frei.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary btn-big" data-link="tg" href="https://t.me/evahelll?text=Guten%20Tag%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Sanierung%20meines%20Futtertisches." target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 3.6 2.9 10.7c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.3ZM9.6 14.2l-.4 4-1.4-4.6 10.6-6.7-8.8 7.3Z"/></svg>
-            Fotos schicken – Einschätzung bekommen
-          </a>
-          <!-- SPRACH-ASSISTENTIN: Knopf startet Gespräch mit "Eva" im Browser (voice.js) -->
-          <button type="button" class="btn btn-secondary btn-big btn-voice" data-voice aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
-            Jetzt anrufen
-          </button>
-        </div>
-        <!-- TODO bestätigen: "Antwort meist am selben Tag" -->
-        <p class="cta-note">3 Fotos vom Futtertisch genügen. Antwort meist am selben Tag, per Telegram-Chat.</p>
-        <p class="cta-note voice-note">Sprechen Sie direkt im Browser mit unserer digitalen Assistentin. Mikrofon erlauben – fertig.</p>
         <ul class="trust-list">
           <!-- TODO bestätigen: Besichtigung kostenlos -->
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2f6b3b"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Besichtigung vor Ort kostenlos</li>
@@ -278,10 +278,6 @@
           <p class="bonus"><strong>Dazu:</strong> Beim selben Termin schaut Gerhard auf Wunsch auch Laufgänge, Melkstand und Wände an. Ohne Aufpreis.</p>
         </div>
       </div>
-      <div class="block-cta">
-        <a class="btn btn-primary" data-link="tg" href="https://t.me/evahelll?text=Guten%20Tag%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Sanierung%20meines%20Futtertisches." target="_blank" rel="noopener">Fotos schicken – Einschätzung bekommen</a>
-        <p class="cta-note">3 Fotos und die ungefähre Länge genügen.</p>
-      </div>
     </div>
   </section>
 
@@ -313,22 +309,14 @@
   <!-- ===== 5. WER KOMMT / BELEGE ===== -->
   <section id="chef" aria-labelledby="warum-h">
     <div class="container">
-      <div class="chef-grid">
-        <!-- FOTO: einfach die Datei gerhard.jpg (Hochformat 4:5, z. B. 800×1000 px) in diesen Ordner legen. Solange sie fehlt, erscheint der Platzhalter. -->
-        <figure class="portrait">
-          <img src="gerhard.jpg" alt="Gerhard, Inhaber der Gerhard Weitz GmbH" width="800" height="1000" onerror="this.onerror=null;this.src='gerhard-platzhalter.svg';">
-          <figcaption>Gerhard, Inhaber</figcaption>
-        </figure>
-        <div>
-          <span class="eyebrow">Wer zu Ihnen kommt</span>
-          <h2 id="warum-h">Gerhard kommt selbst. Seit über 30 Jahren.</h2>
-          <p class="lead">Kein Callcenter. Der Chef schaut sich Ihren Futtertisch an und arbeitet auf Ihrem Hof mit.</p>
-          <ul class="check-list">
-            <li>Ein Ansprechpartner vom ersten Foto bis zur Abnahme</li>
-            <li>Klare Auskunft, was Ihr Beton braucht und was nicht</li>
-            <li>Lohnt sich eine Sanierung nicht, sagt er es Ihnen</li>
-          </ul>
-        </div>
+      <div class="chef-text">
+        <span class="eyebrow">Wer zu Ihnen kommt</span>
+        <h2 id="warum-h">Ein Ansprechpartner. Vom ersten Foto bis zur Abnahme.</h2>
+        <p class="lead">Kein Callcenter. Der Chef schaut sich Ihren Futtertisch an und arbeitet auf Ihrem Hof mit.</p>
+        <ul class="check-list">
+          <li>Klare Auskunft, was Ihr Beton braucht und was nicht</li>
+          <li>Lohnt sich eine Sanierung nicht, sagt er es Ihnen</li>
+        </ul>
       </div>
 
       <ul class="facts-row" aria-label="Kurz gesagt">

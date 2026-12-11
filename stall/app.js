@@ -60,3 +60,24 @@ var CONTACT = {
     }
   });
 })();
+
+/* Mobile Leiste unten: erst zeigen, wenn man ca. 2 Bildschirme gescrollt hat
+   (oder den Abschnitt "Was bringt ein glatter Futtertisch?" erreicht). */
+(function () {
+  "use strict";
+  var bar = document.querySelector(".sticky-cta");
+  if (!bar) return;
+  var nutzen = document.getElementById("nutzen");
+  var ticking = false;
+  function check() {
+    ticking = false;
+    var limit = 2 * window.innerHeight;
+    if (nutzen) limit = Math.min(limit, nutzen.getBoundingClientRect().top + window.pageYOffset);
+    bar.classList.toggle("is-shown", window.pageYOffset > limit);
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(check); }
+  }, { passive: true });
+  window.addEventListener("resize", check);
+  check();
+})();
