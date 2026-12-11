@@ -18,7 +18,8 @@
   var lang = (document.documentElement.lang || "de").slice(0, 2);
   if (["de", "en", "uk"].indexOf(lang) < 0) lang = "de";
   var T = {
-    de: { dlg: "Gespräch mit Anna, KI-Managerin von NanoIT", connecting: "Verbinde …", allowMic: "Bitte Mikrofon erlauben, wenn Ihr Gerät fragt.",
+    de: { ai: "Anna ist eine KI, keine echte Person. Das Gespräch läuft über ElevenLabs und wird gespeichert.", priv: "Datenschutz",
+          dlg: "Gespräch mit Anna, KI-Managerin von NanoIT", connecting: "Verbinde …", allowMic: "Bitte Mikrofon erlauben, wenn Ihr Gerät fragt.",
           soon: "Gleich meldet sich Anna.", connected: "Verbunden – Anna, KI-Managerin, meldet sich", talk: "Sprechen Sie ganz normal. Zum Beenden: Auflegen.",
           speaking: "Anna spricht …", interrupt: "Sie können sie jederzeit unterbrechen.", listening: "Anna hört zu",
           ended: "Gespräch beendet", thanks: "Danke! Artur meldet sich bei Ihnen. Schreiben geht auch: Telegram-Knopf.",
@@ -27,7 +28,8 @@
           noMic: "Kein Mikrofon gefunden", noMicT: "An diesem Gerät gibt es kein Mikrofon. Schreiben Sie uns gern in Telegram.",
           fail: "Verbindung hat nicht geklappt", failT: "Bitte gleich noch einmal versuchen oder in Telegram schreiben.",
           old: "Ihr Browser kann das leider nicht", oldT: "Bitte einen aktuellen Browser nutzen oder in Telegram schreiben." },
-    en: { dlg: "Call with Anna, AI manager of NanoIT", connecting: "Connecting …", allowMic: "Please allow the microphone if your device asks.",
+    en: { ai: "Anna is an AI, not a real person. The call runs via ElevenLabs and is recorded.", priv: "Privacy",
+          dlg: "Call with Anna, AI manager of NanoIT", connecting: "Connecting …", allowMic: "Please allow the microphone if your device asks.",
           soon: "Anna will answer in a moment.", connected: "Connected – Anna, AI manager, is answering", talk: "Just talk normally. To finish: hang up.",
           speaking: "Anna is speaking …", interrupt: "You can interrupt her at any time.", listening: "Anna is listening",
           ended: "Call ended", thanks: "Thank you! Artur will get in touch. You can also write: Telegram button.",
@@ -36,7 +38,8 @@
           noMic: "No microphone found", noMicT: "This device has no microphone. Feel free to write to us on Telegram.",
           fail: "Connection failed", failT: "Please try again in a moment or write to us on Telegram.",
           old: "Your browser can't do this", oldT: "Please use a current browser or write to us on Telegram." },
-    uk: { dlg: "Розмова з Анною, ШІ-менеджеркою NanoIT", connecting: "З'єднання …", allowMic: "Дозвольте мікрофон, якщо пристрій запитає.",
+    uk: { ai: "Анна – це ШІ, не жива людина. Розмова йде через ElevenLabs і зберігається.", priv: "Політика конфіденційності",
+          dlg: "Розмова з Анною, ШІ-менеджеркою NanoIT", connecting: "З'єднання …", allowMic: "Дозвольте мікрофон, якщо пристрій запитає.",
           soon: "Зараз Анна відповість.", connected: "З'єднано – Анна, ШІ-менеджерка, відповідає", talk: "Говоріть як зазвичай. Щоб завершити: «Завершити».",
           speaking: "Анна говорить …", interrupt: "Її можна перебити будь-коли.", listening: "Анна слухає",
           ended: "Розмову завершено", thanks: "Дякуємо! Артур зв'яжеться з вами. Можна й написати: кнопка Telegram.",
@@ -59,13 +62,20 @@
   panel.innerHTML =
     '<div class="voice-panel-inner">' +
       '<span class="voice-dot" aria-hidden="true"></span>' +
-      '<div class="voice-text"><strong class="voice-status" aria-live="polite"></strong><span class="voice-hint"></span></div>' +
+      '<div class="voice-text"><strong class="voice-status" aria-live="polite"></strong><span class="voice-hint"></span>' +
+        '<span class="voice-ai"></span></div>' +
       '<button type="button" class="btn voice-hangup">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 9c-1.6 0-3.2.3-4.6.8v3.1c0 .4-.2.7-.6.9-1 .5-1.9 1.1-2.6 1.8-.2.2-.4.3-.7.3s-.5-.1-.7-.3L.3 13.1c-.2-.2-.3-.4-.3-.7s.1-.5.3-.7C3.3 8.9 7.4 7 12 7s8.7 1.9 11.7 4.7c.2.2.3.4.3.7s-.1.5-.3.7l-2.5 2.5c-.2.2-.4.3-.7.3s-.5-.1-.7-.3c-.8-.7-1.7-1.3-2.6-1.8-.3-.2-.6-.5-.6-.9V9.8C15.2 9.3 13.6 9 12 9Z"/></svg>' +
         '<span class="voice-hangup-label"></span>' +
       '</button>' +
     '</div>';
   document.body.appendChild(panel);
+  var aiEl = panel.querySelector(".voice-ai");
+  aiEl.textContent = T.ai + " ";
+  var privA = document.createElement("a");
+  privA.href = base + (lang === "uk" ? "privacy-uk.html" : "datenschutz.html") + "#sprach-assistentin";
+  privA.target = "_blank"; privA.rel = "noopener"; privA.textContent = T.priv;
+  aiEl.appendChild(privA);
   var statusEl = panel.querySelector(".voice-status");
   var hintEl = panel.querySelector(".voice-hint");
   var hangupBtn = panel.querySelector(".voice-hangup");
