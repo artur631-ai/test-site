@@ -235,8 +235,8 @@ p { margin: 0 0 1em; }
 .demo.live .demo-body p { color: var(--on-dark-muted); }
 .demo.live .tag { color: var(--gold); }
 .demo.live .chips li { background: rgba(255, 255, 255, .06); border-color: var(--dark-line); color: var(--on-dark); }
-.demo-eva { aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; background: radial-gradient(400px 220px at 50% 40%, #1d5a4c, var(--dark)); border-bottom: 1px solid var(--dark-line); }
-.demo-eva svg { width: 46%; max-width: 220px; height: auto; }
+.demo-ava { aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; background: radial-gradient(400px 220px at 50% 40%, #1d5a4c, var(--dark)); border-bottom: 1px solid var(--dark-line); }
+.demo-ava svg { width: 46%; max-width: 220px; height: auto; }
 @media (max-width: 560px) { .demo .btn { width: 100%; } }
 
 /* ---------- Team ---------- */

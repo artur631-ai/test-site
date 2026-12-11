@@ -1,5 +1,5 @@
 /* ===================================================================
-   SPRACH-ASSISTENTIN "EVA" (ElevenLabs Agents) – NanoIT
+   KI-MANAGERIN "ANNA" (ElevenLabs Agents) – NanoIT
    Knopf [data-voice] startet ein Gespräch direkt im Browser.
    - Sprache = <html lang> (de | en | uk), wird als Override an den Agenten übergeben.
    - Das Programm (vendor/) liegt auf diesem Server und wird ERST NACH DEM KLICK geladen;
@@ -18,27 +18,27 @@
   var lang = (document.documentElement.lang || "de").slice(0, 2);
   if (["de", "en", "uk"].indexOf(lang) < 0) lang = "de";
   var T = {
-    de: { dlg: "Gespräch mit Eva", connecting: "Verbinde …", allowMic: "Bitte Mikrofon erlauben, wenn Ihr Gerät fragt.",
-          soon: "Gleich meldet sich Eva.", connected: "Verbunden – Eva meldet sich", talk: "Sprechen Sie ganz normal. Zum Beenden: Auflegen.",
-          speaking: "Eva spricht …", interrupt: "Sie können sie jederzeit unterbrechen.", listening: "Eva hört zu",
+    de: { dlg: "Gespräch mit Anna, KI-Managerin von NanoIT", connecting: "Verbinde …", allowMic: "Bitte Mikrofon erlauben, wenn Ihr Gerät fragt.",
+          soon: "Gleich meldet sich Anna.", connected: "Verbunden – Anna, KI-Managerin, meldet sich", talk: "Sprechen Sie ganz normal. Zum Beenden: Auflegen.",
+          speaking: "Anna spricht …", interrupt: "Sie können sie jederzeit unterbrechen.", listening: "Anna hört zu",
           ended: "Gespräch beendet", thanks: "Danke! Artur meldet sich bei Ihnen. Schreiben geht auch: Telegram-Knopf.",
           hang: "Auflegen", close: "Schließen", micBlocked: "Mikrofon ist gesperrt",
           micBlockedT: "Bitte Mikrofon erlauben (Schloss-Symbol neben der Adresse) und noch einmal tippen. Oder schreiben Sie uns in Telegram.",
           noMic: "Kein Mikrofon gefunden", noMicT: "An diesem Gerät gibt es kein Mikrofon. Schreiben Sie uns gern in Telegram.",
           fail: "Verbindung hat nicht geklappt", failT: "Bitte gleich noch einmal versuchen oder in Telegram schreiben.",
           old: "Ihr Browser kann das leider nicht", oldT: "Bitte einen aktuellen Browser nutzen oder in Telegram schreiben." },
-    en: { dlg: "Call with Eva", connecting: "Connecting …", allowMic: "Please allow the microphone if your device asks.",
-          soon: "Eva will answer in a moment.", connected: "Connected – Eva is answering", talk: "Just talk normally. To finish: hang up.",
-          speaking: "Eva is speaking …", interrupt: "You can interrupt her at any time.", listening: "Eva is listening",
+    en: { dlg: "Call with Anna, AI manager of NanoIT", connecting: "Connecting …", allowMic: "Please allow the microphone if your device asks.",
+          soon: "Anna will answer in a moment.", connected: "Connected – Anna, AI manager, is answering", talk: "Just talk normally. To finish: hang up.",
+          speaking: "Anna is speaking …", interrupt: "You can interrupt her at any time.", listening: "Anna is listening",
           ended: "Call ended", thanks: "Thank you! Artur will get in touch. You can also write: Telegram button.",
           hang: "Hang up", close: "Close", micBlocked: "Microphone is blocked",
           micBlockedT: "Please allow the microphone (lock icon next to the address) and tap again. Or write to us on Telegram.",
           noMic: "No microphone found", noMicT: "This device has no microphone. Feel free to write to us on Telegram.",
           fail: "Connection failed", failT: "Please try again in a moment or write to us on Telegram.",
           old: "Your browser can't do this", oldT: "Please use a current browser or write to us on Telegram." },
-    uk: { dlg: "Розмова з Євою", connecting: "З'єднання …", allowMic: "Дозвольте мікрофон, якщо пристрій запитає.",
-          soon: "Зараз Єва відповість.", connected: "З'єднано – Єва відповідає", talk: "Говоріть як зазвичай. Щоб завершити: «Завершити».",
-          speaking: "Єва говорить …", interrupt: "Її можна перебити будь-коли.", listening: "Єва слухає",
+    uk: { dlg: "Розмова з Анною, ШІ-менеджеркою NanoIT", connecting: "З'єднання …", allowMic: "Дозвольте мікрофон, якщо пристрій запитає.",
+          soon: "Зараз Анна відповість.", connected: "З'єднано – Анна, ШІ-менеджерка, відповідає", talk: "Говоріть як зазвичай. Щоб завершити: «Завершити».",
+          speaking: "Анна говорить …", interrupt: "Її можна перебити будь-коли.", listening: "Анна слухає",
           ended: "Розмову завершено", thanks: "Дякуємо! Артур зв'яжеться з вами. Можна й написати: кнопка Telegram.",
           hang: "Завершити", close: "Закрити", micBlocked: "Мікрофон заблоковано",
           micBlockedT: "Дозвольте мікрофон (значок замка біля адреси) і натисніть ще раз. Або напишіть нам у Telegram.",
