@@ -1,4 +1,4 @@
-/* Stall & Haus Service – schlichtes, gut lesbares Layout. Keine externen Schriften/CDN. */
+/* Gerhard White GmbH – schlichtes, gut lesbares Layout. Keine externen Schriften/CDN. */
 :root {
   --green-900: #18321f;
   --green-800: #1f4228;
@@ -58,20 +58,19 @@ a:hover { color: var(--green-900); }
 .site-header {
   background: var(--paper);
   border-bottom: 1px solid var(--line);
-  position: sticky; top: 0; z-index: 50;
+  position: relative; /* bewusst NICHT sticky */
 }
 .header-inner { display: flex; align-items: center; gap: 16px; min-height: 68px; }
-.brand { display: flex; align-items: center; gap: 10px; min-height: 48px; text-decoration: none; color: var(--green-900); font-weight: 800; font-size: 19px; line-height: 1.15; }
-.brand svg { width: 40px; height: 40px; flex: 0 0 40px; }
-.brand small { display: block; font-weight: 500; font-size: 14px; color: var(--muted); }
+.brand { display: flex; align-items: center; min-height: 48px; padding: 6px 0; text-decoration: none; }
+.brand img { height: 54px; width: auto; }
 .main-nav { margin-left: auto; display: flex; gap: 4px; }
 .main-nav a { text-decoration: none; color: var(--text); padding: 10px 12px; border-radius: 10px; font-size: 17px; min-height: 44px; display: inline-flex; align-items: center; }
 .main-nav a:hover { background: var(--sand); }
 .header-cta { margin-left: 8px; }
 @media (max-width: 980px) { .main-nav { display: none; } .header-cta { margin-left: auto; } }
 @media (max-width: 420px) {
-  .brand { font-size: 17px; }
-  .brand small { display: none; }
+  .header-inner { gap: 10px; }
+  .brand img { height: 44px; }
   .header-cta .btn { padding: 10px 14px; font-size: 16px; }
 }
 
@@ -92,7 +91,7 @@ a:hover { color: var(--green-900); }
 .btn-ghost { background: transparent; color: var(--green-900); border-color: var(--line); }
 .btn-ghost:hover { background: var(--sand); }
 .is-soon { opacity: .75; }
-.soon-tag { font-size: 13px; font-weight: 600; background: var(--sand); color: var(--earth-700); border-radius: 999px; padding: 2px 8px; }
+.soon-tag { font-size: 16px; font-weight: 600; background: var(--sand); color: var(--earth-700); border-radius: 999px; padding: 2px 8px; }
 
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .cta-note { font-size: 16px; color: var(--muted); margin: 10px 0 0; }
@@ -110,7 +109,7 @@ h2 { font-size: clamp(27px, 4.2vw, 38px); }
 h3 { font-size: 22px; }
 p { margin: 0 0 1em; }
 .lead { font-size: clamp(19px, 2.4vw, 22px); color: #2b2b26; }
-.eyebrow { display: inline-block; font-weight: 700; color: var(--earth-700); text-transform: uppercase; letter-spacing: .08em; font-size: 15px; margin-bottom: 8px; }
+.eyebrow { display: inline-block; font-weight: 700; color: var(--earth-700); text-transform: uppercase; letter-spacing: .08em; font-size: 16px; margin-bottom: 8px; }
 .section-head { max-width: 760px; margin-bottom: 28px; }
 
 /* ---------- Hero ---------- */
@@ -133,7 +132,7 @@ p { margin: 0 0 1em; }
 .card h3 { margin-bottom: .35em; }
 .card p:last-child { margin-bottom: 0; }
 .card-main { border: 3px solid var(--green-600); position: relative; }
-.badge { display: inline-block; background: var(--green-600); color: #fff; font-size: 14px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+.badge { display: inline-block; background: var(--green-600); color: #fff; font-size: 16px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
 .icon { width: 44px; height: 44px; margin-bottom: 10px; }
 
 .check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
@@ -151,7 +150,7 @@ p { margin: 0 0 1em; }
 
 .fact { background: var(--green-100); border-left: 6px solid var(--green-600); border-radius: 10px; padding: 18px 20px; }
 .fact p { margin: 0 0 .4em; }
-.fact .src { font-size: 15px; color: var(--muted); margin: 0; }
+.fact .src { font-size: 16px; color: var(--muted); margin: 0; }
 .fact-num { font-size: 30px; font-weight: 800; color: var(--green-800); line-height: 1.1; display: block; margin-bottom: 4px; }
 
 /* ---------- Steps ---------- */
@@ -172,26 +171,34 @@ p { margin: 0 0 1em; }
 .work-steps li::before { content: counter(w); width: 40px; height: 40px; border-radius: 10px; background: var(--earth-700); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 .work-steps strong { display: block; color: var(--green-900); }
 
-/* ---------- Form ---------- */
-.form-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-@media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
-.field { display: flex; flex-direction: column; gap: 6px; }
-.field.full { grid-column: 1 / -1; }
-label { font-weight: 700; }
-.hint { font-weight: 400; color: var(--muted); font-size: 16px; }
-input, select, textarea {
-  font: inherit; font-size: 18px; color: var(--text);
-  min-height: 52px; padding: 10px 14px; width: 100%;
-  border: 2px solid #b9ab8c; border-radius: 10px; background: #fff;
-}
-textarea { min-height: 120px; resize: vertical; }
-input:focus, select:focus, textarea:focus { border-color: var(--green-600); outline: 3px solid rgba(47,107,59,.25); outline-offset: 0; }
-.output { margin-top: 18px; display: none; }
-.output.show { display: block; }
-.output textarea { background: var(--cream); font-size: 16px; min-height: 180px; }
-.status { font-weight: 700; color: var(--green-700); min-height: 1.6em; margin: 10px 0; }
-.privacy-note { font-size: 15px; color: var(--muted); margin-top: 12px; }
+/* ---------- Erfahrung (Hero) ---------- */
+.exp-badge { display: inline-flex; align-items: center; gap: 12px; background: var(--paper); border: 2px solid var(--earth-500); border-radius: 12px; padding: 10px 16px; margin: 0 0 18px; font-size: 18px; color: var(--text); }
+.exp-badge img { width: 28px; height: auto; flex: 0 0 28px; }
+.exp-badge strong { color: var(--green-900); }
+
+/* ---------- Der Chef ---------- */
+.chef-grid { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 40px; align-items: start; }
+@media (max-width: 760px) { .chef-grid { grid-template-columns: 1fr; gap: 24px; } }
+.portrait { margin: 0; background: var(--sand); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow); }
+@media (max-width: 760px) { .portrait { max-width: 300px; } }
+.portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: var(--sand) url("gerhard-platzhalter.svg") center / cover no-repeat; }
+.portrait figcaption { font-size: 16px; font-weight: 700; color: var(--green-900); text-align: center; margin-top: 8px; }
+.facts-row { list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 760px) { .facts-row { grid-template-columns: 1fr; } }
+.facts-row .fact p { margin: 0; }
+.onsite { margin-top: 24px; }
+.onsite .check-list { grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+@media (max-width: 640px) { .onsite .check-list { grid-template-columns: 1fr; } }
+
+/* ---------- Kundenstimmen (noch versteckt) ---------- */
+.quote { margin: 0; }
+.quote blockquote { margin: 0 0 12px; font-size: 19px; }
+.quote figcaption { font-size: 16px; font-weight: 700; color: var(--earth-700); }
+
+/* ---------- Anfrage (nur Chat) ---------- */
+.anfrage { text-align: center; background: var(--green-100); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.anfrage .lead { max-width: 640px; margin: 0 auto 22px; }
+.anfrage .btn-big { min-height: 64px; font-size: 21px; padding: 16px 32px; }
 
 /* ---------- FAQ ---------- */
 .faq details { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; }
@@ -219,6 +226,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--green-600); outl
 .site-footer { background: #11241a; color: #cfd8cc; padding: 32px 0; font-size: 16px; }
 @media (max-width: 760px) { .site-footer { padding-bottom: 104px; } }
 .site-footer a { color: #fff; display: inline-flex; min-height: 44px; align-items: center; }
+.footer-brand { display: flex; flex-direction: column; gap: 10px; }
+.footer-brand img { height: 52px; width: auto; filter: brightness(0) invert(.9); }
 .footer-inner { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 

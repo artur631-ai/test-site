@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 112" role="img" aria-labelledby="t">
+  <title id="t">Gerhard White GmbH</title>
+  <!-- Firmenname: bei Änderung (z. B. "Gerhard Weiß") in ALLEN Dateien "Gerhard White" suchen und ersetzen -->
+  <path d="M50 4 92 17v39c0 26-18 43-42 52C26 99 8 82 8 56V17Z" fill="#1f4228"/>
+  <g fill="none" stroke="#f7f2e7" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42.9 44.1A14 14 0 1 0 47 54H36"/>
+    <path d="M53 41l6 26 7-17 7 17 6-26"/>
+  </g>
+  <path d="M28 84h44" stroke="#d9a441" stroke-width="6" stroke-linecap="round"/>
+  <text x="114" y="58" font-family="system-ui, 'Segoe UI', Roboto, Arial, sans-serif" font-size="40" font-weight="800" fill="#1f4228" textLength="278" lengthAdjust="spacingAndGlyphs">Gerhard White</text>
+  <text x="115" y="91" font-family="system-ui, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="700" fill="#6b4a24" letter-spacing="1" textLength="276" lengthAdjust="spacingAndGlyphs">GmbH · FUTTERTISCH · STALL</text>
+</svg>

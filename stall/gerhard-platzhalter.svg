@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Platzhalter: Foto von Gerhard folgt">
+  <rect width="400" height="500" fill="#ede4d0"/>
+  <circle cx="200" cy="190" r="78" fill="#c8b994"/>
+  <path d="M60 500c0-108 62-178 140-178s140 70 140 178Z" fill="#c8b994"/>
+  <path d="M150 342l50 64 50-64" fill="none" stroke="#ede4d0" stroke-width="10" stroke-linejoin="round"/>
+  <text x="200" y="470" text-anchor="middle" font-family="system-ui, Arial, sans-serif" font-size="24" font-weight="700" fill="#6b4a24">Foto folgt</text>
+</svg>
