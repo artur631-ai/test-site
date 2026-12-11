@@ -240,9 +240,11 @@ p { margin: 0 0 1em; }
 @media (max-width: 560px) { .demo .btn { width: 100%; } }
 
 /* ---------- Team ---------- */
-.team { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-@media (max-width: 1060px) { .team { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 620px) { .team { grid-template-columns: 1fr 1fr; gap: 12px; } }
+.team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 620px) {
+  .team { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 12px; }
+  .team > .member { flex: 0 0 calc(50% - 6px); }
+}
 .member { margin: 0; }
 .member .ph { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: linear-gradient(180deg, #1a4a40, #0e3029); border: 1px solid var(--dark-line); }
 .member .ph picture { display: block; height: 100%; }
