@@ -6,7 +6,8 @@
    2) UTM: utm_source/medium/campaign/term/content und gclid aus der Adresse werden
       an die Telegram-Nachricht angehängt und an die Sprachlinks weitergegeben.
       Keine Speicherung im Browser.
-   3) Sanftes Einblenden beim Scrollen, Rechner. */
+   3) Sanftes Einblenden beim Scrollen, Rechner.
+   4) Menü in der Kopfzeile (Knopf „Menü“ unter 900 px). */
 (function () {
   "use strict";
   var d = document, root = d.documentElement;
@@ -70,6 +71,30 @@
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     items.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- 4) Menü in der Kopfzeile ---------- */
+  var navBtn = d.querySelector(".nav-toggle"), nav = d.getElementById("site-nav");
+  if (navBtn && nav) {
+    var setNav = function (open) {
+      nav.classList.toggle("open", open);
+      navBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    navBtn.addEventListener("click", function () { setNav(navBtn.getAttribute("aria-expanded") !== "true"); });
+    nav.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        var id = a.getAttribute("href").slice(1), el = d.getElementById(id);
+        if (!el) return;
+        e.preventDefault();
+        setNav(false); /* erst schließen, dann scrollen – sonst verschiebt die zugeklappte Liste das Ziel */
+        el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        try { history.replaceState(null, "", "#" + id); } catch (er) { /* ignorieren */ }
+        window.nanoTrack("nav_click", { section: id });
+      });
+    });
+    d.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) { setNav(false); navBtn.focus(); }
+    });
   }
 
   /* Rechner */
