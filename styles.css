@@ -280,7 +280,7 @@ main section[id] { scroll-margin-top: 12px; }
 @media (max-width: 560px) { .demo .btn { width: 100%; } }
 
 /* ---------- Team ---------- */
-.team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 780px; margin-inline: auto; }
 @media (max-width: 620px) {
   .team { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 12px; }
   .team > .member { flex: 0 0 calc(50% - 6px); }
@@ -292,7 +292,7 @@ main section[id] { scroll-margin-top: 12px; }
 .member figcaption { padding: 12px 4px 0; }
 .member .nm { display: block; font-size: 19px; font-weight: 700; color: #fff; line-height: 1.25; }
 .member .rl { display: block; font-size: 16px; color: var(--gold); line-height: 1.35; margin-top: 4px; }
-.member.lead-member .ph { border: 2px solid var(--gold); }
+.member.lead-member .ph { border: 1px solid var(--dark-line); }
 .team-plus { margin-top: 24px; display: flex; gap: 18px; align-items: center; border: 1px dashed var(--dark-line); border-radius: var(--radius); padding: 18px 20px; }
 .team-plus .ava { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 50%; background: var(--gold); color: #1a1a12; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; }
 .team-plus p { margin: 0; color: var(--on-dark-muted); font-size: 17px; }
@@ -537,9 +537,9 @@ html.modal-open, html.modal-open body { overflow: hidden; }
 
 /* Karte von Anna (klickbar → Telegram) */
 .member-link { display: block; color: inherit; text-decoration: none; border-radius: var(--radius); }
-.member-link .ph { display: block; position: relative; border: 2px solid var(--gold); transition: transform .2s ease, box-shadow .2s ease; }
-.member-link:hover .ph, .member-link:focus-visible .ph { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(226, 181, 78, .3); }
-.member-link .ph-tg { position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: #1a1a12; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
+.member-link .ph { display: block; position: relative; border: 1px solid var(--dark-line); transition: transform .2s ease, box-shadow .2s ease; }
+.member-link:hover .ph, .member-link:focus-visible .ph { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, .3); }
+.member-link .ph-tg { position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; border-radius: 50%; background: rgba(0, 0, 0, .5); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
 .member-link .ph-tg svg { width: 22px; height: 22px; }
 .member-link .cap { display: block; padding: 12px 4px 0; }
-.member-link:hover .nm { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.member-link:hover .nm { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .5); text-underline-offset: 4px; }
