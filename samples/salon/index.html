@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Салон Люмі — краса та догляд (сайт-приклад)</title>
+<meta name="description" content="Демонстраційний сайт-приклад салону краси (вигаданий бренд «Салон Люмі»). Витрина NanoIT — nanoitstudio.com.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23A8577A'/%3E%3Ctext x='32' y='44' font-size='38' font-family='Georgia,serif' fill='%23fff' text-anchor='middle'%3E%D0%9B%3C/text%3E%3C/svg%3E">
+<style>
+/* =========================================================================
+   ГНУЧКИЙ ШАБЛОН — міняйте тільки змінні нижче, і сайт перефарбовується
+   під будь-яку нішу (ресторан, клініка, сервіс, студія тощо).
+   --brand / --brand-2 — головний колір і пара для градієнтів.
+   --accent — акцент (ціни, зірочки). --font / --font-display — шрифти.
+   ========================================================================= */
+:root{
+  --brand:#A8577A;            /* головний колір бренду */
+  --brand-2:#5E2A4E;          /* темна пара для градієнтів */
+  --accent:#C9A227;           /* акцент (золото) */
+  --ink:#2B2026;              /* основний текст */
+  --muted:#7B6E74;            /* другорядний текст */
+  --bg:#FBF6F3;               /* фон сторінки */
+  --surface:#FFFFFF;          /* картки */
+  --line:#EFE4E0;             /* тонкі лінії/рамки */
+  --radius:18px;              /* заокруглення */
+  --maxw:1120px;              /* ширина контенту */
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --shadow:0 10px 30px rgba(94,42,78,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0 0 .4em;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,7vw,3.4rem)}
+h2{font-size:clamp(1.6rem,5vw,2.4rem)}
+p{margin:0 0 1em}
+.container{max-width:var(--maxw);margin-inline:auto;padding-inline:20px}
+.section{padding:56px 0}
+.section-head{max-width:640px;margin:0 auto 32px;text-align:center}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);margin-bottom:10px}
+.muted{color:var(--muted)}
+
+/* Кнопки — мінімум 44px у висоту, великі та клікабельні */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;
+  border-radius:999px;font-size:17px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;
+  transition:transform .12s ease,box-shadow .12s ease,background .12s ease;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:var(--shadow)}
+.btn-primary:hover{background:var(--brand-2)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.btn-light{background:#fff;color:var(--brand-2)}
+.btn-light:hover{background:#f6edf1}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+
+/* Шапка (НЕ липка) */
+.topbar{background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:grid;place-items:center;color:#fff;font-family:var(--font-display);font-size:26px;font-weight:700;flex:none}
+.brand-name{font-family:var(--font-display);font-size:22px;font-weight:700;line-height:1.1}
+.brand-tag{font-size:13px;color:var(--muted)}
+.topbar .btn{min-height:46px;padding:10px 20px;font-size:16px}
+
+/* Тонка плашка «це приклад» */
+.ribbon{background:var(--brand-2);color:#fff;text-align:center;font-size:13px;letter-spacing:.03em;padding:7px 16px}
+
+/* Герой */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(1200px 500px at 85% -10%,rgba(201,162,39,.35),transparent 60%),
+    radial-gradient(900px 500px at 0% 120%,rgba(255,255,255,.18),transparent 55%),
+    linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);}
+.hero::after{content:"";position:absolute;inset:0;opacity:.14;pointer-events:none;
+  background-image:radial-gradient(circle at 20% 30%,#fff 2px,transparent 2.5px),radial-gradient(circle at 70% 60%,#fff 2px,transparent 2.5px);
+  background-size:46px 46px}
+.hero-inner{position:relative;z-index:1;max-width:720px;padding:72px 0 80px}
+.hero h1{color:#fff}
+.hero p{font-size:clamp(1.05rem,2.6vw,1.3rem);color:rgba(255,255,255,.92);max-width:560px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.hero-badges{display:flex;gap:20px;flex-wrap:wrap;margin-top:34px;font-size:15px;color:rgba(255,255,255,.9)}
+.hero-badges b{display:block;font-family:var(--font-display);font-size:26px;color:#fff}
+
+/* Послуги */
+.grid{display:grid;gap:18px}
+.services{grid-template-columns:repeat(2,1fr)}
+.service{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.service h3{font-size:19px;margin-bottom:6px}
+.service .price{font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--brand);white-space:nowrap}
+.service .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.service .desc{font-size:15px;color:var(--muted);margin:0}
+
+/* Майстри */
+.masters{grid-template-columns:repeat(4,1fr)}
+.master{text-align:center}
+.avatar{width:104px;height:104px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;
+  color:#fff;font-family:var(--font-display);font-size:38px;font-weight:700;box-shadow:var(--shadow)}
+.master h3{font-size:19px;margin-bottom:2px}
+.master .role{font-size:15px;color:var(--brand);font-weight:600}
+
+/* Галерея */
+.gallery{grid-template-columns:repeat(3,1fr)}
+.shot{aspect-ratio:4/5;border-radius:var(--radius);position:relative;overflow:hidden;box-shadow:var(--shadow);
+  display:grid;place-items:end;padding:16px;color:#fff;font-weight:700;font-size:15px;letter-spacing:.02em}
+.shot span{position:relative;z-index:1;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.shot::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.35))}
+
+/* Відгуки */
+.reviews{grid-template-columns:repeat(2,1fr)}
+.review{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.stars{color:var(--accent);font-size:18px;letter-spacing:2px;margin-bottom:10px}
+.review p{font-size:17px;margin-bottom:14px}
+.review .who{display:flex;align-items:center;gap:12px;font-weight:600}
+.review .who .ava{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:700}
+
+/* Запис */
+.book{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);color:#fff;border-radius:26px;padding:40px 28px;box-shadow:var(--shadow)}
+.book h2{color:#fff}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.book-side .btn{width:100%;margin-bottom:12px}
+.book-phone{font-family:var(--font-display);font-size:26px;font-weight:700;color:#fff;text-decoration:none;display:inline-block;margin-top:6px}
+.book-note{font-size:14px;color:rgba(255,255,255,.85)}
+.form{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:20px}
+.form label{display:block;font-size:14px;font-weight:600;margin:0 0 6px;color:rgba(255,255,255,.95)}
+.form .field{margin-bottom:14px}
+.form input,.form select{width:100%;min-height:50px;font-size:16px;font-family:inherit;color:var(--ink);
+  background:#fff;border:1px solid rgba(255,255,255,.4);border-radius:12px;padding:12px 14px}
+.form-msg{display:none;background:#fff;color:var(--brand-2);border-radius:12px;padding:14px 16px;font-size:15px;font-weight:600;margin-bottom:14px}
+.form-msg.on{display:block}
+
+/* Контакти */
+.contacts{grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.info-list{list-style:none;padding:0;margin:0}
+.info-list li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.info-list li:last-child{border-bottom:0}
+.info-list .ic{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;background:#f6edf1;color:var(--brand)}
+.info-list b{display:block;font-size:15px}
+.info-list span{color:var(--muted);font-size:15px}
+.map{border-radius:var(--radius);min-height:280px;position:relative;overflow:hidden;border:1px solid var(--line);
+  background:
+    linear-gradient(0deg,rgba(168,87,122,.06),rgba(168,87,122,.06)),
+    repeating-linear-gradient(0deg,#f3eae6 0 38px,#efe4e0 38px 40px),
+    repeating-linear-gradient(90deg,#f3eae6 0 38px,#efe4e0 38px 40px);
+  display:grid;place-items:center;text-align:center;padding:20px}
+.map .pin{width:54px;height:54px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--brand);
+  box-shadow:0 8px 18px rgba(94,42,78,.35);margin:0 auto 16px;position:relative}
+.map .pin::after{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;background:#fff;border-radius:50%}
+.map b{font-family:var(--font-display);font-size:20px}
+
+/* Футер */
+.site-foot{background:var(--ink);color:#e9dfe3;padding:30px 0;text-align:center;font-size:14px}
+.site-foot a{color:#fff;text-decoration:underline}
+.site-foot .small{color:#b7a7ad;margin-top:6px;font-size:13px}
+
+/* ===== Адаптив ===== */
+@media (max-width:860px){
+  .masters{grid-template-columns:repeat(2,1fr)}
+  .book-grid{grid-template-columns:1fr}
+  .contacts{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .section{padding:44px 0}
+  .services,.gallery,.reviews{grid-template-columns:1fr}
+  .topbar-inner{justify-content:center;text-align:center}
+  .topbar .brand{flex-direction:row}
+  .hero-inner{padding:54px 0 60px}
+  .hero-cta .btn,.topbar .btn{width:100%}
+  .book{padding:30px 20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Демонстраційний приклад сайту · бренд і всі дані вигадані</div>
+
+<!-- Шапка (не липка) -->
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#top" aria-label="Салон Люмі — на початок">
+      <span class="brand-mark" aria-hidden="true">Л</span>
+      <span>
+        <span class="brand-name">Салон Люмі</span>
+        <span class="brand-tag">краса та догляд у центрі Києва</span>
+      </span>
+    </a>
+    <a class="btn btn-primary" href="#zapys">Записатися онлайн</a>
+  </div>
+</header>
+
+<!-- Герой -->
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <h1>Ваша краса — у надійних руках</h1>
+    <p>Затишний салон краси з уважними майстрами. Стрижки, фарбування, манікюр, догляд за обличчям — і запис онлайн за одну хвилину, без дзвінків.</p>
+    <div class="hero-cta">
+      <a class="btn btn-light" href="#zapys">Записатися онлайн</a>
+      <a class="btn btn-ghost" href="#poslugy" style="color:#fff;border-color:rgba(255,255,255,.5)">Послуги та ціни</a>
+    </div>
+    <div class="hero-badges">
+      <div><b>8+</b> послуг краси</div>
+      <div><b>4</b> досвідчені майстри</div>
+      <div><b>1 хв</b> запис онлайн</div>
+    </div>
+  </div>
+</section>
+
+<!-- Послуги -->
+<section class="section" id="poslugy">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Послуги та ціни</span>
+      <h2>Усе для вашого образу</h2>
+      <p class="muted">Прозорі ціни у гривнях. Остаточну вартість майстер підтверджує перед послугою.</p>
+    </div>
+    <div class="grid services">
+      <article class="service"><div class="row"><h3>Жіноча стрижка</h3><span class="price">450 ₴</span></div><p class="desc">Стрижка та укладка з урахуванням форми обличчя.</p></article>
+      <article class="service"><div class="row"><h3>Чоловіча стрижка</h3><span class="price">300 ₴</span></div><p class="desc">Класична або сучасна стрижка, корекція бороди.</p></article>
+      <article class="service"><div class="row"><h3>Укладка та зачіска</h3><span class="price">350 ₴</span></div><p class="desc">Святкова укладка або вечірня зачіска до події.</p></article>
+      <article class="service"><div class="row"><h3>Фарбування волосся</h3><span class="price">від 900 ₴</span></div><p class="desc">Тонування, мелірування, складне фарбування.</p></article>
+      <article class="service"><div class="row"><h3>Манікюр з покриттям</h3><span class="price">500 ₴</span></div><p class="desc">Апаратний манікюр і стійке гель-покриття.</p></article>
+      <article class="service"><div class="row"><h3>Педикюр</h3><span class="price">650 ₴</span></div><p class="desc">Доглянуті стопи, покриття на вибір.</p></article>
+      <article class="service"><div class="row"><h3>Брови та вії</h3><span class="price">400 ₴</span></div><p class="desc">Корекція й фарбування брів, ламінування вій.</p></article>
+      <article class="service"><div class="row"><h3>Догляд за обличчям</h3><span class="price">700 ₴</span></div><p class="desc">Чистка, зволоження та масаж обличчя.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- Майстри -->
+<section class="section" id="maystry" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Наша команда</span>
+      <h2>Майстри, яким довіряють</h2>
+      <p class="muted">Вигадані персонажі для прикладу — у вашому сайті тут будуть ваші справжні майстри з фото.</p>
+    </div>
+    <div class="grid masters">
+      <div class="master"><div class="avatar" style="background:linear-gradient(135deg,#A8577A,#5E2A4E)">ОК</div><h3>Олена К.</h3><div class="role">Стиліст-колорист</div></div>
+      <div class="master"><div class="avatar" style="background:linear-gradient(135deg,#C9A227,#8A6410)">МД</div><h3>Марина Д.</h3><div class="role">Нейл-майстер</div></div>
+      <div class="master"><div class="avatar" style="background:linear-gradient(135deg,#6E8B74,#33513c)">СР</div><h3>Софія Р.</h3><div class="role">Майстер брів та вій</div></div>
+      <div class="master"><div class="avatar" style="background:linear-gradient(135deg,#7A6E9B,#3c2f5e)">ІВ</div><h3>Ірина В.</h3><div class="role">Косметолог-естетист</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Галерея -->
+<section class="section" id="galereya">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Галерея</span>
+      <h2>Атмосфера салону</h2>
+      <p class="muted">Плейсхолдери для прикладу — замініть на справжні фото інтер’єру та робіт.</p>
+    </div>
+    <div class="grid gallery">
+      <div class="shot" style="background:linear-gradient(135deg,#A8577A,#5E2A4E)"><span>Зона стрижки</span></div>
+      <div class="shot" style="background:linear-gradient(135deg,#C9A227,#7a5a10)"><span>Манікюрний стіл</span></div>
+      <div class="shot" style="background:linear-gradient(135deg,#6E8B74,#2f4a38)"><span>Фарбування</span></div>
+      <div class="shot" style="background:linear-gradient(135deg,#7A6E9B,#352a57)"><span>Догляд за обличчям</span></div>
+      <div class="shot" style="background:linear-gradient(135deg,#B5838D,#6d435a)"><span>Зона очікування</span></div>
+      <div class="shot" style="background:linear-gradient(135deg,#C98A6A,#7a4a30)"><span>Укладка</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Відгуки -->
+<section class="section" id="vidguky" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Відгуки</span>
+      <h2>Що кажуть клієнти</h2>
+      <p class="muted">Вигадані відгуки для прикладу.</p>
+    </div>
+    <div class="grid reviews">
+      <div class="review"><div class="stars" aria-label="5 з 5">★★★★★</div><p>«Найкраща стрижка за останні роки! Олена справжня чарівниця, і салон дуже затишний.»</p><div class="who"><span class="ava" style="background:#A8577A">Н</span>Наталя</div></div>
+      <div class="review"><div class="stars" aria-label="5 з 5">★★★★★</div><p>«Манікюр тримається три тижні, майстер уважний до дрібниць. Вийшла в чудовому настрої.»</p><div class="who"><span class="ava" style="background:#C9A227">В</span>Вікторія</div></div>
+      <div class="review"><div class="stars" aria-label="5 з 5">★★★★★</div><p>«Записалася через асистента за хвилину, без жодного дзвінка. Дуже зручно, прийшла — і все готово.»</p><div class="who"><span class="ava" style="background:#6E8B74">Д</span>Дарина</div></div>
+      <div class="review"><div class="stars" aria-label="5 з 5">★★★★★</div><p>«Привітний персонал, усе акуратно і точно за часом. Рекомендую всім знайомим.»</p><div class="who"><span class="ava" style="background:#7A6E9B">О</span>Олег</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Онлайн-запис -->
+<section class="section" id="zapys">
+  <div class="container">
+    <div class="book">
+      <div class="section-head" style="margin-bottom:24px;text-align:left;max-width:none">
+        <span class="eyebrow" style="color:#fff">Онлайн-запис</span>
+        <h2>Записатися до салону</h2>
+        <p style="color:rgba(255,255,255,.9);margin:0">Найшвидше — через нашого ШІ-асистента: він підкаже вільний час і запише вас за хвилину. Або зателефонуйте.</p>
+      </div>
+      <div class="book-grid">
+        <div class="book-side">
+          <a class="btn btn-light" href="/demos/assistant/?lang=uk">💬 Записатися через ШІ-асистента</a>
+          <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="tel:+380441234567">📞 Зателефонувати</a>
+          <a class="book-phone" href="tel:+380441234567">+380 (44) 123-45-67</a>
+          <p class="book-note">Пн–Пт 9:00–20:00 · Сб 10:00–18:00</p>
+        </div>
+        <form class="form" id="book-form" autocomplete="off" novalidate>
+          <div class="form-msg" id="book-msg" role="status"></div>
+          <div class="field"><label for="bf-name">Ваше ім’я</label><input id="bf-name" name="name" type="text" placeholder="Напр. Олена" maxlength="60"></div>
+          <div class="field"><label for="bf-phone">Телефон</label><input id="bf-phone" name="phone" type="tel" inputmode="tel" placeholder="+380 __ ___ __ __" maxlength="20"></div>
+          <div class="field"><label for="bf-service">Послуга</label>
+            <select id="bf-service" name="service">
+              <option>Жіноча стрижка</option><option>Чоловіча стрижка</option><option>Укладка та зачіска</option>
+              <option>Фарбування волосся</option><option>Манікюр з покриттям</option><option>Педикюр</option>
+              <option>Брови та вії</option><option>Догляд за обличчям</option>
+            </select>
+          </div>
+          <div class="field"><label for="bf-date">Бажана дата</label><input id="bf-date" name="date" type="date"></div>
+          <button type="submit" class="btn btn-light" style="width:100%">Надіслати заявку</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Контакти -->
+<section class="section" id="kontakty" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Контакти</span>
+      <h2>Як нас знайти</h2>
+      <p class="muted">Адреса, телефон і час роботи вигадані — для прикладу.</p>
+    </div>
+    <div class="grid contacts">
+      <ul class="info-list">
+        <li><span class="ic" aria-hidden="true">📍</span><span><b>Адреса</b><span>Київ, вул. Квіткова, 12 (вигадана)</span></span></li>
+        <li><span class="ic" aria-hidden="true">📞</span><span><b>Телефон</b><span><a href="tel:+380441234567" style="color:var(--brand);text-decoration:none">+380 (44) 123-45-67</a></span></span></li>
+        <li><span class="ic" aria-hidden="true">🕙</span><span><b>Години роботи</b><span>Пн–Пт 9:00–20:00 · Сб 10:00–18:00 · Нд — вихідний</span></span></li>
+        <li><span class="ic" aria-hidden="true">✉️</span><span><b>Пошта</b><span>hello@salon-lumi.example (вигадана)</span></span></li>
+      </ul>
+      <div class="map" role="img" aria-label="Схематична мапа-заглушка: вул. Квіткова, 12, Київ (приклад)">
+        <div>
+          <div class="pin" aria-hidden="true"></div>
+          <b>вул. Квіткова, 12</b>
+          <div class="muted" style="color:rgba(43,32,38,.6)">Київ · приклад розташування</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Футер -->
+<footer class="site-foot">
+  <div class="container">
+    <p>Сайт-приклад від <a href="https://nanoitstudio.com">NanoIT · nanoitstudio.com</a></p>
+    <p class="small">«Салон Люмі» — вигаданий бренд. Назва, послуги, ціни, майстри, відгуки, адреса й телефон вигадані та наведені лише для демонстрації.</p>
+  </div>
+</footer>
+
+<script>
+/* Форма — лише демонстрація: нічого не надсилається й не зберігається. */
+(function(){
+  var f=document.getElementById('book-form'),m=document.getElementById('book-msg');
+  if(!f)return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=(document.getElementById('bf-name').value||'').trim();
+    m.textContent=(name?('Дякуємо, '+name+'! '):'Дякуємо! ')+'Це демонстраційний сайт-приклад, тож заявка не надсилається. На справжньому сайті вона миттєво прийде майстрові. Записатися вже зараз — кнопкою «ШІ-асистент» або за телефоном.';
+    m.classList.add('on');
+    m.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
