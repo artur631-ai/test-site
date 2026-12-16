@@ -61,17 +61,6 @@ a { color: inherit; }
 }
 .skip-link:focus { clip-path: none; }
 
-/* ENTWURF-Plakette */
-.draft-banner {
-  background: repeating-linear-gradient(135deg, #E7D3A8 0 14px, #DFC795 14px 28px);
-  color: var(--ink);
-  text-align: center;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: .04em;
-  padding: 10px 16px;
-}
-
 /* ---------- Header (nicht sticky) ---------- */
 .site-header { position: relative; background: linear-gradient(180deg, var(--ink-2) 0%, var(--ink) 100%); color: var(--on-dark); border-bottom: 1px solid rgba(255,255,255,.07); box-shadow: 0 12px 32px -20px rgba(0,0,0,.7); }
 .header-inner { display: flex; align-items: center; gap: 24px; min-height: 84px; }

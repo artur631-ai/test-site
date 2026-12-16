@@ -21,9 +21,6 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- DRAFT banner: remove before publishing -->
-<div class="draft-banner" role="note">ENTWURF / DRAFT – not published. Prices, copy and details are still being reviewed.</div>
-
 <header class="site-header">
   <div class="container header-inner">
     <!-- BRAND -->
@@ -660,14 +657,6 @@
     };
     inputs.forEach(function (id) { $(id).addEventListener('input', update); $(id).addEventListener('change', update); });
     update();
-  }
-  var form = document.querySelector('[data-draft-form]');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var st = form.querySelector('[data-form-status]');
-      if (st) { st.classList.add('on'); st.setAttribute('tabindex', '-1'); st.focus(); }
-    });
   }
 })();
 </script>
