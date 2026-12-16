@@ -207,7 +207,7 @@
     notify('n_slot', function () { return { service: svcName(svc), slot: fmtSlot(d) }; });
     renderOwner();
     bot('b_name', function () { return { slot: fmtSlot(d) }; });
-    setTimeout(function () { input.focus({ preventScroll: true }); }, DELAY + 20);
+    if (!S.auto) setTimeout(function () { input.focus({ preventScroll: true }); }, DELAY + 20);
   }
   function gotName(v) {
     if (!validName(v)) { input.setAttribute('aria-invalid', 'true'); return bot('b_name_bad'); }
@@ -278,11 +278,13 @@
   chatEl.addEventListener('click', function (e) {
     var b = e.target.closest('[data-choice]');
     if (!b) return;
+    S.auto = false;
     var c = S.choices[+b.getAttribute('data-choice')];
     if (c) c.run();
   });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    S.auto = false;
     var v = input.value;
     input.value = '';
     onText(v);
@@ -291,13 +293,43 @@
   document.getElementById('restart').addEventListener('click', start);
   I.onChange(render);
 
+  /* ---------- self-playing scenario ---------- */
+  function autoplay() {
+    var g = gen;
+    var steps = [
+      function () { userSays(t('q_book')); doBook(null); },
+      function () { userSays(svcName('cut')); pickService('cut'); },
+      function () { var d = slotsFor('cut')[0]; userSays(fmtSlot(d)); pickSlot(d); },
+      function () { userSays('Maria K.'); gotName('Maria K.'); },
+      function () { userSays('+49 151 23456789'); gotPhone('+49 151 23456789'); },
+      function () { userSays(t('q_confirm')); confirmBooking(); }
+    ];
+    var i = 0, PAUSE = reduced ? 220 : 950;
+    function next() {
+      if (g !== gen || !S.auto) return;
+      var step = steps[i++];
+      if (!step) return;
+      step();
+      queue.then(function () {
+        if (g !== gen || !S.auto) return;
+        setTimeout(next, PAUSE);
+      });
+    }
+    queue.then(function () {
+      if (g !== gen || !S.auto) return;
+      setTimeout(next, PAUSE);
+    });
+  }
+
   function start() {
     gen++;
     queue = Promise.resolve();
     S = fresh();
+    S.auto = true;
     input.value = ''; input.removeAttribute('aria-invalid');
     render();
     bot('b_hello', null, mainChoices());
+    autoplay();
   }
   start();
 })();

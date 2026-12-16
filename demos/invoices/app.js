@@ -7,6 +7,10 @@
   var SPEED = reduced ? 0.15 : 1;
 
   var INV = [
+    { id: 'c', file: '2026-447_Flinkwerk-Service.pdf', size: '112 KB (scan)', supplier: 'Flinkwerk Hausgeräte-Service', short: 'Flinkwerk-Service',
+      addr: 'Demostraße 9 · 04109 Leipzig', no: '2026-447', date: '2026-12-02', due: '2026-12-16', rate: 19,
+      lines: [['Reparatur Spülmaschine, Arbeitszeit (Std.)', 3, 65.00], ['Ersatzteil Laugenpumpe', 1, 149.00], ['Anfahrtspauschale', 1, 35.00]],
+      net: 379.00, vat: 72.01, gross: 461.01, iban: 'DE77200400600987654321', conf: [97, 95, 96, 91, 98, 99, 97, 93, 92] },
     { id: 'a', file: 'RE-2026-1187_Papierhaus-Nordlicht.pdf', size: '84 KB', supplier: 'Papierhaus Nordlicht GmbH', short: 'Papierhaus-Nordlicht',
       addr: 'Musterweg 4 · 20095 Hamburg', no: 'RE-2026-1187', date: '2026-11-24', due: '2026-12-08', rate: 19,
       lines: [['Kopierpapier A4, 80 g (Karton)', 10, 24.90], ['Tonerkartusche schwarz XL', 2, 89.50]],
@@ -14,11 +18,7 @@
     { id: 'b', file: 'INV-88213_Kaffeeland-Roesterei.pdf', size: '61 KB', supplier: 'Kaffeeland Rösterei OHG', short: 'Kaffeeland-Roesterei',
       addr: 'Beispielallee 17 · 50667 Köln', no: 'INV-88213', date: '2026-11-28', due: '2026-12-12', rate: 7,
       lines: [['Espressobohnen „Hafen“, 1 kg', 6, 21.00], ['Filterkaffee „Morgen“, 1 kg', 4, 18.50]],
-      net: 200.00, vat: 14.00, gross: 214.00, iban: 'DE55100700000123456789', conf: [98, 97, 99, 94, 99, 98, 99, 99, 97] },
-    { id: 'c', file: '2026-447_Flinkwerk-Service.pdf', size: '112 KB (scan)', supplier: 'Flinkwerk Hausgeräte-Service', short: 'Flinkwerk-Service',
-      addr: 'Demostraße 9 · 04109 Leipzig', no: '2026-447', date: '2026-12-02', due: '2026-12-16', rate: 19,
-      lines: [['Reparatur Spülmaschine, Arbeitszeit (Std.)', 3, 65.00], ['Ersatzteil Laugenpumpe', 1, 149.00], ['Anfahrtspauschale', 1, 35.00]],
-      net: 379.00, vat: 72.01, gross: 461.01, iban: 'DE77200400600987654321', conf: [97, 95, 96, 91, 98, 99, 97, 93, 92] }
+      net: 200.00, vat: 14.00, gross: 214.00, iban: 'DE55100700000123456789', conf: [98, 97, 99, 94, 99, 98, 99, 99, 97] }
   ];
   var FIELDS = ['supplier', 'no', 'date', 'due', 'net', 'rate', 'vat', 'gross', 'iban'];
   var CHECKS = ['c_lines', 'c_sum', 'c_rate', 'c_dup', 'c_iban'];
@@ -224,10 +224,21 @@
   });
   $('csv').addEventListener('click', downloadCsv);
   $('send').addEventListener('click', sendToFolder);
-  $('reset').addEventListener('click', function () { gen++; S = fresh(); render(); });
+  $('reset').addEventListener('click', function () { restart(); });
   I.onChange(render);
+
+  /* ---------- self-playing: auto-run the first built-in invoice ---------- */
+  function autorun() {
+    if (S.busy || S.cur) return;
+    process(INV[0].id);
+  }
+  function restart() {
+    gen++; S = fresh(); render();
+    setTimeout(autorun, reduced ? 150 : 450);
+  }
 
   S = fresh();
   render();
+  setTimeout(autorun, reduced ? 200 : 650);
   window.__demoCsv = csvText; // exposed for automated checks
 })();

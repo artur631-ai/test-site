@@ -52,6 +52,7 @@
   var filter = { q: '', src: '' };
   var flashId = null;
   var editing = null;
+  var introPulse = true; // one-time soft highlight of the key KPIs on open / reset
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function money0(n) { return I.money(n, 0); }
@@ -70,7 +71,7 @@
   }
 
   /* ---------- KPIs ---------- */
-  function renderKpis(list) {
+  function renderKpis(list, pulse) {
     var today = startOfDay(Date.now()), d7 = today - 6 * DAY, d14 = today - 13 * DAY;
     var week = list.filter(function (l) { return l.created >= d7; }).length;
     var prev = list.filter(function (l) { return l.created >= d14 && l.created < d7; }).length;
@@ -80,14 +81,17 @@
     var open = list.filter(function (l) { return ['new', 'contacted', 'offer'].indexOf(l.stage) >= 0; });
     var sum = function (a) { return a.reduce(function (s, l) { return s + (+l.value || 0); }, 0); };
     var conv = closed ? Math.round(won.length / closed * 100) + ' %' : '—';
+    // The two key numbers lead and are softly highlighted: pipeline value and conversion.
+    var KEY = { k_pipe: 1, k_conv: 1 };
     var tiles = [
-      ['k_week', String(week), t('k_week_sub', { n: prev })],
-      ['k_conv', conv, t('k_conv_sub', { won: won.length, closed: closed })],
       ['k_pipe', money0(sum(open)), t('k_pipe_sub', { n: open.length })],
+      ['k_conv', conv, t('k_conv_sub', { won: won.length, closed: closed })],
+      ['k_week', String(week), t('k_week_sub', { n: prev })],
       ['k_won', money0(sum(won)), t('k_won_sub', { n: won.length })]
     ];
     $('kpis').innerHTML = tiles.map(function (k) {
-      return '<div class="kpi"><p class="kpi-label">' + esc(t(k[0])) + '</p><p class="kpi-value" data-kpi="' + k[0] + '">' + esc(k[1]) + '</p><p class="kpi-sub">' + esc(k[2]) + '</p></div>';
+      var key = KEY[k[0]];
+      return '<div class="kpi' + (key ? ' kpi-key' : '') + (key && pulse ? ' pulse' : '') + '"><p class="kpi-label">' + esc(t(k[0])) + '</p><p class="kpi-value" data-kpi="' + k[0] + '">' + esc(k[1]) + '</p><p class="kpi-sub">' + esc(k[2]) + '</p></div>';
     }).join('');
   }
 
@@ -190,7 +194,8 @@
   }
   function render() {
     var list = visible();
-    renderKpis(list);
+    renderKpis(list, introPulse);
+    introPulse = false;
     renderChart(list);
     renderBoard(list);
     var info = list.length === leads.length ? t('showing_all', { total: leads.length }) : t('showing', { n: list.length, total: leads.length });
@@ -253,6 +258,7 @@
   $('reset').addEventListener('click', function () {
     leads = seed(); save();
     filter = { q: '', src: '' }; $('q').value = ''; lastMsg = '';
+    introPulse = true;
     renderSources(); render();
   });
   $('add').addEventListener('click', function () { openDialog(null); });

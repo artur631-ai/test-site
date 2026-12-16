@@ -82,6 +82,12 @@ button, input, select, textarea { font: inherit; font-size: 17px; }
 .page-head .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brass-ink); margin: 0 0 10px; }
 .page-head .eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; }
 .page-head .lead { font-size: 18px; color: var(--muted); max-width: 820px; margin: 0; }
+.page-head .demo-tagline { font-size: 20px; line-height: 1.4; font-weight: 600; color: var(--ink); max-width: 860px; margin: 0 0 12px; }
+@media (max-width: 760px) {
+  .page-head { padding: 20px 0 14px; }
+  .page-head .demo-tagline { font-size: 18px; }
+  .page-head .lead { font-size: 15px; }
+}
 
 /* Buttons */
 .btn {
