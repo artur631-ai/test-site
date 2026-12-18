@@ -103,7 +103,8 @@
     var h = calc.querySelector("#calc-h"), r = calc.querySelector("#calc-r");
     var oh = calc.querySelector("#calc-h-out"), or = calc.querySelector("#calc-r-out"), out = calc.querySelector("#calc-out");
     var loc = { de: "de-DE", en: "en-IE", uk: "uk-UA" }[lang] || "de-DE";
-    var fmt = function (n) { return new Intl.NumberFormat(loc, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n); };
+    var cur = calc.getAttribute("data-cur") || "EUR";
+    var fmt = function (n) { return new Intl.NumberFormat(loc, { style: "currency", currency: cur, maximumFractionDigits: 0 }).format(n); };
     var upd = function () {
       oh.textContent = h.value + " " + (calc.getAttribute("data-h-unit") || "h");
       or.textContent = fmt(+r.value);
