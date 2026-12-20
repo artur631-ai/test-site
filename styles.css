@@ -518,8 +518,10 @@ main section[id] { scroll-margin-top: 12px; }
 .float-ava svg { width: 48px; height: 48px; border-radius: 14px; }
 .float-ava::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 14px; height: 14px; border-radius: 50%; background: var(--ok); border: 3px solid var(--gold); }
 @media (max-width: 560px) {
-  .float-tg { right: 12px; bottom: 12px; min-height: 56px; padding: 6px 18px 6px 6px; font-size: 17px; gap: 10px; }
-  .float-ava, .float-ava svg { width: 44px; height: 44px; flex-basis: 44px; }
+  .float-tg { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); min-height: 52px; padding: 6px 16px 6px 6px; font-size: 16px; gap: 9px; }
+  .float-ava, .float-ava svg { width: 40px; height: 40px; flex-basis: 40px; }
+  /* damit der schwebende Knopf den letzten Textblock nicht verdeckt */
+  body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
 }
 
 /* ---------- Demo im Fenster ---------- */

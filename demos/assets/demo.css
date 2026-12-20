@@ -1,36 +1,55 @@
-/* Shared styles for NanoIT demos (BRAND). No external resources, system fonts only. */
+/* Shared styles for NanoIT demos (BRAND). No external resources, system fonts only.
+   Schwarz-Gold wie die Hauptseite: Palette und Metall-Verläufe aus artur-de/styles.css. */
 :root {
-  --ink: #0C2B25;
-  --ink-2: #113A32;
-  --ink-3: #1A4A40;
-  --ink-line: #2A5248;
-  --paper: #F6F4EF;
-  --surface: #FFFFFF;
-  --line: #E2DDD2;
-  --text: #13201D;
-  --muted: #4A5754;
-  --brass: #E2B54E;
-  --brass-soft: #F1DCA5;
-  --brass-ink: #8A6410;
-  --on-dark: #EEF3F0;
-  --on-dark-muted: #B9CBC4;
-  --ok: #2F6B4F;
-  --ok-bg: #E6F2EB;
-  --warn: #8A5A00;
-  --warn-bg: #FFF3D6;
-  --no: #8A3A2E;
-  --no-bg: #FBE9E6;
+  --ink: #000000;
+  --ink-2: #0b0b0c;
+  --ink-3: #141416;
+  --ink-line: rgba(214,176,106,.22);
+  --paper: #050505;
+  --surface: #111113;
+  --surface-2: #17171a;
+  --line: rgba(214,176,106,.18);
+  --line-strong: rgba(214,176,106,.34);
+  --text: #ece7de;
+  --muted: #a8a29a;
+  --brass: #e8c06a;
+  --brass-soft: #f6e3a6;
+  --brass-ink: #e8c06a;
+  --on-gold: #140f06;
+  --on-dark: #ece7de;
+  --on-dark-strong: #fff8ec;
+  --on-dark-muted: #b6afa4;
+  /* „Bestätigt“ ist jetzt Gold, nicht Grün */
+  --ok: #e8c06a;
+  --ok-bg: rgba(232,192,106,.14);
+  --warn: #d9b579;
+  --warn-bg: rgba(214,176,106,.10);
+  /* Nur für echte Fehler: gedämpftes, warmes Rot – kein Markenakzent */
+  --no: #e8937f;
+  --no-bg: rgba(232,147,127,.13);
+  --metal: linear-gradient(145deg, #f8e8b4 0%, #e8c06a 32%, #c99a42 62%, #a87c38 100%);
+  --metal-hot: linear-gradient(145deg, #fff6d8 0%, #f6e3a6 34%, #e0b65c 66%, #c0902f 100%);
+  --metal-text: linear-gradient(165deg, #f8ecc4 0%, #e8c06a 44%, #c9983f 74%, #b8862f 100%);
+  --metal-line: linear-gradient(90deg, rgba(246,227,166,0) 0%, rgba(232,192,106,.5) 26%, rgba(184,134,47,.42) 66%, rgba(138,106,51,0) 100%);
   --radius: 18px;
   --radius-sm: 12px;
-  --shadow: 0 1px 2px rgba(12,43,37, .05), 0 12px 32px -12px rgba(12,43,37, .18);
+  --shadow: 0 1px 2px rgba(0,0,0, .5), 0 12px 32px -12px rgba(0,0,0, .8);
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Roboto, "Noto Sans", Ubuntu, Arial, sans-serif;
-  color-scheme: light;
+  color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; font-family: var(--font); font-size: 17px; line-height: 1.55;
-  color: var(--text); background: var(--paper); overflow-wrap: break-word;
+  color: var(--text); background-color: var(--paper); overflow-wrap: break-word;
+  /* Diagonale, sehr blasse Goldbänder wie auf der Hauptseite; die Mitte bleibt frei. */
+  background-image:
+    linear-gradient(118deg,
+      rgba(246,227,166,0) 4.4%, rgba(246,227,166,.075) 5%, rgba(246,227,166,0) 5.6%,
+      rgba(232,192,106,0) 8%, rgba(232,192,106,.055) 17%, rgba(232,192,106,0) 29%,
+      rgba(232,192,106,0) 64%, rgba(232,192,106,.035) 74%, rgba(232,192,106,0) 86%,
+      rgba(246,227,166,0) 94.4%, rgba(246,227,166,.05) 95%, rgba(246,227,166,0) 95.6%);
+  background-attachment: fixed;
 }
 img, svg { display: block; max-width: 100%; }
 h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.02em; }
@@ -47,7 +66,7 @@ button, input, select, textarea { font: inherit; font-size: 17px; }
 
 /* Demo disclaimer */
 .demo-banner {
-  background: #08201b; color: var(--brass); text-align: center; font-size: 16px; font-weight: 600;
+  background: #000; color: var(--brass); border-bottom: 1px solid var(--line); text-align: center; font-size: 16px; font-weight: 600;
   padding: 4px 16px; letter-spacing: .02em;
 }
 
@@ -61,16 +80,17 @@ button, input, select, textarea { font: inherit; font-size: 17px; }
 .top-link {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px;
   text-decoration: none; color: var(--on-dark); font-size: 16px; font-weight: 600;
-  border: 1px solid rgba(238,243,240,.25);
+  border: 1px solid rgba(232,192,106,.42);
 }
-.top-link:hover { border-color: var(--on-dark); }
-.lang-switch { display: inline-flex; gap: 2px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 3px; }
+.top-link:hover { border-color: var(--brass); color: var(--brass-soft); background: rgba(232,192,106,.12); }
+.lang-switch { display: inline-flex; gap: 2px; background: rgba(232,192,106,.07); border: 1px solid var(--ink-line); border-radius: 999px; padding: 3px; }
 .lang-switch button {
   min-width: 46px; min-height: 44px; padding: 0 8px; border-radius: 999px; border: 0; cursor: pointer;
   background: transparent; color: var(--on-dark-muted); font-size: 16px; font-weight: 700; letter-spacing: .04em;
 }
-.lang-switch button[aria-pressed="true"] { background: rgba(226,181,78,.18); color: #F1DFB8; box-shadow: inset 0 0 0 1px rgba(226,181,78,.6); }
-.lang-switch button:hover { color: var(--on-dark); }
+.lang-switch button[aria-pressed="true"] { background-color: #e8c06a; background-image: var(--metal); color: var(--on-gold); box-shadow: inset 0 1px 0 rgba(255,250,232,.55); }
+.lang-switch button:hover { color: var(--brass-soft); }
+.lang-switch button[aria-pressed="true"]:hover { background-image: var(--metal-hot); color: var(--on-gold); }
 @media (max-width: 520px) {
   .brand-sub { display: none; }
   .topbar-inner { gap: 8px; }
@@ -82,11 +102,11 @@ button, input, select, textarea { font: inherit; font-size: 17px; }
 .page-head .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brass-ink); margin: 0 0 10px; }
 .page-head .eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; }
 .page-head .lead { font-size: 18px; color: var(--muted); max-width: 820px; margin: 0; }
-.page-head .demo-tagline { font-size: 20px; line-height: 1.4; font-weight: 600; color: var(--ink); max-width: 860px; margin: 0 0 12px; }
+.page-head .demo-tagline { font-size: 20px; line-height: 1.4; font-weight: 600; color: var(--on-dark-strong); max-width: 860px; margin: 0 0 12px; }
 @media (max-width: 760px) {
   .page-head { padding: 20px 0 14px; }
   .page-head .demo-tagline { font-size: 18px; }
-  .page-head .lead { font-size: 15px; }
+  .page-head .lead { font-size: 16px; }
 }
 
 /* Buttons */
@@ -98,17 +118,20 @@ button, input, select, textarea { font: inherit; font-size: 17px; }
 }
 .btn:hover { transform: translateY(-1px); }
 .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
-.btn-primary { background: var(--ink); color: var(--on-dark); }
-.btn-primary:hover { background: var(--ink-3); }
-.btn-brass { background: var(--brass); color: var(--ink); }
-.btn-brass:hover { background: #D2A23A; }
-.btn-ghost { background: var(--surface); color: var(--text); border-color: var(--line); }
-.btn-ghost:hover { border-color: var(--text); }
+.btn-primary { background: var(--surface-2); color: var(--on-dark); border-color: var(--line-strong); }
+.btn-primary:hover { background: rgba(232,192,106,.14); color: var(--brass-soft); border-color: var(--brass); }
+.btn-brass {
+  background-color: #e8c06a; background-image: var(--metal); color: var(--on-gold);
+  box-shadow: 0 8px 28px -6px rgba(232,192,106,.26), inset 0 1px 0 rgba(255,250,232,.55), inset 0 -1px 0 rgba(90,66,20,.3);
+}
+.btn-brass:hover { background-image: var(--metal-hot); color: var(--on-gold); }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--line-strong); }
+.btn-ghost:hover { background: rgba(232,192,106,.14); color: var(--brass-soft); border-color: var(--brass); }
 .btn svg { width: 18px; height: 18px; flex: none; }
 
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .honest-note {
-  margin: 20px 0 0; padding: 14px 18px; border-left: 4px solid var(--brass); background: #FBF7EE;
+  margin: 20px 0 0; padding: 14px 18px; border-left: 4px solid var(--brass); background: rgba(232,192,106,.07);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 16px; color: var(--text);
 }
 .site-foot { padding-top: 32px; padding-bottom: 40px; color: var(--muted); font-size: 16px; }
@@ -118,20 +141,20 @@ button, input, select, textarea { font: inherit; font-size: 17px; }
 }
 
 /* NanoIT: zurück zur Website + Telegram-CTA (wie auf der Hauptseite) */
-.topbar { background: var(--ink); border-bottom: 1px solid rgba(255,255,255,.12); }
-.back-site { min-height: 48px; padding: 0 20px; font-size: 17px; box-shadow: 0 6px 20px rgba(226,181,78,.25); }
+.topbar { background: var(--ink); border-bottom: 1px solid transparent; border-image: var(--metal-line) 1; }
+.back-site { min-height: 48px; padding: 0 20px; font-size: 17px; }
 @media (max-width: 520px) {
   .topbar-inner .top-link { display: none; }
   .back-site { order: 3; width: 100%; }
 }
-.cta-band { background: var(--ink); color: var(--on-dark); text-align: center; padding: 56px 0; margin-top: 40px; }
-.cta-band h2 { color: #fff; font-size: clamp(26px, 4vw, 38px); margin-bottom: 10px; }
+.cta-band { background: var(--ink); color: var(--on-dark); text-align: center; padding: 56px 0; margin-top: 40px; border-top: 1px solid transparent; border-image: var(--metal-line) 1; }
+.cta-band h2 { color: var(--on-dark-strong); font-size: clamp(26px, 4vw, 38px); margin-bottom: 10px; }
 .cta-band p { color: var(--on-dark-muted); font-size: 18px; max-width: 640px; margin: 0 auto 24px; }
 .cta-band .btn { min-height: 60px; padding: 0 28px; font-size: 18px; }
 .cta-band .btn svg { width: 22px; height: 22px; }
 .cta-band .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-.cta-band .btn-outline-light { background: transparent; color: var(--on-dark); border: 2px solid rgba(255,255,255,.45); }
-.cta-band .btn-outline-light:hover { background: rgba(255,255,255,.1); }
+.cta-band .btn-outline-light { background: transparent; color: var(--on-dark); border: 2px solid rgba(232,192,106,.5); }
+.cta-band .btn-outline-light:hover { background: rgba(232,192,106,.14); color: var(--brass-soft); border-color: var(--brass); }
 @media (max-width: 520px) { .cta-band .btn { width: 100%; } }
 
 /* Im Fenster der Hauptseite (?embed=1): keine eigene Navigation */

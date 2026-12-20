@@ -63,7 +63,7 @@
   /* ---------- rendering ---------- */
   var ICON_OK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>';
   var ICON_BAD = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg>';
-  var PDF_ICON = '<svg class="file-icon" viewBox="0 0 44 54" aria-hidden="true"><path d="M4 2h26l12 12v36a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#8A3A2E" stroke-width="2"/><path d="M30 2v12h12" fill="none" stroke="#8A3A2E" stroke-width="2"/><rect x="6" y="30" width="32" height="14" rx="3" fill="#8A3A2E"/><text x="22" y="41" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Arial, sans-serif">PDF</text></svg>';
+  var PDF_ICON = '<svg class="file-icon" viewBox="0 0 44 54" aria-hidden="true"><path d="M4 2h26l12 12v36a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#1b1b1f" stroke="#e8c06a" stroke-width="2"/><path d="M30 2v12h12" fill="none" stroke="#e8c06a" stroke-width="2"/><rect x="6" y="30" width="32" height="14" rx="3" fill="#e8c06a"/><text x="22" y="41" text-anchor="middle" font-size="10" font-weight="700" fill="#140f06" font-family="Arial, sans-serif">PDF</text></svg>';
 
   function renderFiles() {
     $('files').innerHTML = INV.map(function (inv) {

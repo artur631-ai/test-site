@@ -5,7 +5,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var KEY = 'nanoit-demo-crm-v1';
   var STAGES = ['new', 'contacted', 'offer', 'won', 'lost'];
-  var DOTS = { new: '#1F7A63', contacted: '#8A6410', offer: '#E2B54E', won: '#2F6B4F', lost: '#8A3A2E' };
+  /* Schwarz-Gold: von neutralem Warmgrau (neu) zu hellem Gold (gewonnen), Verloren bleibt neutral. */
+  var DOTS = { new: '#8a7f6a', contacted: '#b8862f', offer: '#e8c06a', won: '#f8e8b4', lost: '#6b6560' };
   var SOURCES = ['website', 'whatsapp', 'phone', 'referral', 'google'];
   var DAY = 86400000;
 
@@ -133,7 +134,7 @@
       if (!narrow || i % 2 === 1) s += '<text class="axis" x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(fmtD.format(d.start)) + '</text>';
       s += '</g>';
     });
-    s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + (m.t + ih) + '" y2="' + (m.t + ih) + '" stroke="#9AA3AF" stroke-width="1"/></svg>';
+    s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + (m.t + ih) + '" y2="' + (m.t + ih) + '" stroke="rgba(232,192,106,.35)" stroke-width="1"/></svg>';
     s += '<div class="tip" id="tip" hidden></div>';
     wrap.innerHTML = s;
     wrap._data = data; wrap._geo = { m: m, step: step, ih: ih, max: max };
