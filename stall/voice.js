@@ -138,7 +138,7 @@ var VOICE = {
         onDisconnect: function () {
           conv = null; busy = false;
           if (cancelled) return;
-          setState("ended", "Gespräch beendet", "Danke! Gerhard meldet sich bei Ihnen. Fotos gern im Chat schicken.");
+          setState("ended", "Gespräch beendet", "Danke! Firma Weitz meldet sich bei Ihnen. Fotos gern im Chat schicken.");
         },
         onError: function (msg) {
           if (window.console) console.warn("[voice] error", msg);
@@ -161,7 +161,7 @@ var VOICE = {
     if (conv) {
       var c = conv; conv = null;
       c.endSession().catch(function () {});
-      setState("ended", "Gespräch beendet", "Danke! Gerhard meldet sich bei Ihnen. Fotos gern im Chat schicken.");
+      setState("ended", "Gespräch beendet", "Danke! Firma Weitz meldet sich bei Ihnen. Fotos gern im Chat schicken.");
     } else {
       if (busy) cancelled = true;
       closePanel();

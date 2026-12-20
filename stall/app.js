@@ -10,7 +10,7 @@ var CONTACT = {
   telegram: "https://t.me/evahelll",       // Haupt-Knopf "Anfrage senden"
   telegramText: "Guten Tag, ich interessiere mich für die Sanierung meines Futtertisches.",
   whatsapp: "https://wa.me/49XXXXXXXXXX",  // später: echte Nummer, nur Ziffern
-  phone:    "+49XXXXXXXXXX"                // später: echte Nummer
+  phone:    "+491742801111"                // echte Nummer (bestätigt 20.12)
 };
 /* =================================================================== */
 
@@ -58,6 +58,41 @@ var CONTACT = {
       }
       el.addEventListener("click", function (e) { e.preventDefault(); showSoon(el); });
     }
+  });
+})();
+
+/* Kopf-Navigation: Burger-Knopf öffnet/schließt das Menü (Slide-in auf dem Telefon). */
+(function () {
+  "use strict";
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("hauptmenu");
+  var backdrop = document.querySelector(".nav-backdrop");
+  var closeBtn = nav ? nav.querySelector(".nav-close") : null;
+  if (!toggle || !nav) return;
+
+  function open() {
+    nav.classList.add("is-open");
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "Menü schließen");
+    if (backdrop) backdrop.hidden = false;
+  }
+  function close() {
+    nav.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Menü öffnen");
+    if (backdrop) backdrop.hidden = true;
+  }
+  function isOpen() { return nav.classList.contains("is-open"); }
+
+  toggle.addEventListener("click", function () { isOpen() ? close() : open(); });
+  if (closeBtn) closeBtn.addEventListener("click", close);
+  if (backdrop) backdrop.addEventListener("click", close);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && isOpen()) { close(); toggle.focus(); }
+  });
+  // Nach Klick auf einen Menüpunkt schließen (nur im Slide-in-Zustand).
+  Array.prototype.forEach.call(nav.querySelectorAll("a"), function (a) {
+    a.addEventListener("click", function () { if (isOpen()) close(); });
   });
 })();
 
