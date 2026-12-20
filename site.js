@@ -191,3 +191,15 @@
     updFloat();
   }
 })();
+
+// GA4/GTM events (Alina 20.12): tg_click / demo_open / call_click + place + lang
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('[data-tg], [data-demo], [data-voice]');
+  if (!a) return;
+  var ev = a.hasAttribute('data-tg') ? 'tg_click' : a.hasAttribute('data-demo') ? 'demo_open' : 'call_click';
+  var where = a.getAttribute('data-tg') || a.getAttribute('data-demo') || 'voice';
+  var lang = document.documentElement.lang || 'uk';
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: ev, place: where, lang: lang });
+  if (typeof gtag === 'function') gtag('event', ev, { place: where, lang: lang });
+});
