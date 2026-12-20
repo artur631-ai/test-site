@@ -379,16 +379,17 @@ p { margin: 0 0 1em; }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(2) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
-.site-nav { margin-left: auto; display: flex; align-items: center; gap: 2px; flex-wrap: wrap; justify-content: flex-end; }
-.site-nav a:not(.nav-cta) { text-decoration: none; color: var(--text); padding: 10px 11px; border-radius: 10px; font-size: 16px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+.site-nav { margin-left: auto; display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; justify-content: flex-end; }
+.site-nav a:not(.nav-cta) { text-decoration: none; color: var(--text); padding: 9px 9px; border-radius: 10px; font-size: 15px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
 .site-nav a:not(.nav-cta):hover { background: var(--sand); color: var(--green-900); }
-.site-nav .nav-cta { margin-left: 8px; min-height: 46px; padding: 10px 18px; font-size: 16px; }
+/* Kontakt-Knopf nur im Burger-Menü (mobil) – im Desktop-Header ausgeblendet (Wunsch Inhaber) */
+.site-nav .nav-cta { display: none; min-height: 46px; padding: 10px 18px; font-size: 16px; }
 .nav-close { display: none; }
 
 .nav-backdrop { position: fixed; inset: 0; background: rgba(24,50,31,.45); z-index: 90; border: 0; cursor: pointer; }
 .nav-backdrop[hidden] { display: none; }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .nav-toggle { display: inline-flex; }
   .site-nav {
     position: fixed; top: 0; right: 0; z-index: 95;
@@ -402,7 +403,7 @@ p { margin: 0 0 1em; }
   }
   .site-nav.is-open { transform: none; }
   .site-nav a:not(.nav-cta) { font-size: 19px; padding: 14px 12px; border-radius: 10px; border-bottom: 1px solid var(--line); }
-  .site-nav .nav-cta { margin: 16px 0 0; width: 100%; }
+  .site-nav .nav-cta { display: flex; margin: 16px 0 0; width: 100%; }
   .nav-close {
     display: flex; align-items: center; justify-content: center;
     position: absolute; top: 12px; right: 14px;
