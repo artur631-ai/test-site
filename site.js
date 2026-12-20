@@ -192,14 +192,23 @@
   }
 })();
 
-// GA4/GTM events (Alina 20.12): tg_click / demo_open / call_click + place + lang
+// Lücke geschlossen (Alina 20.12): Anruf-Klicks fehlten im vorhandenen Schema
+// (cta_telegram / demo_open / nav_click / landing_utm sind oben schon abgedeckt)
 document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('[data-tg], [data-demo], [data-voice]');
-  if (!a) return;
-  var ev = a.hasAttribute('data-tg') ? 'tg_click' : a.hasAttribute('data-demo') ? 'demo_open' : 'call_click';
-  var where = a.getAttribute('data-tg') || a.getAttribute('data-demo') || 'voice';
-  var lang = document.documentElement.lang || 'uk';
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: ev, place: where, lang: lang });
-  if (typeof gtag === 'function') gtag('event', ev, { place: where, lang: lang });
+  var a = e.target.closest && e.target.closest('[data-voice]');
+  if (!a || typeof window.nanoTrack !== 'function') return;
+  window.nanoTrack('call_click', { cta_position: a.closest('.hero') ? 'hero' : 'page' });
 });
+// GA4 direkt (ohne GTM-Container) bekommt dieselben Ereignisse
+window.dataLayer = window.dataLayer || [];
+(function () {
+  var send = function (name, data) { if (typeof gtag === 'function') gtag('event', name, data || {}); };
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-tg]');
+    if (t) return send('cta_telegram', { cta_position: t.getAttribute('data-tg') || '', page_lang: (document.documentElement.lang || '').slice(0, 2) });
+    var d = e.target.closest && e.target.closest('[data-demo]');
+    if (d) return send('demo_open', { demo: d.getAttribute('data-demo') || '', page_lang: (document.documentElement.lang || '').slice(0, 2) });
+    var v = e.target.closest && e.target.closest('[data-voice]');
+    if (v) return send('call_click', { cta_position: v.closest('.hero') ? 'hero' : 'page', page_lang: (document.documentElement.lang || '').slice(0, 2) });
+  });
+})();
