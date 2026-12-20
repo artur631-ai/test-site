@@ -32,7 +32,7 @@
   --metal-hot: linear-gradient(145deg, #fff6d8 0%, #f6e3a6 34%, #e0b65c 66%, #c0902f 100%);
   --metal-text: linear-gradient(165deg, #f8ecc4 0%, #e8c06a 44%, #c9983f 74%, #b8862f 100%);
   --metal-line: linear-gradient(90deg, rgba(246, 227, 166, 0) 0%, rgba(232, 192, 106, .5) 26%, rgba(184, 134, 47, .42) 66%, rgba(138, 106, 51, 0) 100%);
-  --ok: #4fb286;
+  --ok: #E8C06A;
   --draft-bg: #171207;
   --draft-text: #e8c77e;
   color-scheme: dark;
