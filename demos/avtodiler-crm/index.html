@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NanoIT — демо CRM викупу авто</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0e16;--panel:#121a28;--panel2:#0f1826;--line:#223049;--txt:#e8eef7;--mut:#8a9bb4;--acc:#2aa5f0;--acc2:#7c5cff;--acc3:#22d3a6;--ok:#35c27a;--warn:#f5b84a;--bad:#ff6b6b}
+html,body{background:var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45;-webkit-text-size-adjust:100%}
+body{background:radial-gradient(900px 500px at 12% -10%,#1b2f55aa,transparent),radial-gradient(800px 500px at 100% 0,#3f2b7a66,transparent),radial-gradient(700px 400px at 50% 110%,#0f3a3a55,transparent),var(--bg);min-height:100vh;overflow-x:hidden}
+body.lock{overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:#8fd0ff}
+:focus-visible{outline:2px solid #8fd0ff;outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+.notice{display:flex;gap:12px;align-items:flex-start;background:#3a2a0c;border:1px solid #8a6417;color:#ffd993;border-radius:12px;padding:12px 16px;font-size:14px}
+.notice b{color:#ffe7b8}
+.notice .ic{font-size:20px;line-height:1.2}
+/* шапка */
+.app{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 14px;padding:14px 16px;background:linear-gradient(135deg,#132038cc,#1a1736cc);border:1px solid var(--line);border-radius:18px}
+.av{flex:none;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff;box-shadow:0 6px 20px #2aa5f040}
+.app h1{font-size:21px;line-height:1.2;background:linear-gradient(90deg,#fff,#9fd6ff 60%,#b9a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.app .sub{font-size:13.5px;color:var(--mut);display:flex;align-items:center;gap:7px;margin-top:2px}
+.live{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 #35c27a88;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #35c27a88}70%{box-shadow:0 0 0 8px #35c27a00}100%{box-shadow:0 0 0 0 #35c27a00}}
+.app .links{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.blink{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #2a4468;background:#0d1626;color:#cfe6ff;text-decoration:none;font-size:14px;transition:.15s}
+.blink:hover{border-color:var(--acc);background:#132440}
+/* вкладки */
+.tabs{display:flex;gap:10px;margin:0 0 16px;flex-wrap:wrap}
+.tab{min-height:48px;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:10px 18px;font-size:15.5px;transition:.18s;display:flex;align-items:center;gap:8px}
+.tab:hover{border-color:var(--acc)}
+.tab .cnt{font-size:12.5px;font-weight:700;background:#1d2b44;border-radius:999px;padding:1px 8px;color:#9fd6ff}
+.tab[aria-selected=true]{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;font-weight:650;box-shadow:0 6px 22px #2aa5f044}
+.tab[aria-selected=true] .cnt{background:#ffffff2e;color:#fff}
+.tab .star{font-size:11px;font-weight:700;background:#ffffff26;border-radius:999px;padding:1px 7px}
+.panel{animation:fade .35s ease-out}
+.panel[hidden]{display:none}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ph h2{font-size:22px;line-height:1.25}
+.ph p{color:var(--mut);font-size:14.5px;margin-top:3px;max-width:720px}
+/* плитки */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.tl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-width:0;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.tl::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--c,var(--acc))}
+.tl small{display:block;font-size:13px;color:var(--mut);line-height:1.3}
+.tl b{display:block;font-size:24px;letter-spacing:-.3px;margin-top:3px;line-height:1.15;overflow-wrap:anywhere}
+.tl span{display:block;font-size:13px;color:#a9bad2;margin-top:3px}
+button.tl{text-align:left;color:inherit;font:inherit;width:100%}
+button.tl:hover{border-color:var(--c,var(--acc));transform:translateY(-1px)}
+button.tl.on{border-color:var(--c,var(--acc));background:linear-gradient(160deg,#16233a,#121a28)}
+/* керування ринком */
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:12px 22px;align-items:center;background:linear-gradient(160deg,#122238,#121a28);border:1px solid #2a5384;border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.ctrl label.lb{font-size:15px;font-weight:600;display:block;margin-bottom:6px}
+.ctrl .hint{font-size:13.5px;color:#9fb6d3;margin-top:6px}
+.ctrl .hint b{color:#9fe8d3}
+.mrow{display:flex;gap:14px;align-items:center}
+.mrow input[type=range]{flex:1;min-width:0;accent-color:var(--acc);height:32px}
+.num{flex:none;display:flex;align-items:center;gap:4px;background:#0b1320;border:1px solid #2a4468;border-radius:10px;padding:5px 10px;font-weight:700}
+.num input{width:76px;background:transparent;border:0;color:var(--txt);font-size:17px;font-weight:700;outline:none;text-align:right;-moz-appearance:textfield}
+.num input::-webkit-inner-spin-button,.num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.right{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer;user-select:none}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw i{flex:none;width:46px;height:26px;border-radius:999px;background:#1d2b44;border:1px solid #2a4468;position:relative;transition:.2s}
+.sw i::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#8a9bb4;transition:.2s}
+.sw input:checked+i{background:#0f6e57;border-color:var(--acc3)}
+.sw input:checked+i::after{left:22px;background:#fff}
+.sw input:focus-visible+i{outline:2px solid #8fd0ff;outline-offset:2px}
+.sortm{display:none;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.sortm select{font-size:16px;background:#0b1320;border:1px solid #2a4468;border-radius:10px;padding:8px 10px;color:var(--txt);min-height:44px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:#c4d0e2;margin:0 2px 10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+/* таблиця */
+.tw{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+table.mt{width:100%;border-collapse:collapse;font-size:14.5px}
+.mt th{text-align:right;font-weight:600;color:#a9bad2;background:#0f1828;border-bottom:1px solid var(--line);padding:0;vertical-align:bottom}
+.mt th:first-child{text-align:left}
+.mt th button{width:100%;min-height:52px;background:none;border:0;padding:8px 10px;text-align:inherit;font-size:14px;line-height:1.25;color:inherit;display:block;transition:color .15s,background .15s}
+.mt th button:hover{color:#fff;background:#152238}
+.mt th button .ar{display:inline-block;width:14px;color:var(--acc);font-size:14px}
+.mt th[aria-sort] button{color:#fff}
+.mt td{padding:10px;border-bottom:1px solid #1a2639;text-align:right;white-space:nowrap;vertical-align:top}
+.mt td:first-child{text-align:left;white-space:normal;min-width:178px}
+.mt th:first-child button{min-width:178px}
+.mt tbody tr{transition:background .2s}
+.mt tbody tr:hover{background:#15213a}
+.mt tbody tr.agr{background:linear-gradient(90deg,#35c27a14,transparent 60%)}
+.mt tbody tr.agr td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
+.mt tbody tr:last-child td{border-bottom:0}
+.mt .car-b{background:none;border:0;color:var(--txt);font-weight:650;font-size:15px;text-align:left;padding:0;line-height:1.3}
+.mt .car-b:hover{color:#9fd6ff;text-decoration:underline}
+.mt .s{display:block;color:var(--mut);font-size:14px}
+.mt .offer{font-weight:700;color:#7fd1ff}
+.mt .mg{font-weight:700}
+.g{color:var(--ok)}.y{color:var(--warn)}.r{color:var(--bad)}
+.pill{display:inline-block;font-weight:700;font-size:14px;border-radius:999px;padding:2px 10px;border:1px solid;min-width:58px;text-align:center}
+.pill.g{background:#35c27a1a}.pill.y{background:#f5b84a1a}.pill.r{background:#ff6b6b1a}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:14px;border-radius:999px;padding:1px 9px;margin-top:4px;white-space:nowrap}
+.chip.yes{color:#9ff0c6;background:#35c27a22}
+.chip.likely{color:#9ff0c6;background:#35c27a16}
+.chip.haggle{color:#ffd993;background:#f5b84a18}
+.chip.no{color:#9aa8bd;background:#ffffff0d}
+.liq{display:inline-block;font-size:14px;font-weight:600;border-radius:999px;padding:1px 9px;border:1px solid}
+.liq.fast{color:var(--ok);border-color:#35c27a77}.liq.mid{color:var(--warn);border-color:#f5b84a77}.liq.slow{color:var(--bad);border-color:#ff6b6b77}
+.stack{display:flex;gap:2px;height:8px;margin-top:7px;border-radius:4px;overflow:hidden;min-width:90px}
+.stack i{display:block;height:100%;transition:flex-grow .4s ease}
+.stack .o{background:#2aa5f0}.stack .p{background:#7c5cff}.stack .m.g{background:var(--ok)}.stack .m.y{background:var(--warn)}.stack .m.r{background:var(--bad)}
+.empty{padding:26px;text-align:center;color:var(--mut);font-size:15px}
+/* картки ринку (телефон) */
+.mcards{display:none;gap:10px}
+.mc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14.5px;transition:border-color .2s}
+.mc.agr{border-color:#35c27a66;box-shadow:inset 3px 0 0 var(--ok)}
+.mc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mc-h .car-b{background:none;border:0;color:var(--txt);font-weight:700;font-size:16px;text-align:left;padding:0;line-height:1.3}
+.mc-h .s{display:block;color:var(--mut);font-size:14px}
+.mc-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
+.mc-g div{background:#0f1828;border:1px solid #1c2a40;border-radius:10px;padding:6px 8px;min-width:0}
+.mc-g small{display:block;font-size:14px;color:var(--mut);line-height:1.2}
+.mc-g b{display:block;font-size:15px;white-space:nowrap}
+.mc-g .hi{border-color:#2a5384;background:#11223a}
+.mc-g .hi b{color:#7fd1ff}
+.mc-f{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.foot-note{margin-top:12px;font-size:14px;color:#9fb6d3;background:#0b1320;border:1px dashed #35507a;border-radius:12px;padding:10px 14px}
+/* заявки */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:44px;border-radius:12px;border:1px solid #2a4468;background:#132036;color:#dbeaff;padding:9px 16px;font-size:15px;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn:hover{border-color:var(--acc);background:#18294a}
+.btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff;font-weight:650}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.sm{min-height:40px;padding:7px 12px;font-size:14px;border-radius:10px}
+.btn.ghost{background:transparent}
+.btn.done{background:#0f6e57;border-color:var(--acc3);color:#e6fff6}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(232px,1fr);gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
+.board::-webkit-scrollbar{height:8px}.board::-webkit-scrollbar-thumb{background:#2a3a52;border-radius:8px}
+.col{background:#0e1624;border:1px solid var(--line);border-radius:16px;padding:10px;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+.col-h{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:650;font-size:14.5px;padding:2px 4px 4px;border-bottom:2px solid var(--c);margin-bottom:2px}
+.col-h em{font-style:normal;font-size:13px;background:#1d2b44;border-radius:999px;padding:0 9px;color:#cfe3f7}
+.col .none{font-size:13.5px;color:#5f7290;text-align:center;padding:12px 0}
+.ld{background:var(--panel);border:1px solid #23324c;border-radius:14px;padding:10px 11px;font-size:14px;animation:pop .3s ease-out}
+.ld.fresh{border-color:var(--acc);box-shadow:0 0 0 3px #2aa5f033}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.ld-t{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.src{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 8px;font-size:13px;font-weight:600}
+.src.tg{background:#2aa5f01f;color:#8fd0ff}.src.call{background:#7c5cff22;color:#c4b5ff}.src.site{background:#22d3a61c;color:#8ff0d6}
+.tm{white-space:nowrap}
+.tm.night{color:#c9b8ff}
+.ld h4{font-size:15.5px;margin:6px 0 1px;line-height:1.25}
+.ld .km{color:var(--mut);font-size:13.5px}
+.ld-p{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.ld-p div{background:#0f1828;border-radius:9px;padding:5px 8px;min-width:0}
+.ld-p small{display:block;font-size:12.5px;color:var(--mut)}
+.ld-p b{font-size:15px;white-space:nowrap}
+.ld-p .our b{color:#7fd1ff}
+.ld .why{font-size:13px;color:#a9bad2;margin-bottom:8px}
+.ld-a{display:flex;gap:6px;flex-wrap:wrap}
+.ld-a .btn{flex:1 1 auto}
+.ld .bot{display:flex;align-items:center;margin:4px 0 -6px;font-size:14px;color:#8fd0ff;text-decoration:none;min-height:44px}
+.ld .bot:hover{text-decoration:underline}
+.scrollhint{font-size:13px;color:var(--mut);margin:6px 2px 0;text-align:right}
+/* склад */
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.fb{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--txt);padding:8px 16px;font-size:15px;transition:.15s}
+.fb:hover{border-color:var(--acc)}
+.fb.on{background:#1b3150;border-color:var(--acc);color:#fff;font-weight:600}
+.fb em{font-style:normal;font-size:13px;color:var(--mut);margin-left:4px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.sc{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;animation:pop .3s ease-out both;transition:border-color .2s,transform .2s}
+.sc:hover{border-color:#2f4d78;transform:translateY(-2px)}
+.sc.warn{border-color:#8a6417}
+.pic{position:relative;aspect-ratio:300/130;background:#0b121c;display:block;width:100%;border:0;padding:0}
+.pic{overflow:hidden}.pic svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.pic em{position:absolute;left:6px;bottom:6px;font-style:normal;font-size:11px;line-height:1;background:#000b;color:#ffd993;padding:3px 7px;border-radius:999px}
+.st{position:absolute;right:8px;top:8px;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;backdrop-filter:blur(4px)}
+.st.prep{background:#3a2a0cdd;color:#ffd993;border:1px solid #8a6417}
+.st.sale{background:#0d3324dd;color:#9ff0c6;border:1px solid #2c8a5c}
+.st.sold{background:#2a2350dd;color:#cbbfff;border:1px solid #5b4bb0}
+.sc-b{padding:11px 13px 13px;display:flex;flex-direction:column;gap:8px;flex:1}
+.sc-b h3{font-size:16.5px;line-height:1.25}
+.sc-b .meta{font-size:13.5px;color:var(--mut)}
+.sc-p{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sc-p div{background:#0f1828;border:1px solid #1c2a40;border-radius:10px;padding:6px 9px}
+.sc-p small{display:block;font-size:12.5px;color:var(--mut)}
+.sc-p b{font-size:16px;white-space:nowrap}
+.sc-p .sale b{color:#7fd1ff}
+.sc-r{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}
+.days{display:inline-flex;align-items:center;gap:5px;color:#c4d0e2}
+.days.long{color:var(--warn);font-weight:600}
+.wb{background:#3a2a0c;border:1px solid #8a6417;color:#ffd993;border-radius:10px;padding:8px 10px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.wb.okd{background:#0d3324;border-color:#2c8a5c;color:#9ff0c6}
+.sc-b .btn{margin-top:auto}
+/* боти */
+.bots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bc{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.bc-h{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#17212b;border-bottom:1px solid #0b121a}
+.bc-h .av{width:40px;height:40px;font-size:14px}
+.bc-h b{display:block;font-size:15.5px}
+.bc-h span{font-size:13px;color:#6ab3f3}
+.chat{padding:12px;display:flex;flex-direction:column;gap:7px;background:#0e1621;background-image:radial-gradient(#ffffff08 1px,transparent 1px);background-size:18px 18px}
+.bub{max-width:86%;padding:8px 12px;border-radius:16px;font-size:14px;line-height:1.4}
+.bub.in{background:#182333;border-bottom-left-radius:4px;align-self:flex-start}
+.bub.out{background:#2b5278;border-bottom-right-radius:4px;align-self:flex-end}
+.bub.ph{padding:5px;display:flex;gap:4px}
+.bub.ph span{width:70px;border-radius:9px;overflow:hidden;aspect-ratio:300/130;display:block}
+.bub.ph svg{display:block;width:100%;height:100%}
+.bc-b{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.bc-b ul{padding-left:20px;display:grid;gap:5px;font-size:14.5px;color:#c4d0e2}
+.bc-b .btn{margin-top:auto}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14.5px}
+.flow b{background:#132036;border:1px solid #2a4468;border-radius:10px;padding:6px 12px;font-weight:600}
+.flow i{font-style:normal;color:var(--acc)}
+/* низ */
+.below{margin-top:26px;display:grid;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h2{font-size:18px;margin-bottom:10px}
+.how{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.how li{background:#0f1828;border:1px solid #1c2a40;border-radius:12px;padding:12px;font-size:14.5px;color:#c4d0e2}
+.how li b{display:block;color:var(--txt);margin-bottom:3px}
+.how li span{font-size:20px;display:block;margin-bottom:4px}
+.foot{text-align:center;color:var(--mut);font-size:13px;display:flex;justify-content:center;gap:6px 14px;flex-wrap:wrap}
+/* модалка */
+.ov{position:fixed;inset:0;background:#02050acc;backdrop-filter:blur(3px);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .22s}
+.ov.show{opacity:1}
+.ov[hidden]{display:none}
+.md{width:min(620px,100%);max-height:calc(100vh - 32px);overflow-y:auto;background:#0f1826;border:1px solid #2a5384;border-radius:20px;box-shadow:0 30px 80px #000c,0 0 80px #2aa5f01c;transform:translateY(14px) scale(.98);transition:transform .25s ease-out;overscroll-behavior:contain}
+.ov.show .md{transform:none}
+.md-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(135deg,#183a63,#2c2670);border-bottom:1px solid #2a5384}
+.md-h .th{flex:none;width:92px;border-radius:10px;overflow:hidden;aspect-ratio:300/130}
+.md-h .th svg{display:block;width:100%;height:100%}
+.md-h h3{font-size:17px;line-height:1.25}
+.md-h p{font-size:13.5px;color:#c4d4ea}
+.md-h .x{margin-left:auto;flex:none;width:44px;height:44px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff14;color:#fff;font-size:20px}
+.md-h .x:hover{background:#ffffff26}
+.md-b{padding:14px;display:grid;gap:14px}
+.sec h4{font-size:14px;color:#a9bad2;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;font-weight:650}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kp div{background:#14213a;border:1px solid #1f3149;border-radius:12px;padding:8px 10px;min-width:0}
+.kp small{display:block;font-size:13px;color:var(--mut);line-height:1.25}
+.kp b{display:block;font-size:17px;white-space:nowrap}
+.kp .pr{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(135deg,#0f6e57,#0e8f6e);border-color:#22d3a6}
+.kp .pr.y{background:linear-gradient(135deg,#6b4f10,#8a6417);border-color:var(--warn)}
+.kp .pr.r{background:linear-gradient(135deg,#6b1f25,#8a2a30);border-color:var(--bad)}
+.kp .pr small{color:#e6fff6;font-size:13.5px}
+.kp .pr b{font-size:24px;color:#fff}
+.calc{font-size:13.5px;color:#9fb6d3;margin-top:6px}
+.tlx{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.tlx::before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;height:3px;background:#1f3149;border-radius:3px}
+.tlx .fill{position:absolute;left:12.5%;top:13px;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc3));border-radius:3px;transition:width .6s ease}
+.tlx .stp{position:relative;text-align:center;font-size:13.5px;color:var(--mut);padding:0 2px}
+.tlx .stp i{display:flex;margin:0 auto 6px;width:28px;height:28px;border-radius:50%;background:#16233a;border:2px solid #2a4468;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:800;color:#5f7290;position:relative;z-index:1}
+.tlx .stp.done i{background:var(--acc3);border-color:var(--acc3);color:#04241b}
+.tlx .stp.cur i{background:var(--acc);border-color:#8fd0ff;color:#fff;box-shadow:0 0 0 5px #2aa5f033}
+.tlx .stp.done,.tlx .stp.cur{color:var(--txt)}
+.tlx .stp small{display:block;font-size:12.5px;color:var(--mut)}
+.bud-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14.5px;flex-wrap:wrap}
+.bud-h b{font-size:16px}
+.pbar{height:12px;background:#1b2a40;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.pbar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--acc),var(--acc3));transition:width .7s ease}
+.pbar.over i{background:linear-gradient(90deg,var(--warn),var(--bad))}
+.bud{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.bud th{font-weight:600;color:var(--mut);text-align:right;padding:4px 6px;border-bottom:1px solid #1f3149}
+.bud th:first-child,.bud td:first-child{text-align:left}
+.bud td{padding:6px;text-align:right;border-bottom:1px solid #18243a;white-space:nowrap}
+.bud tr:last-child td{border-bottom:0;font-weight:700}
+.bud .mini{display:block;height:4px;border-radius:3px;background:#1b2a40;margin-top:4px;overflow:hidden}
+.bud .mini i{display:block;height:100%;background:var(--acc)}
+.bud .mini.over i{background:var(--bad)}
+.md-note{font-size:13px;color:var(--warn)}
+.md-a{display:flex;gap:8px;flex-wrap:wrap}
+.md-a .btn{flex:1 1 180px}
+.banner{background:#11223a;border:1px dashed #35507a;border-radius:12px;padding:9px 12px;font-size:14px;color:#c4d4ea}
+/* тост */
+.toast{position:fixed;left:50%;bottom:22px;z-index:80;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#0f2a44;border:1px solid #2a74b8;color:#e6f2ff;border-radius:14px;padding:12px 18px;font-size:15px;box-shadow:0 14px 40px #000a;transition:.3s;max-width:calc(100vw - 24px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:980px){
+ .tiles{grid-template-columns:1fr 1fr}
+ .how{grid-template-columns:1fr 1fr}
+ .tw{display:none}
+ .mcards{display:grid;grid-template-columns:1fr 1fr}
+ .sortm{display:flex}
+}
+@media(max-width:760px){
+ .wrap{padding:10px 10px 32px}
+ .app{padding:12px}
+ .app h1{font-size:19px}
+ .app .links{margin-left:0;width:100%}
+ .blink{flex:1 1 150px;justify-content:center}
+ .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .tab{justify-content:center;padding:8px 10px;font-size:15px;text-align:center}
+ .ph h2{font-size:20px}
+ .ctrl{grid-template-columns:1fr}
+ .right{align-items:stretch}
+ .mcards{grid-template-columns:1fr}
+ .board{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible}
+ .scrollhint{display:none}
+ .bots{grid-template-columns:1fr}
+ .pic{aspect-ratio:300/100}
+ .kp{grid-template-columns:1fr 1fr}
+ .ov{padding:0;align-items:flex-end}
+ .md{max-height:94vh;border-radius:20px 20px 0 0;transform:translateY(40px)}
+ .card{padding:16px}
+}
+@media(max-width:420px){
+ .how{grid-template-columns:1fr}
+ .tl b{font-size:21px}
+ .mc-g b{font-size:14.5px}
+ .tlx .stp{font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="notice" role="note"><span class="ic">⚠️</span><div><b>Демонстрація NanoIT.</b> Усі авто, ціни й розрахунки умовні. Це показ логіки CRM, а не оцінка конкретних авто.</div></div>
+
+  <header class="app">
+    <div class="av" aria-hidden="true">АС</div>
+    <div>
+      <h1>Автосалон · CRM</h1>
+      <div class="sub"><span class="live" aria-hidden="true"></span>Викуп авто 24/7 · заявки з ботів, сайту й дзвінків</div>
+    </div>
+    <nav class="links" aria-label="Демо-боти">
+      <a class="blink" href="../avtodiler-foto/">📸 Бот викупу за фото</a>
+      <a class="blink" href="../avtodiler/">🚗 Бот підбору авто</a>
+    </nav>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Розділи CRM">
+    <button class="tab" role="tab" id="t-market" aria-controls="p-market" aria-selected="true">📊 Ринок і маржа</button>
+    <button class="tab" role="tab" id="t-leads" aria-controls="p-leads" aria-selected="false" tabindex="-1">📥 Заявки на викуп <span class="cnt" id="leadsCnt"></span></button>
+    <button class="tab" role="tab" id="t-stock" aria-controls="p-stock" aria-selected="false" tabindex="-1">🚘 Склад на продаж <span class="cnt" id="stockCnt"></span></button>
+    <button class="tab" role="tab" id="t-bots" aria-controls="p-bots" aria-selected="false" tabindex="-1">🤖 Боти</button>
+  </div>
+
+  <!-- РИНОК І МАРЖА -->
+  <section class="panel" id="p-market" role="tabpanel" aria-labelledby="t-market">
+    <div class="ph"><div>
+      <h2>Ринок і маржа по заявках</h2>
+      <p>Що хоче власник, скільки таке авто коштує на ринку України, скільки ми пропонуємо і що заробимо після підготовки й продажу. Натисніть на авто, щоб відкрити картку проєкту.</p>
+    </div></div>
+    <div class="tiles" id="mTiles"></div>
+    <div class="ctrl">
+      <div>
+        <label class="lb" for="disc">Знижка від ринку, $ — наша пропозиція = ринок мінус знижка</label>
+        <div class="mrow">
+          <input type="range" id="discR" min="2000" max="12000" step="250" value="5000" aria-label="Знижка від ринку, $">
+          <div class="num"><input type="number" id="disc" min="2000" max="12000" step="250" value="5000" inputmode="numeric"><span>$</span></div>
+        </div>
+        <div class="hint" id="discHint"></div>
+      </div>
+      <div class="right">
+        <label class="sw"><input type="checkbox" id="onlyGood"><i></i>Показати тільки вигідні (маржа &gt; 15%)</label>
+        <label class="sortm" for="sortSel">Сортувати:
+          <select id="sortSel">
+            <option value="pct">Маржа, %</option>
+            <option value="margin">Маржа, $</option>
+            <option value="offer">Наша пропозиція</option>
+            <option value="market">Ринок України</option>
+            <option value="owner">Ціна власника</option>
+            <option value="days">Швидкість продажу</option>
+            <option value="name">Назва авто</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="legend" aria-label="Легенда смужки"><span><i style="background:#2aa5f0"></i>викуп</span><span><i style="background:#7c5cff"></i>підготовка</span><span><i style="background:var(--ok)"></i>маржа до ціни продажу</span><span><i style="width:4px;background:var(--ok)"></i>смуга зліва — власник, ймовірно, погодиться</span></div>
+    <div class="tw"><table class="mt" id="mTable">
+      <thead><tr>
+        <th data-k="name"><button type="button">Авто <span class="ar"></span><span class="s">модель, рік, пробіг</span></button></th>
+        <th data-k="owner"><button type="button">Ціна власника <span class="ar"></span></button></th>
+        <th data-k="market"><button type="button">Ринок України <span class="ar"></span><span class="s">сер. · ЄС для порівняння</span></button></th>
+        <th data-k="offer"><button type="button">Наша пропозиція <span class="ar"></span></button></th>
+        <th data-k="prep"><button type="button">Підготовка <span class="ar"></span></button></th>
+        <th data-k="sale"><button type="button">Очікуваний продаж <span class="ar"></span></button></th>
+        <th data-k="margin"><button type="button">Маржа $ <span class="ar"></span></button></th>
+        <th data-k="pct"><button type="button">Маржа % <span class="ar"></span></button></th>
+        <th data-k="days"><button type="button">Ліквідність <span class="ar"></span><span class="s">сер. днів продажу</span></button></th>
+      </tr></thead>
+      <tbody id="mBody"></tbody>
+    </table></div>
+    <div class="mcards" id="mCards"></div>
+    <p class="foot-note">ℹ️ Ціни ринку й розрахунки — умовні демо-цифри. У роботі система бере ціни з живих оголошень і історії продажів дилера. Маржа % рахується від вкладень: викуп + підготовка.</p>
+  </section>
+
+  <!-- ЗАЯВКИ -->
+  <section class="panel" id="p-leads" role="tabpanel" aria-labelledby="t-leads" hidden>
+    <div class="ph"><div>
+      <h2>Заявки на викуп</h2>
+      <p>Люди пишуть боту з фото, телефонують або лишають заявку на сайті вдень і вночі. Бот одразу рахує попередню пропозицію, менеджер веде заявку далі.</p>
+    </div>
+    <div class="toolbar"><button class="btn pri" type="button" id="simLead">＋ Симулювати нову заявку</button></div></div>
+    <div class="tiles" id="lTiles"></div>
+    <div class="board" id="board"></div>
+    <p class="scrollhint">гортайте дошку вбік →</p>
+  </section>
+
+  <!-- СКЛАД -->
+  <section class="panel" id="p-stock" role="tabpanel" aria-labelledby="t-stock" hidden>
+    <div class="ph"><div>
+      <h2>Склад на продаж</h2>
+      <p>Викуплені авто: скільки вклали, за скільки продаємо, скільки днів стоїть. Натисніть на авто, щоб відкрити картку проєкту.</p>
+    </div></div>
+    <div class="tiles" id="sTiles"></div>
+    <div class="flt" id="sFlt" role="group" aria-label="Фільтр за статусом"></div>
+    <div class="sgrid" id="sGrid"></div>
+  </section>
+
+  <!-- БОТИ -->
+  <section class="panel" id="p-bots" role="tabpanel" aria-labelledby="t-bots" hidden>
+    <div class="ph"><div>
+      <h2>Боти, які наповнюють CRM</h2>
+      <p>Обидва боти працюють 24/7 у Telegram. Кожна розмова стає заявкою в CRM з фото, цінами й контактом.</p>
+    </div></div>
+    <div class="bots" id="bots"></div>
+    <div class="flow" aria-label="Як рухається заявка"><b>Клієнт пише боту</b><i>→</i><b>Бот оцінює й пропонує ціну</b><i>→</i><b>Заявка в CRM</b><i>→</i><b>Менеджер: огляд і викуп</b><i>→</i><b>Склад і продаж</b></div>
+  </section>
+
+  <div class="below">
+    <div class="card">
+      <h2>Як це працює насправді</h2>
+      <ul class="how">
+        <li><span>📈</span><b>Ціни ринку оновлюються самі</b>Система збирає живі оголошення по кожній моделі й рахує середню ціну.</li>
+        <li><span>📥</span><b>Заявки падають у CRM</b>З Telegram-бота з фото, сайту й дзвінків. Вночі теж: бот відповідає одразу.</li>
+        <li><span>🧮</span><b>Пропозиція й маржа рахуються автоматично</b>За правилами дилера та історією його продажів.</li>
+        <li><span>👀</span><b>Менеджер бачить, що робити</b>Кому зателефонувати, що викупити, яке авто стоїть задовго й кому знизити ціну.</li>
+      </ul>
+    </div>
+    <div class="foot"><span>Демо-прототип NanoIT · усі авто та цифри вигадані</span><a href="../avtodiler-foto/">Бот викупу за фото</a><a href="../avtodiler/">Бот підбору авто</a></div>
+  </div>
+</div>
+
+<div class="ov" id="ov" hidden><div class="md" role="dialog" aria-modal="true" aria-labelledby="mdTitle" id="md"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var NB=' ';
+var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function num(n){return String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g,NB)}
+function usd(n){return (n<0?'−':'')+num(n)+NB+'$'}
+function sgn(n){return (n>0?'+':n<0?'−':'')+num(n)+NB+'$'}
+function km(n){return num(n)+NB+'км'}
+function r100(n){return Math.round(n/100)*100}
+function pctS(p){return (p<0?'−':'')+Math.abs(p).toFixed(1).replace('.',',')+'%'}
+function cls(p){return p>15?'g':p>=5?'y':'r'}
+
+/* ---------- SVG-силуети (з демо avtodiler-foto) ---------- */
+var uid=0;
+var BODY={
+ sedan:{d:'M16 96 L22 84 Q30 78 62 74 L98 50 Q106 44 122 44 L186 44 Q202 44 212 52 L232 72 Q262 74 274 82 L284 92 L284 100 L16 100 Z',w:'M104 52 L120 49 L148 49 L148 70 L88 70 Z M156 49 L184 49 Q194 49 200 56 L214 70 L156 70 Z',wx:[70,232],r:17,hl:[19,84,10,5],tl:[275,82,8,6],door:152},
+ cross:{d:'M14 96 L18 82 Q26 76 58 72 L84 44 Q92 36 108 36 L216 36 Q230 36 238 46 L258 72 Q280 74 286 84 L288 100 L14 100 Z',w:'M90 46 L106 42 L150 42 L150 70 L72 70 Z M158 42 L214 42 Q222 42 228 50 L242 70 L158 70 Z',wx:[68,234],r:18,hl:[16,84,10,5],tl:[279,84,8,6],door:154},
+ suv:{d:'M12 98 L14 80 Q22 74 52 70 L78 38 Q84 32 100 32 L226 32 Q240 32 246 42 L262 68 Q282 70 288 80 L290 102 L12 102 Z',w:'M84 42 L100 38 L148 38 L148 68 L66 68 Z M156 38 L224 38 Q232 38 237 46 L250 68 L156 68 Z',wx:[68,238],r:19,hl:[13,80,10,6],tl:[282,80,8,7],door:152}
+};
+function carSVG(kind,col){
+ var P=BODY[kind]||BODY.sedan,g='g'+(++uid),cy=P.d.indexOf('L290 102')>0?102:100,o='';
+ o+='<svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="демо-зображення авто"><defs>'
+  +'<linearGradient id="'+g+'s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a45"/><stop offset="1" stop-color="#46427a"/></linearGradient>'
+  +'<linearGradient id="'+g+'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>'
+  +'<rect width="300" height="130" fill="url(#'+g+'s)"/>'
+  +'<g fill="#0e1830" opacity=".6"><rect x="6" y="52" width="34" height="62"/><rect x="44" y="70" width="26" height="44"/><rect x="236" y="48" width="30" height="66"/><rect x="270" y="64" width="26" height="50"/></g>'
+  +'<rect y="112" width="300" height="18" fill="#171d2e"/><ellipse cx="150" cy="119" rx="140" ry="6" fill="#000" opacity=".45"/>'
+  +'<path d="'+P.d+'" fill="'+col+'"/><path d="'+P.d+'" fill="url(#'+g+'b)"/>'
+  +'<path d="'+P.w+'" fill="#18222f"/><path d="'+P.w+'" fill="#fff" opacity=".07" transform="translate(6,-1)"/>'
+  +'<line x1="'+P.door+'" y1="46" x2="'+P.door+'" y2="96" stroke="#000" stroke-opacity=".3" stroke-width="1.5"/>'
+  +'<rect x="'+(P.door-14)+'" y="76" width="9" height="2.6" rx="1.3" fill="#000" opacity=".35"/>'
+  +'<rect x="'+P.hl[0]+'" y="'+P.hl[1]+'" width="'+P.hl[2]+'" height="'+P.hl[3]+'" rx="2" fill="#ffe9a8"/>'
+  +'<rect x="'+P.tl[0]+'" y="'+P.tl[1]+'" width="'+P.tl[2]+'" height="'+P.tl[3]+'" rx="2" fill="#ff4b4b"/>';
+ P.wx.forEach(function(x){
+  o+='<circle cx="'+x+'" cy="'+cy+'" r="'+(P.r+4)+'" fill="#0d121c"/><circle cx="'+x+'" cy="'+cy+'" r="'+P.r+'" fill="#10141b"/><circle cx="'+x+'" cy="'+cy+'" r="'+(P.r*.6)+'" fill="#b9c2d0" stroke="#7d8798" stroke-width="1.5"/>';
+  for(var k=0;k<5;k++){var a=k*72*Math.PI/180;o+='<line x1="'+x+'" y1="'+cy+'" x2="'+(x+Math.cos(a)*P.r*.58).toFixed(1)+'" y2="'+(cy+Math.sin(a)*P.r*.58).toFixed(1)+'" stroke="#6c7587" stroke-width="2"/>'}
+  o+='<circle cx="'+x+'" cy="'+cy+'" r="3" fill="#444c5c"/>';
+ });
+ return o+'</svg>';
+}
+
+/* ---------- демо-дані (усе вигадане) ---------- */
+var LIQ={fast:'швидко',mid:'середньо',slow:'довго'};
+// ринок: власник, ринок UA, ЄС, підготовка, очікуваний продаж, ліквідність, дні
+var MARKET=[
+ {id:'m1',name:'Skoda Octavia',year:2019,km:112000,kind:'sedan',col:'#6f8fb8',owner:10900,market:15400,eu:13900,prep:900,sale:15100,liq:'fast',days:14},
+ {id:'m2',name:'Toyota Camry',year:2020,km:78000,kind:'sedan',col:'#c9ced6',owner:20800,market:22300,eu:21000,prep:700,sale:22000,liq:'fast',days:12},
+ {id:'m3',name:'VW Passat B8',year:2017,km:168000,kind:'sedan',col:'#3d4a5e',owner:8200,market:14200,eu:12800,prep:1300,sale:13700,liq:'mid',days:27},
+ {id:'m4',name:'Hyundai Tucson',year:2021,km:54000,kind:'cross',col:'#8a2f3a',owner:21300,market:23800,eu:22500,prep:600,sale:23500,liq:'fast',days:16},
+ {id:'m5',name:'Kia Sportage',year:2019,km:88000,kind:'cross',col:'#d7dbe0',owner:13400,market:18400,eu:17200,prep:1100,sale:18000,liq:'fast',days:19},
+ {id:'m6',name:'Nissan Qashqai',year:2016,km:148000,kind:'cross',col:'#a9b3c0',owner:8400,market:11900,eu:10800,prep:1500,sale:11300,liq:'mid',days:33},
+ {id:'m7',name:'BMW X5',year:2012,km:214000,kind:'suv',col:'#3a4352',owner:13400,market:14400,eu:12600,prep:3000,sale:12800,liq:'slow',days:58},
+ {id:'m8',name:'Mercedes E 220d',year:2016,km:156000,kind:'sedan',col:'#2a2f38',owner:21500,market:24500,eu:22800,prep:2200,sale:23300,liq:'slow',days:46},
+ {id:'m9',name:'Renault Megane',year:2018,km:132000,kind:'sedan',col:'#4f6f9a',owner:7000,market:11200,eu:9900,prep:800,sale:10900,liq:'fast',days:11},
+ {id:'m10',name:'Toyota RAV4',year:2019,km:96000,kind:'cross',col:'#7d8a6a',owner:26100,market:26900,eu:25500,prep:800,sale:26600,liq:'fast',days:15},
+ {id:'m11',name:'Audi Q7',year:2015,km:189000,kind:'suv',col:'#1f2530',owner:22400,market:23900,eu:21000,prep:3400,sale:22000,liq:'slow',days:64},
+ {id:'m12',name:'Mazda CX-5',year:2018,km:104000,kind:'cross',col:'#9b2230',owner:15900,market:19900,eu:18600,prep:700,sale:19600,liq:'fast',days:13}
+];
+// склад: бюджет/витрачено [ремонт, полірування, документи, реклама]
+var STOCK=[
+ {id:'s1',name:'Toyota Camry',year:2018,km:121000,eng:'2.5 бензин · автомат',kind:'sedan',col:'#c9ced6',buy:15800,bud:[600,250,150,100],sp:[580,250,150,100],target:19900,min:19000,status:'sale',days:18,prepDays:4},
+ {id:'s2',name:'Skoda Octavia',year:2019,km:98000,eng:'1.6 дизель · DSG',kind:'sedan',col:'#6f8fb8',buy:10900,bud:[400,200,150,100],sp:[340,150,150,0],target:15200,min:14500,status:'prep',days:4,prepDays:5},
+ {id:'s3',name:'Hyundai Tucson',year:2020,km:67000,eng:'2.0 бензин · автомат',kind:'cross',col:'#8a2f3a',buy:17600,bud:[700,250,150,120],sp:[690,250,150,120],target:22400,min:21500,status:'sale',days:9,prepDays:3},
+ {id:'s4',name:'VW Passat B8',year:2016,km:174000,eng:'2.0 дизель · DSG',kind:'sedan',col:'#3d4a5e',buy:8900,bud:[1300,250,150,100],sp:[1480,250,150,100],target:13400,min:12600,status:'sale',days:37,prepDays:6},
+ {id:'s5',name:'Kia Sportage',year:2019,km:84000,eng:'2.0 дизель · автомат',kind:'cross',col:'#d7dbe0',buy:13200,bud:[500,200,150,100],sp:[480,200,150,100],target:17900,min:17200,status:'sold',sold:17600,days:21,prepDays:3},
+ {id:'s6',name:'BMW X5',year:2013,km:198000,eng:'3.0 дизель · xDrive',kind:'suv',col:'#3a4352',buy:10400,bud:[2400,300,150,150],sp:[2150,300,150,150],target:15500,min:14200,status:'sale',days:52,prepDays:9},
+ {id:'s7',name:'Mazda CX-5',year:2017,km:112000,eng:'2.0 бензин · автомат',kind:'cross',col:'#9b2230',buy:14100,bud:[600,200,150,100],sp:[150,0,150,0],target:18900,min:18100,status:'prep',days:2,prepDays:4},
+ {id:'s8',name:'Renault Megane',year:2018,km:129000,eng:'1.5 дизель · механіка',kind:'sedan',col:'#4f6f9a',buy:6900,bud:[500,200,150,80],sp:[500,200,150,80],target:10900,min:10300,status:'sold',sold:10700,days:11,prepDays:2},
+ {id:'s9',name:'Mercedes E 220d',year:2015,km:167000,eng:'2.1 дизель · автомат',kind:'sedan',col:'#2a2f38',buy:17500,bud:[1800,300,150,150],sp:[1800,300,150,150],target:23200,min:22000,status:'sale',days:33,prepDays:7},
+ {id:'s10',name:'Nissan Qashqai',year:2017,km:139000,eng:'1.6 дизель · варіатор',kind:'cross',col:'#a9b3c0',buy:8100,bud:[900,200,150,100],sp:[900,200,150,100],target:11800,min:11200,status:'sold',sold:11600,days:16,prepDays:4}
+];
+var STAGES=[
+ {k:'new',t:'Нова заявка',c:'#2aa5f0',next:'Оцінити'},
+ {k:'eval',t:'Оцінено',c:'#7c5cff',next:'Надіслати ціну'},
+ {k:'sent',t:'Пропозицію надіслано',c:'#b57cff',next:'Записати на огляд'},
+ {k:'view',t:'Огляд',c:'#f5b84a',next:'Викупити'},
+ {k:'bought',t:'Викуплено',c:'#35c27a'},
+ {k:'lost',t:'Відмова',c:'#ff6b6b'}
+];
+var SRC={tg:['📸','Telegram-бот · фото'],call:['📞','Дзвінок'],site:['🌐','Сайт']};
+var LEADS=[
+ {id:'l1',stage:'new',name:'Ford Kuga',year:2017,km:128000,kind:'cross',col:'#5d6b80',src:'tg',time:'02:14',day:'сьогодні',owner:12500,market:14900,why:'Терміново, переїзд'},
+ {id:'l2',stage:'new',name:'Toyota RAV4',year:2019,km:96000,kind:'cross',col:'#7d8a6a',src:'call',time:'07:52',day:'сьогодні',owner:26100,market:26900,why:'Хоче швидко, без торгу'},
+ {id:'l3',stage:'new',name:'Skoda Superb',year:2018,km:141000,kind:'sedan',col:'#2f3d52',src:'site',time:'23:40',day:'вчора',owner:16200,market:18800,why:'Купує нове авто'},
+ {id:'l4',stage:'eval',name:'Hyundai Santa Fe',year:2018,km:102000,kind:'suv',col:'#c9ced6',src:'tg',time:'01:05',day:'сьогодні',owner:19400,market:23200,why:'6 фото, кузов без фарбування'},
+ {id:'l5',stage:'eval',name:'Opel Insignia',year:2017,km:158000,kind:'sedan',col:'#6b7280',src:'call',time:'09:30',day:'сьогодні',owner:9600,market:12900,why:'Є дрібні дефекти'},
+ {id:'l6',stage:'sent',name:'Mazda CX-5',year:2018,km:104000,kind:'cross',col:'#9b2230',src:'tg',time:'22:47',day:'вчора',owner:15900,market:19900,why:'Пропозицію надіслано в Telegram'},
+ {id:'l7',stage:'sent',name:'VW Golf',year:2016,km:135000,kind:'sedan',col:'#2b4a7a',src:'site',time:'14:20',day:'вчора',owner:8900,market:11400,why:'Думає до вечора'},
+ {id:'l8',stage:'view',name:'Kia Sportage',year:2019,km:88000,kind:'cross',col:'#d7dbe0',src:'tg',time:'06:31',day:'сьогодні',owner:13400,market:18400,why:'Огляд сьогодні о 15:00'},
+ {id:'l9',stage:'view',name:'Audi A6',year:2016,km:161000,kind:'sedan',col:'#1f2530',src:'call',time:'11:10',day:'вчора',owner:16900,market:20900,why:'Огляд завтра о 10:00'},
+ {id:'l10',stage:'bought',name:'VW Passat B8',year:2016,km:174000,kind:'sedan',col:'#3d4a5e',src:'tg',time:'03:28',day:'14 груд.',owner:9500,market:13900,offer:8900,stockId:'s4',why:'Викуплено за 1 день'},
+ {id:'l11',stage:'bought',name:'Skoda Octavia',year:2019,km:98000,kind:'sedan',col:'#6f8fb8',src:'call',time:'00:56',day:'20 груд.',owner:11500,market:15400,offer:10900,stockId:'s2',why:'Нічний дзвінок, викуп зранку'},
+ {id:'l12',stage:'bought',name:'Mazda CX-5',year:2017,km:112000,kind:'cross',col:'#9b2230',src:'site',time:'21:15',day:'22 груд.',owner:14600,market:19100,offer:14100,stockId:'s7',why:'Погодився на нашу ціну'},
+ {id:'l13',stage:'lost',name:'Mercedes GLC',year:2019,km:91000,kind:'suv',col:'#e1e4e8',src:'call',time:'18:40',day:'вчора',owner:41000,market:40500,offer:35500,why:'Власник продав сам'}
+];
+var POOL=[
+ {name:'Toyota Corolla',year:2018,km:109000,kind:'sedan',col:'#b8bec7',src:'tg',owner:12800,market:15600,why:'4 фото, просить швидко'},
+ {name:'Kia Ceed',year:2017,km:131000,kind:'sedan',col:'#7a2430',src:'site',owner:9700,market:11800,why:'Продає авто батька'},
+ {name:'Mitsubishi Outlander',year:2016,km:152000,kind:'suv',col:'#384356',src:'tg',owner:13900,market:16700,why:'Фото салону й приборки'}
+];
+var DISC=5000;
+function leadOffer(l){return l.offer!=null?l.offer:Math.min(l.owner,r100(l.market-DISC))}
+
+/* ---------- утиліти UI ---------- */
+var toastT;
+function toast(t){var el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('show')},2800)}
+function tween(el,to,fmt){
+ var from=+el.getAttribute('data-v');if(isNaN(from)||RM){el.textContent=fmt(to);el.setAttribute('data-v',to);return}
+ el.setAttribute('data-v',to);var t0=null,d=420;
+ function st(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/d);k=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*k);if(k<1)requestAnimationFrame(st)}
+ requestAnimationFrame(st);
+}
+function flip(container,render){
+ var pos={};
+ if(!RM)container.querySelectorAll('[data-id]').forEach(function(e){pos[e.getAttribute('data-id')]=e.getBoundingClientRect().top});
+ render();
+ if(RM)return;
+ container.querySelectorAll('[data-id]').forEach(function(e){
+  var o=pos[e.getAttribute('data-id')];if(o==null)return;
+  var dy=o-e.getBoundingClientRect().top;if(Math.abs(dy)<1)return;
+  e.style.transition='none';e.style.transform='translateY('+dy+'px)';
+  void e.offsetHeight;
+  e.style.transition='transform .38s ease';e.style.transform='';
+  setTimeout(function(){e.style.transition='';e.style.transform=''},420);
+ });
+}
+function tile(c,label,id,sub){return '<div class="tl" style="--c:'+c+'"><small>'+label+'</small><b id="'+id+'"></b><span id="'+id+'s">'+(sub||'')+'</span></div>'}
+
+/* ---------- РИНОК ---------- */
+function calc(m){
+ var raw=r100(m.market-DISC),offer=Math.min(raw,m.owner),gap=m.owner-offer;
+ var invest=offer+m.prep,margin=m.sale-invest,pct=margin/invest*100;
+ var agree=gap<=0?'yes':gap<=1500?'likely':gap<=4000?'haggle':'no';
+ return {offer:offer,byOwner:m.owner<=raw,gap:gap,invest:invest,margin:margin,pct:pct,agree:agree,c:cls(pct)};
+}
+var AGR={yes:'✓ згоден на свою ціну',likely:'🤝 ймовірно погодиться',haggle:'↔ торг',no:'✕ навряд погодиться'};
+function agrChip(r,inl){return '<span class="chip '+r.agree+'">'+AGR[r.agree]+(inl&&r.gap>0?': −'+usd(r.gap):'')+'</span>'}
+function stackBar(m,r){
+ var o=r.offer,p=m.prep,mg=Math.max(0,r.margin),t=o+p+mg;
+ return '<div class="stack" role="img" aria-label="викуп '+usd(o)+', підготовка '+usd(p)+', маржа '+usd(r.margin)+'"><i class="o" style="flex-grow:'+(o/t).toFixed(4)+'"></i><i class="p" style="flex-grow:'+(p/t).toFixed(4)+'"></i><i class="m '+r.c+'" style="flex-grow:'+(mg/t).toFixed(4)+'"></i></div>';
+}
+var sortK='pct',sortD=-1;
+function sortVal(m,r,k){return k==='name'?m.name:k==='offer'?r.offer:k==='margin'?r.margin:k==='pct'?r.pct:m[k]}
+function marketRows(){
+ var rows=MARKET.map(function(m){return {m:m,r:calc(m)}});
+ if($('onlyGood').checked)rows=rows.filter(function(x){return x.r.pct>15});
+ rows.sort(function(a,b){var va=sortVal(a.m,a.r,sortK),vb=sortVal(b.m,b.r,sortK);
+  if(typeof va==='string')return va.localeCompare(vb,'uk')*sortD;return (va-vb)*sortD||a.m.name.localeCompare(b.m.name)});
+ return rows;
+}
+function liqCell(m){return '<span class="liq '+m.liq+'">'+LIQ[m.liq]+'</span><span class="s">≈ '+m.days+' дн.</span>'}
+function renderMarket(){
+ var rows=marketRows();
+ flip($('mBody'),function(){
+  $('mBody').innerHTML=rows.length?rows.map(function(x){var m=x.m,r=x.r,ag=r.agree==='yes'||r.agree==='likely';
+   return '<tr data-id="'+m.id+'" class="'+(ag?'agr':'')+'">'
+    +'<td><button class="car-b" type="button" data-open="'+m.id+'">'+esc(m.name)+', '+m.year+'</button><span class="s">'+km(m.km)+'</span></td>'
+    +'<td>'+usd(m.owner)+'</td>'
+    +'<td>'+usd(m.market)+'<span class="s">ЄС ≈ '+usd(m.eu)+'</span></td>'
+    +'<td><span class="offer">'+usd(r.offer)+'</span><br>'+agrChip(r)+(r.byOwner?'<span class="s">беремо за ціною власника</span>':'<span class="s">різниця з власником '+usd(r.gap)+'</span>')+'</td>'
+    +'<td>'+usd(m.prep)+'</td>'
+    +'<td>'+usd(m.sale)+'</td>'
+    +'<td><span class="mg '+r.c+'">'+sgn(r.margin)+'</span>'+stackBar(m,r)+'</td>'
+    +'<td><span class="pill '+r.c+'">'+pctS(r.pct)+'</span></td>'
+    +'<td>'+liqCell(m)+'</td></tr>';
+  }).join(''):'<tr><td colspan="9" class="empty">Немає авто з маржею понад 15% при такій знижці. Збільште знижку або вимкніть фільтр.</td></tr>';
+ });
+ flip($('mCards'),function(){
+  $('mCards').innerHTML=rows.length?rows.map(function(x){var m=x.m,r=x.r,ag=r.agree==='yes'||r.agree==='likely';
+   return '<article class="mc'+(ag?' agr':'')+'" data-id="'+m.id+'">'
+    +'<div class="mc-h"><div><button class="car-b" type="button" data-open="'+m.id+'">'+esc(m.name)+', '+m.year+' →</button><span class="s">'+km(m.km)+' · ЄС ≈ '+usd(m.eu)+'</span></div><span class="pill '+r.c+'">'+pctS(r.pct)+'</span></div>'
+    +'<div class="mc-g"><div><small>Власник хоче</small><b>'+usd(m.owner)+'</b></div><div><small>Ринок UA</small><b>'+usd(m.market)+'</b></div><div class="hi"><small>Пропонуємо</small><b>'+usd(r.offer)+'</b></div>'
+    +'<div><small>Підготовка</small><b>'+usd(m.prep)+'</b></div><div><small>Продаж</small><b>'+usd(m.sale)+'</b></div><div><small>Маржа</small><b class="'+r.c+'">'+sgn(r.margin)+'</b></div></div>'
+    +stackBar(m,r)
+    +'<div class="mc-f">'+agrChip(r,1)+'<span>'+liqCell(m).replace('class="s"','class="s" style="display:inline;margin-left:6px"')+'</span></div>'
+    +'</article>';
+  }).join(''):'<div class="empty tw" style="display:block">Немає авто з маржею понад 15% при такій знижці.</div>';
+ });
+ // заголовки
+ document.querySelectorAll('#mTable th').forEach(function(th){
+  var k=th.getAttribute('data-k'),on=k===sortK;
+  if(on)th.setAttribute('aria-sort',sortD<0?'descending':'ascending');else th.removeAttribute('aria-sort');
+  th.querySelector('.ar').textContent=on?(sortD<0?'▼':'▲'):'';
+ });
+ $('sortSel').value=sortK;
+ // плитки (по всіх авто)
+ var all=MARKET.map(calc),n=all.length,avg=0,best=0,good=0,agr=0,agrM=0;
+ all.forEach(function(r,i){avg+=r.pct;if(r.margin>all[best].margin)best=i;if(r.pct>15)good++;if(r.agree==='yes'||r.agree==='likely'){agr++;agrM+=r.margin}});
+ avg/=n;
+ tween($('tA'),avg,pctS);$('tAs').textContent='від вкладень, по '+n+' заявках';
+ $('tB').textContent=MARKET[best].name+' '+MARKET[best].year;$('tBs').textContent=sgn(all[best].margin)+' · '+pctS(all[best].pct);
+ tween($('tC'),good,function(v){return Math.round(v)+' з '+n});
+ tween($('tD'),agr,function(v){return Math.round(v)+' з '+n});$('tDs').textContent='маржа по них: '+sgn(agrM);
+ $('discHint').innerHTML='Знижка <b>'+usd(DISC)+'</b>: середня маржа <b>'+pctS(avg)+'</b>, власників, які ймовірно погодяться: <b>'+agr+' з '+n+'</b>. Більша знижка дає більшу маржу, але менше людей погоджуються.';
+}
+function setDisc(v,src){
+ v=Math.max(2000,Math.min(12000,Math.round(+v||0)));DISC=v;
+ if(src!=='r')$('discR').value=v;if(src!=='n')$('disc').value=v;
+ renderMarket();renderLeads();
+}
+$('mTiles').innerHTML=tile('var(--acc)','Середня маржа','tA')+tile('var(--ok)','Найвигідніша угода','tB')+tile('var(--acc3)','Вигідних (маржа &gt; 15%)','tC','при поточній знижці')+tile('var(--warn)','Власник, ймовірно, погодиться','tD');
+$('discR').addEventListener('input',function(){setDisc(this.value,'r')});
+$('disc').addEventListener('input',function(){if(this.value!==''&&+this.value>=2000)setDisc(this.value,'n')});
+$('disc').addEventListener('change',function(){setDisc(this.value,'x')});
+$('onlyGood').addEventListener('change',renderMarket);
+$('sortSel').addEventListener('change',function(){sortK=this.value;sortD=sortK==='name'||sortK==='days'?1:-1;renderMarket()});
+document.querySelectorAll('#mTable th button').forEach(function(b){
+ b.addEventListener('click',function(){var k=b.parentNode.getAttribute('data-k');
+  if(k===sortK)sortD=-sortD;else{sortK=k;sortD=(k==='name'||k==='days')?1:-1}
+  renderMarket();
+ });
+});
+
+/* ---------- ЗАЯВКИ ---------- */
+function isNight(t){var h=+t.split(':')[0];return h>=22||h<7}
+function renderLeads(fresh){
+ $('board').innerHTML=STAGES.map(function(s){
+  var ls=LEADS.filter(function(l){return l.stage===s.k});
+  return '<section class="col" style="--c:'+s.c+'" aria-label="'+s.t+'"><div class="col-h"><span>'+s.t+'</span><em>'+ls.length+'</em></div>'
+   +(ls.length?ls.map(function(l){return leadCard(l,s,fresh===l.id)}).join(''):'<div class="none">порожньо</div>')+'</section>';
+ }).join('');
+ var today=LEADS.filter(function(l){return l.day==='сьогодні'||l.day==='щойно'}).length;
+ var night=LEADS.filter(function(l){return isNight(l.time)}).length;
+ var bought=LEADS.filter(function(l){return l.stage==='bought'}).length;
+ var active=LEADS.filter(function(l){return l.stage!=='bought'&&l.stage!=='lost'}).length;
+ tween($('lA'),today,function(v){return Math.round(v)});
+ tween($('lB'),night,function(v){return Math.round(v)});
+ tween($('lC'),bought/LEADS.length*100,function(v){return Math.round(v)+'%'});$('lCs').textContent=bought+' викуплено з '+LEADS.length+' заявок';
+ tween($('lD'),active,function(v){return Math.round(v)});
+ $('leadsCnt').textContent=today;
+}
+function leadCard(l,s,fresh){
+ var sr=SRC[l.src],off=leadOffer(l),n=isNight(l.time),fin=l.stage==='bought'||l.stage==='lost';
+ var h='<article class="ld'+(fresh?' fresh':'')+'" data-lead="'+l.id+'">'
+  +'<div class="ld-t"><span class="src '+l.src+'">'+sr[0]+' '+sr[1]+'</span><span class="tm'+(n?' night':'')+'">'+(n?'🌙 ':'')+l.time+' · '+l.day+'</span></div>'
+  +'<h4>'+esc(l.name)+', '+l.year+'</h4><div class="km">'+km(l.km)+'</div>'
+  +'<div class="ld-p"><div><small>Власник хоче</small><b>'+usd(l.owner)+'</b></div><div class="our"><small>'+(l.stage==='new'?'Оцінка бота':l.stage==='bought'?'Викупили за':'Наша пропозиція')+'</small><b>'+usd(off)+'</b></div></div>'
+  +'<div class="why">'+esc(l.why)+'</div>';
+ if(!fin)h+='<div class="ld-a"><button class="btn sm pri" type="button" data-next="'+l.id+'">'+s.next+' →</button><button class="btn sm ghost" type="button" data-lost="'+l.id+'">Відмова</button></div>';
+ if(l.stage==='bought'&&l.stockId)h+='<div class="ld-a"><button class="btn sm" type="button" data-proj="'+l.stockId+'">Картка проєкту →</button></div>';
+ if(l.src==='tg')h+='<a class="bot" href="../avtodiler-foto/">Як бот прийняв заявку →</a>';
+ return h+'</article>';
+}
+$('lTiles').innerHTML=tile('var(--acc)','Нових сьогодні','lA','Telegram-бот, сайт, дзвінки')+tile('#b9a8ff','Прийшли вночі (22:00–07:00)','lB','бот відповів одразу · викуп 24/7')+tile('var(--ok)','Конверсія у викуп','lC')+tile('var(--warn)','В роботі зараз','lD','чекають дії менеджера');
+$('board').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ var id=b.getAttribute('data-next')||b.getAttribute('data-lost'),pj=b.getAttribute('data-proj');
+ if(pj){openProject(stockProj(byId(STOCK,pj)),b);return}
+ var l=byId(LEADS,id);if(!l)return;
+ if(b.hasAttribute('data-lost')){l.offer=leadOffer(l);l.stage='lost';l.why='Не погодився на ціну · демо';renderLeads();toast('Заявку переміщено у «Відмова»');return}
+ var i=STAGES.findIndex(function(s){return s.k===l.stage}),nx=STAGES[i+1].k;
+ if(nx==='bought'){
+  l.offer=leadOffer(l);l.stage='bought';l.why='Викуплено щойно · демо';
+  var sid='s'+(STOCK.length+1)+'x';
+  STOCK.unshift({id:sid,name:l.name,year:l.year,km:l.km,eng:'дані з заявки',kind:l.kind,col:l.col,buy:l.offer,bud:[600,200,150,100],sp:[0,0,150,0],target:r100(l.market-300),min:r100(l.market-900),status:'prep',days:0,prepDays:4});
+  l.stockId=sid;renderStock();toast('Викуплено! '+l.name+' додано на склад зі статусом «готується» · демо');
+ }else{
+  if(nx==='sent')toast('Пропозицію '+usd(leadOffer(l))+' надіслано власнику в Telegram · демо');
+  else if(nx==='view')toast('Огляд записано, менеджеру прийде нагадування · демо');
+  else toast('Заявку оцінено за ринком: пропозиція '+usd(leadOffer(l)));
+  l.stage=nx;if(nx==='eval')l.why='Оцінено за '+(l.src==='tg'?'фото й ринком':'ринком');
+ }
+ renderLeads(l.id);
+});
+var poolI=0;
+$('simLead').addEventListener('click',function(){
+ var p=POOL[poolI++%POOL.length],d=new Date(),t=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+ var l={};for(var k in p)l[k]=p[k];l.id='n'+Date.now();l.stage='new';l.time=t;l.day='щойно';
+ LEADS.unshift(l);renderLeads(l.id);
+ toast('Нова заявка: '+SRC[l.src][1]+' · '+l.name+' · '+t);
+});
+
+/* ---------- СКЛАД ---------- */
+var STL={prep:'Готується',sale:'В продажу',sold:'Продано'};
+var sFilter='all';
+function sum(a){return a.reduce(function(s,x){return s+x},0)}
+function byId(a,id){return a.filter(function(x){return x.id===id})[0]}
+function stockProj(c){
+ var b=sum(c.bud),s=sum(c.sp),cost=c.buy+Math.max(b,s),price=c.status==='sold'?c.sold:c.target,profit=price-cost;
+ return {src:c,name:c.name,year:c.year,km:c.km,eng:c.eng,kind:c.kind,col:c.col,buy:c.buy,bud:c.bud,sp:c.sp,target:c.target,min:c.min,sold:c.sold,status:c.status,days:c.days,prepDays:c.prepDays,cost:cost,profit:profit,pct:profit/cost*100,stage:c.status==='prep'?1:c.status==='sale'?2:3};
+}
+function renderStock(){
+ var counts={all:STOCK.length,prep:0,sale:0,sold:0},frozen=0,long=0;
+ STOCK.forEach(function(c){counts[c.status]++;if(c.status!=='sold'){frozen+=c.buy+sum(c.sp);if(c.days>30&&!c.cut)long++}});
+ $('sFlt').innerHTML=[['all','Усі'],['prep','Готується'],['sale','В продажу'],['sold','Продано']].map(function(f){
+  return '<button type="button" class="fb'+(sFilter===f[0]?' on':'')+'" data-f="'+f[0]+'" aria-pressed="'+(sFilter===f[0])+'">'+f[1]+'<em>'+counts[f[0]]+'</em></button>'}).join('');
+ var list=STOCK.filter(function(c){return sFilter==='all'||c.status===sFilter});
+ $('sGrid').innerHTML=list.map(function(c,i){
+  var p=stockProj(c),lg=c.days>30&&c.status!=='sold';
+  var h='<article class="sc'+(lg&&!c.cut?' warn':'')+'" style="animation-delay:'+(i*35)+'ms">'
+   +'<button class="pic" type="button" data-proj="'+c.id+'" aria-label="Картка проєкту '+esc(c.name)+'">'+carSVG(c.kind,c.col)+'<em>демо</em><span class="st '+c.status+'">'+STL[c.status]+'</span></button>'
+   +'<div class="sc-b"><div><h3>'+esc(c.name)+', '+c.year+'</h3><div class="meta">'+km(c.km)+' · '+esc(c.eng)+'</div></div>'
+   +'<div class="sc-p"><div><small>Закупівля</small><b>'+usd(c.buy)+'</b></div><div class="sale"><small>'+(c.status==='sold'?'Продано за':'Ціна продажу')+'</small><b>'+usd(c.status==='sold'?c.sold:c.target)+'</b></div></div>'
+   +'<div class="sc-r"><span class="days'+(lg?' long':'')+'">⏱ '+(c.status==='sold'?'продано за '+c.days+' дн.':'на складі '+c.days+' дн.')+'</span><span>прибуток <b class="'+cls(p.pct)+'">'+sgn(p.profit)+'</b></span></div>';
+  if(lg)h+=c.cut?'<div class="wb okd">✓ Ціну знижено до '+usd(c.target)+' · оголошення оновлено</div>'
+   :'<div class="wb"><span>⚠️ Стоїть довше 30 днів — знизити ціну?</span><button class="btn sm" type="button" data-cut="'+c.id+'">Знизити на 3%</button></div>';
+  return h+'<button class="btn sm" type="button" data-proj="'+c.id+'">Картка проєкту →</button></div></article>';
+ }).join('');
+ $('sTiles').innerHTML='';
+ $('sTiles').innerHTML=stTile('prep','#f5b84a','Готується',counts.prep,'ремонт, полірування, фото')
+  +stTile('sale','#35c27a','В продажу',counts.sale,long?long+' стоять понад 30 днів':'усі в нормі')
+  +stTile('sold','#b9a8ff','Продано за місяць',counts.sold,'середньо '+Math.round(sum(STOCK.filter(function(c){return c.status==='sold'}).map(function(c){return c.days}))/Math.max(1,counts.sold))+' дн. до продажу')
+  +'<div class="tl" style="--c:var(--acc)"><small>Вкладено в авто на складі</small><b>'+usd(frozen)+'</b><span>викуп + підготовка, ще не продано</span></div>';
+ $('stockCnt').textContent=counts.prep+counts.sale;
+}
+function stTile(f,c,l,n,sub){return '<button type="button" class="tl'+(sFilter===f?' on':'')+'" style="--c:'+c+'" data-f="'+f+'"><small>'+l+'</small><b>'+n+'</b><span>'+sub+'</span></button>'}
+function stockClick(e){
+ var b=e.target.closest('button');if(!b)return;
+ var f=b.getAttribute('data-f'),pj=b.getAttribute('data-proj'),cut=b.getAttribute('data-cut');
+ if(f){sFilter=(sFilter===f&&f!=='all')?'all':f;renderStock();return}
+ if(pj){openProject(stockProj(byId(STOCK,pj)),b);return}
+ if(cut){cutPrice(cut)}
+}
+function cutPrice(id){
+ var c=byId(STOCK,id);c.target=r100(c.target*.97);if(c.min>c.target)c.min=c.target-500;c.cut=true;
+ renderStock();toast('Ціну '+c.name+' знижено до '+usd(c.target)+' · оголошення оновлено · демо');
+ return c;
+}
+$('sGrid').addEventListener('click',stockClick);$('sFlt').addEventListener('click',stockClick);$('sTiles').addEventListener('click',stockClick);
+
+/* ---------- КАРТКА ПРОЄКТУ ---------- */
+var CAT=['Ремонт','Полірування','Документи','Реклама'];
+var lastFocus=null;
+function marketProj(m){
+ var r=calc(m),p=m.prep,bud=[r100(p*.55)/1,0,0,0];bud[1]=Math.round(p*.2/10)*10;bud[2]=150;bud[3]=p-bud[0]-bud[1]-bud[2];
+ if(bud[3]<0){bud[0]+=bud[3];bud[3]=0}
+ var cost=r.offer+p;
+ return {plan:true,name:m.name,year:m.year,km:m.km,eng:'',kind:m.kind,col:m.col,buy:r.offer,bud:bud,sp:[0,0,0,0],target:m.sale,min:r100(m.sale-800),status:'plan',days:m.days,cost:cost,profit:m.sale-cost,pct:(m.sale-cost)/cost*100,stage:-1,agree:r};
+}
+function openProject(p,from){
+ lastFocus=from||document.activeElement;
+ var b=sum(p.bud),s=sum(p.sp),over=s>b,c=cls(p.pct),prc=b?Math.min(100,s/b*100):0;
+ var stLbl=p.plan?'Розрахунок до викупу':STL[p.status];
+ var steps=[['Викуплено',p.plan?'план':'день 0'],['Підготовка',p.plan?'≈ 3–5 дн.':'день 1'],['В продажу',p.plan?'≈ '+p.days+' дн.':(p.stage>=2?'день '+(p.prepDays||4):'з дня '+(p.prepDays||4))],['Продано',p.status==='sold'?'день '+p.days:'очікується']];
+ var h='<div class="md-h"><div class="th">'+carSVG(p.kind,p.col)+'</div><div><h3 id="mdTitle">'+esc(p.name)+', '+p.year+'</h3><p>'+km(p.km)+(p.eng?' · '+esc(p.eng):'')+'</p><p>Картка проєкту · '+stLbl+'</p></div><button class="x" type="button" id="mdX" aria-label="Закрити">✕</button></div>'
+  +'<div class="md-b">'
+  +(p.plan?'<div class="banner">Це розрахунок, якщо викупимо за поточною пропозицією ('+usd(p.buy)+' при знижці '+usd(DISC)+'). '+AGR[p.agree.agree]+(p.agree.gap>0?', різниця з ціною власника '+usd(p.agree.gap):'')+'.</div>':'')
+  +'<div class="sec"><h4>Етапи</h4><div class="tlx" role="list"><span class="fill" style="width:0" id="tlFill"></span>'+steps.map(function(x,i){
+    var st=p.stage<0?'':i<p.stage?'done':i===p.stage?(p.status==='sold'?'done':'cur'):'';
+    return '<div role="listitem" class="stp '+st+'"><i>'+(st==='done'?'✓':i+1)+'</i>'+x[0]+'<small>'+x[1]+'</small></div>'}).join('')+'</div></div>'
+  +'<div class="sec"><h4>Гроші</h4><div class="kp">'
+   +'<div><small>Викупили за</small><b>'+usd(p.buy)+'</b></div>'
+   +'<div><small>'+(p.status==='sold'?'Продано за':'Цільова ціна')+'</small><b>'+usd(p.status==='sold'?p.sold:p.target)+'</b></div>'
+   +'<div><small>Мінімальна ціна</small><b>'+usd(p.min)+'</b></div>'
+   +'<div><small>Бюджет підготовки</small><b>'+usd(b)+'</b></div>'
+   +'<div><small>Усього вкладено</small><b>'+usd(p.cost)+'</b></div>'
+   +'<div><small>'+(p.plan?'Сер. продаж моделі':p.status==='sold'?'Продано за':'Днів у роботі')+'</small><b>'+(p.plan?p.days+' дн.':p.days+' дн.')+'</b></div>'
+   +'<div class="pr '+c+'"><small>'+(p.status==='sold'?'Прибуток (факт)':'Очікуваний прибуток')+'<br>'+pctS(p.pct)+' від вкладень</small><b>'+sgn(p.profit)+'</b></div>'
+  +'</div><div class="calc">'+(p.status==='sold'?'Продаж ':'Ціль ')+usd(p.status==='sold'?p.sold:p.target)+' − викуп '+usd(p.buy)+' − підготовка '+usd(Math.max(b,s))+' = '+sgn(p.profit)+'</div></div>'
+  +'<div class="sec"><h4>Бюджет на підготовку</h4><div class="bud-h"><span>Витрачено <b>'+usd(s)+'</b> з <b>'+usd(b)+'</b></span><span class="'+(over?'r':'g')+'">'+(over?'перевитрата '+usd(s-b):'залишок '+usd(b-s))+'</span></div>'
+   +'<div class="pbar'+(over?' over':'')+'" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(s/Math.max(1,b)*100)+'" aria-label="витрачено з бюджету"><i id="pbFill"></i></div>'
+   +'<table class="bud"><thead><tr><th>Стаття</th><th>План</th><th>Витрачено</th></tr></thead><tbody>'
+   +CAT.map(function(n,i){var o=p.sp[i]>p.bud[i];return '<tr><td>'+n+'<span class="mini'+(o?' over':'')+'"><i style="width:'+(p.bud[i]?Math.min(100,p.sp[i]/p.bud[i]*100):0)+'%"></i></span></td><td>'+usd(p.bud[i])+'</td><td class="'+(o?'r':'')+'">'+usd(p.sp[i])+'</td></tr>'}).join('')
+   +'<tr><td>Разом</td><td>'+usd(b)+'</td><td class="'+(over?'r':'')+'">'+usd(s)+'</td></tr></tbody></table></div>';
+ var lg=!p.plan&&p.days>30&&p.status!=='sold';
+ h+='<div class="md-a">'+(lg&&!p.src.cut?'<button class="btn" type="button" id="mdCut">⚠️ Стоїть '+p.days+' дн. — знизити ціну на 3%</button>':'')
+  +'<button class="btn pri" type="button" id="mdOk">'+(p.plan?'Надіслати пропозицію власнику':'Закрити')+'</button></div>'
+  +'<div class="md-note">Демо-цифри. У роботі витрати вносить менеджер, а ціни підтягуються з оголошень.</div></div>';
+ var md=$('md');md.innerHTML=h;md.scrollTop=0;
+ var ov=$('ov');ov.hidden=false;document.body.classList.add('lock');
+ requestAnimationFrame(function(){ov.classList.add('show');
+  setTimeout(function(){var f=$('tlFill');if(f&&p.stage>0)f.style.width=(Math.min(p.stage,3)/3*75)+'%';var pb=$('pbFill');if(pb)pb.style.width=prc+'%'},RM?0:120);
+ });
+ $('mdX').focus();
+ $('mdX').onclick=closeProject;
+ $('mdOk').onclick=function(){if(p.plan)toast('Пропозицію '+usd(p.buy)+' надіслано власнику в Telegram · демо');closeProject()};
+ if($('mdCut'))$('mdCut').onclick=function(){var c=cutPrice(p.src.id);closeProject();openProject(stockProj(c),lastFocus)};
+}
+function closeProject(){
+ var ov=$('ov');ov.classList.remove('show');document.body.classList.remove('lock');
+ setTimeout(function(){if(!ov.classList.contains('show'))ov.hidden=true},RM?0:230);
+ if(lastFocus&&lastFocus.focus&&document.contains(lastFocus))lastFocus.focus();
+}
+$('ov').addEventListener('click',function(e){if(e.target===this)closeProject()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('ov').hidden)closeProject()});
+function marketOpen(e){var b=e.target.closest('[data-open]');if(b)openProject(marketProj(byId(MARKET,b.getAttribute('data-open'))),b)}
+$('mBody').addEventListener('click',marketOpen);$('mCards').addEventListener('click',marketOpen);
+
+/* ---------- БОТИ ---------- */
+$('bots').innerHTML=
+ '<article class="bc"><div class="bc-h"><div class="av">АС</div><div><b>Бот викупу за фото</b><span>Telegram · відповідає 24/7</span></div></div>'
+ +'<div class="chat"><div class="bub out ph"><span>'+carSVG('sedan','#6f8fb8')+'</span><span>'+carSVG('cross','#a9b3c0')+'</span></div><div class="bub out">Хочу продати, 14 000 $</div><div class="bub in">Бачу Skoda Octavia 2019, 2 дрібні дефекти. Ринок ≈ 15 400 $. Готові забрати сьогодні за <b>10 900 $</b> 🤝</div></div>'
+ +'<div class="bc-b"><ul><li>Людина скидає фото і свою ціну, навіть о 3 ночі</li><li>Бот розпізнає авто, дефекти й рахує пропозицію за ринком</li><li>Заявка з фото й контактом одразу в колонці «Нова заявка»</li></ul><a class="btn pri" href="../avtodiler-foto/">Відкрити демо бота →</a></div></article>'
+ +'<article class="bc"><div class="bc-h"><div class="av">АС</div><div><b>Бот підбору авто</b><span>Telegram · для покупців</span></div></div>'
+ +'<div class="chat"><div class="bub in">Який бюджет і тип кузова?</div><div class="bub out">Кросовер до 20 000 $</div><div class="bub in">Є 2 варіанти зі складу: Kia Sportage 2019 і Mazda CX-5 2017. Записати на огляд?</div></div>'
+ +'<div class="bc-b"><ul><li>Підбирає авто з вашого складу під бюджет клієнта</li><li>Записує на огляд і передає менеджеру</li><li>Викуплені авто продаються швидше: менше днів на складі</li></ul><a class="btn pri" href="../avtodiler/">Відкрити демо бота →</a></div></article>';
+
+/* ---------- вкладки ---------- */
+var TABS=['market','leads','stock','bots'];
+function show(k,focus){
+ if(TABS.indexOf(k)<0)k='market';
+ TABS.forEach(function(t){var on=t===k;$('t-'+t).setAttribute('aria-selected',on);$('t-'+t).tabIndex=on?0:-1;$('p-'+t).hidden=!on});
+ if(focus)$('t-'+k).focus();
+ if(location.hash!=='#'+k)history.replaceState(null,'','#'+k);
+}
+TABS.forEach(function(t,i){
+ $('t-'+t).addEventListener('click',function(){show(t)});
+ $('t-'+t).addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length],true)}
+ });
+});
+window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+
+renderMarket();renderLeads();renderStock();
+show(location.hash.slice(1)||'market');
+})();
+</script>
+</body>
+</html>
