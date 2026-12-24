@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YK9P29GL69"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YK9P29GL69');</script>
+<script>if(location.protocol==="http:"&&location.hostname==="nanoitstudio.com")location.replace("https://"+location.host+location.pathname+location.search+location.hash);</script>
+<!-- Посадкова сторінка Google Ads (UA_Search_CRM_ERP). Зроблена вручну, НЕ через build.py. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Розробка CRM і ERP під ваш бізнес – NanoIT</title>
+<meta name="description" content="CRM під замовлення й автоматизація бізнесу: заявки, клієнти, склад і оплати в одному місці. Інтеграції з Telegram, сайтом і оплатами. Безкоштовний розбір у Telegram.">
+<link rel="canonical" href="https://nanoitstudio.com/uk/crm/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NanoIT">
+<meta property="og:title" content="Розробка CRM і ERP під ваш бізнес – NanoIT">
+<meta property="og:description" content="Заявки, клієнти, склад і оплати в одному місці. Без Excel і хаосу. Безкоштовний розбір у Telegram.">
+<meta property="og:url" content="https://nanoitstudio.com/uk/crm/">
+<meta property="og:image" content="https://nanoitstudio.com/assets/og-uk.png?v=2012b">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#140F06">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=ef00627f">
+<style>
+/* ---------- Лише для цієї сторінки (styles.css не змінюємо) ---------- */
+.site-header .header-tg { margin-left: auto; }
+.crm-hero h1 .mark { white-space: nowrap; }
+.hero.crm-hero {
+  position: relative; overflow: hidden;
+  background-color: #000;
+  background-image:
+    radial-gradient(900px 560px at 88% 8%, rgba(232, 192, 106, .20) 0%, rgba(232, 192, 106, 0) 60%),
+    radial-gradient(700px 480px at -10% 110%, rgba(184, 134, 47, .13) 0%, rgba(184, 134, 47, 0) 62%),
+    linear-gradient(118deg,
+      rgba(246, 227, 166, 0) 5.4%, rgba(246, 227, 166, .08) 6%, rgba(246, 227, 166, 0) 6.6%,
+      rgba(232, 192, 106, 0) 9%, rgba(232, 192, 106, .07) 18%, rgba(232, 192, 106, 0) 30%,
+      rgba(232, 192, 106, 0) 66%, rgba(232, 192, 106, .045) 76%, rgba(232, 192, 106, 0) 88%);
+  padding: clamp(28px, 5vw, 64px) 0 clamp(40px, 6vw, 72px);
+}
+.crm-hero .hero-grid { grid-template-columns: 1.3fr 1fr; gap: 44px; }
+.crm-hero .label { margin-bottom: 12px; }
+.crm-hero h1 { font-size: clamp(34px, 4.9vw, 58px); margin-bottom: 16px; }
+.crm-hero .hero-sub { margin-bottom: 18px; color: var(--on-dark); }
+.crm-checks { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 8px; }
+.crm-checks li { position: relative; padding-left: 34px; font-size: 18px; line-height: 1.4; color: var(--on-dark-strong); }
+.crm-checks li::before {
+  content: ""; position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--gold-soft); border: 1px solid var(--line-strong);
+}
+.crm-checks li::after {
+  content: ""; position: absolute; left: 6px; top: 7px; width: 10px; height: 6px;
+  border-left: 2.5px solid var(--gold); border-bottom: 2.5px solid var(--gold); transform: rotate(-45deg);
+}
+.crm-hero .cta-row .btn { min-height: 60px; }
+.crm-hero .hero-note { margin: 12px 0 0; font-size: 16px; color: var(--on-dark-muted); }
+
+/* Головна кнопка м'яко пульсує – як .float-tg на головній */
+.btn-pulse { position: relative; isolation: isolate; }
+.btn-pulse::before, .btn-pulse::after {
+  content: ""; position: absolute; inset: -2px; border-radius: 999px; pointer-events: none;
+  box-shadow: 0 0 0 0 rgba(232, 192, 106, .5);
+  animation: crm-pulse 2.6s cubic-bezier(.22, .61, .36, 1) infinite;
+}
+.btn-pulse::after { animation-delay: .9s; box-shadow: 0 0 0 0 rgba(232, 192, 106, .35); }
+.btn-pulse:hover::before, .btn-pulse:hover::after, .btn-pulse:focus-visible::before, .btn-pulse:focus-visible::after { animation-play-state: paused; }
+@keyframes crm-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(232, 192, 106, .5); }
+  70% { box-shadow: 0 0 0 22px rgba(232, 192, 106, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(232, 192, 106, 0); }
+}
+
+/* Міні-превʼю CRM (HTML/CSS, вигадані дані) */
+.crm-prev-wrap { position: relative; }
+.crm-prev-wrap::before {
+  content: ""; position: absolute; inset: -12% -8%; z-index: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(232, 192, 106, .16), rgba(232, 192, 106, 0));
+}
+.crm-prev {
+  position: relative; z-index: 1;
+  background: linear-gradient(180deg, #121214 0%, #0b0b0c 100%);
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .9), 0 0 0 1px rgba(232, 192, 106, .05) inset;
+  overflow: hidden; color: var(--on-dark);
+}
+.crm-prev-top { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.crm-prev-dots { display: flex; gap: 6px; }
+.crm-prev-dots i { width: 9px; height: 9px; border-radius: 50%; background: #2a2a2e; }
+.crm-prev-title { font-weight: 700; font-size: 16px; color: var(--on-dark-strong); margin-right: auto; }
+.crm-prev-tag { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--on-gold); background: var(--gold); border-radius: 999px; padding: 2px 10px; }
+.crm-prev-tabs { display: flex; gap: 6px; padding: 10px 14px 0; flex-wrap: wrap; }
+.crm-prev-tabs span { font-size: 14px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--on-dark-muted); }
+.crm-prev-tabs span.on { background: var(--gold-soft); color: var(--gold); border-color: var(--line-strong); }
+.crm-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px 14px 14px; }
+.crm-col { background: rgba(255, 255, 255, .025); border: 1px solid rgba(232, 192, 106, .1); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.crm-col h4 { margin: 2px 2px 2px; font-size: 14px; font-weight: 700; color: var(--on-dark-muted); letter-spacing: .02em; display: flex; align-items: center; gap: 6px; }
+.crm-col h4 i { width: 8px; height: 8px; border-radius: 50%; background: #6b6458; flex: none; }
+.crm-col.c-work h4 i { background: #c99a42; }
+.crm-col.c-paid h4 i { background: var(--gold); }
+.crm-card { background: #18181b; border: 1px solid rgba(232, 192, 106, .14); border-radius: 10px; padding: 8px 9px; min-width: 0; }
+.crm-card b { display: block; font-size: 15px; color: var(--on-dark-strong); line-height: 1.25; }
+.crm-card span { display: block; font-size: 14px; color: var(--on-dark-muted); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crm-card.paid span { color: var(--gold); }
+.crm-card.new { border-color: rgba(232, 192, 106, .55); box-shadow: 0 0 0 3px rgba(232, 192, 106, .08); animation: crm-in .6s .7s cubic-bezier(.2, .7, .2, 1) both; }
+.crm-card.new b::after {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%;
+  background: var(--gold); vertical-align: middle; animation: crm-dot 1.8s ease-in-out 1.4s infinite;
+}
+@keyframes crm-in { from { opacity: 0; transform: translateY(-10px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes crm-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(1.4); } }
+.crm-prev-cap { position: relative; z-index: 1; text-align: center; font-size: 16px; color: var(--on-dark-muted); margin: 12px 0 0; }
+
+/* Блоки нижче */
+.tiles.tiles-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1060px) { .tiles.tiles-4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .tiles.tiles-4 { grid-template-columns: 1fr; } }
+.steps.steps-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px) { .steps.steps-3 { grid-template-columns: 1fr; } }
+.crm-sec-head { margin-bottom: 32px; }
+.crm-sec-head h2 { margin-bottom: 12px; }
+.crm-sec-head .lead { margin: 0; }
+.why-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 760px) { .why-list { grid-template-columns: 1fr; } }
+.why-list li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px 20px 62px; position: relative; }
+.why-list li::before {
+  content: ""; position: absolute; left: 22px; top: 23px; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--gold-soft); border: 1px solid var(--line-strong);
+}
+.why-list li::after {
+  content: ""; position: absolute; left: 29px; top: 30px; width: 12px; height: 7px;
+  border-left: 3px solid var(--gold); border-bottom: 3px solid var(--gold); transform: rotate(-45deg);
+}
+.why-list h3 { margin-bottom: 6px; }
+.why-list p { margin: 0; color: var(--muted); font-size: 17px; }
+.final .call-note { margin: 16px auto 0; max-width: 620px; font-size: 16px; color: var(--on-dark-muted); }
+
+@media (max-width: 960px) {
+  .crm-hero .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .crm-prev-wrap { max-width: 560px; }
+}
+@media (max-width: 560px) {
+  .crm-hero .label { font-size: 15px; }
+  .crm-checks li { font-size: 17px; }
+  .crm-hero .cta-row { gap: 10px; }
+  .crm-board { gap: 6px; padding: 10px; }
+  .crm-col { padding: 6px; }
+  .crm-card { padding: 7px; }
+  .crm-card b { font-size: 14px; }
+  .crm-card span { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-pulse::before, .btn-pulse::after, .crm-card.new, .crm-card.new b::after { animation: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="NanoIT – Головна"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="nbh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B1B1E"/><stop offset="1" stop-color="#09090A"/></linearGradient><linearGradient id="nah" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2CF7A"/><stop offset="1" stop-color="#D2A443"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#nbh)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/><path d="M15 46V18l20 28V18" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="44" r="5.5" fill="url(#nah)"/></svg><span class="brand-name">NanoIT</span></a>
+    <a class="btn btn-gold header-tg" href="https://t.me/nanoit_alina?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%2C%20%D0%90%D0%BB%D1%96%D0%BD%D0%BE%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D0%B7%D0%BA%D0%BE%D1%88%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%B9%20%D1%80%D0%BE%D0%B7%D0%B1%D1%96%D1%80%3A%20CRM%20%D0%BF%D1%96%D0%B4%20%D0%BD%D0%B0%D1%88%20%D0%B1%D1%96%D0%B7%D0%BD%D0%B5%D1%81.%20%5Bnanoitstudio.com%2Fcrm%20%C2%B7%20UA%5D" data-tg="header" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.4l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.4 3.2c.9-.3 1.7.2 1.5 1.4Z"/></svg><span>Telegram</span></a>
+  </div>
+</header>
+<main id="main">
+<section class="hero crm-hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="label">CRM · ERP · автоматизація</p>
+      <h1>Розробимо CRM<br> <span class="mark">під ваш бізнес</span></h1>
+      <p class="hero-sub">Заявки, клієнти, склад і оплати – в одному місці. Без Excel і хаосу.</p>
+      <ul class="crm-checks">
+        <li>Під ваші процеси, а не готовий шаблон</li>
+        <li>Заявки з сайту, Telegram і дзвінків – в одному списку</li>
+        <li>Видно, що в роботі, що на складі й що оплачено</li>
+      </ul>
+      <div class="cta-row"><a class="btn btn-gold btn-big btn-pulse" href="https://t.me/nanoit_alina?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%2C%20%D0%90%D0%BB%D1%96%D0%BD%D0%BE%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D0%B7%D0%BA%D0%BE%D1%88%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%B9%20%D1%80%D0%BE%D0%B7%D0%B1%D1%96%D1%80%3A%20CRM%20%D0%BF%D1%96%D0%B4%20%D0%BD%D0%B0%D1%88%20%D0%B1%D1%96%D0%B7%D0%BD%D0%B5%D1%81.%20%5Bnanoitstudio.com%2Fcrm%20%C2%B7%20UA%5D" data-tg="hero" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.4l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.4 3.2c.9-.3 1.7.2 1.5 1.4Z"/></svg><span>Записатися на безкоштовний розбір</span></a><a class="btn btn-ghost btn-big" href="../../demos/crm/?lang=uk" data-demo="crm"><span>Спробувати демо CRM</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+    <div class="crm-prev-wrap">
+      <div class="crm-prev" role="img" aria-label="Приклад екрана CRM: заявки на дошці за етапами – нові, в роботі, оплачено. Вигадані дані.">
+        <div class="crm-prev-top" aria-hidden="true"><span class="crm-prev-dots"><i></i><i></i><i></i></span><span class="crm-prev-title">Ваша CRM</span><span class="crm-prev-tag">демо</span></div>
+        <div class="crm-prev-tabs" aria-hidden="true"><span class="on">Заявки</span><span>Клієнти</span><span>Склад</span><span>Оплати</span></div>
+        <div class="crm-board" aria-hidden="true">
+          <div class="crm-col c-new"><h4><i></i>Нові</h4>
+            <div class="crm-card new"><b>Андрій</b><span>з Telegram</span></div>
+            <div class="crm-card"><b>Ірина</b><span>з сайту</span></div>
+          </div>
+          <div class="crm-col c-work"><h4><i></i>В роботі</h4>
+            <div class="crm-card"><b>Олег</b><span>замовлення</span></div>
+            <div class="crm-card"><b>Наталія</b><span>дзвінок</span></div>
+          </div>
+          <div class="crm-col c-paid"><h4><i></i>Оплачено</h4>
+            <div class="crm-card paid"><b>Марія</b><span>✓ оплачено</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="crm-prev-cap">Так може виглядати ваша CRM · демо, вигадані дані</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="mozhemo">
+  <div class="container">
+    <div class="crm-sec-head reveal">
+      <p class="label">Що вміємо</p>
+      <h2>Усе для роботи – в одній системі</h2>
+      <p class="lead">Робимо тільки те, що потрібно саме вам. Можна почати з одного розділу й додавати решту згодом.</p>
+    </div>
+    <div class="tiles tiles-4">
+      <div class="tile reveal d0"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span><h3>CRM</h3><p>Заявки, клієнти й угоди з історією. Нагадування, хто кому має передзвонити.</p></div>
+      <div class="tile reveal d1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><h3>ERP і склад</h3><p>Товари, залишки, замовлення й рахунки. Видно, що є в наявності, а що треба дозамовити.</p></div>
+      <div class="tile reveal d2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><h3>Інтеграції</h3><p>Telegram, сайт, оплати, пошта, таблиці. Дані потрапляють у систему самі, без ручного копіювання.</p></div>
+      <div class="tile reveal d3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><h3>ШІ-помічник</h3><p>Відповідає клієнтам у Telegram і на сайті, а заявки сам заносить у CRM.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="yak">
+  <div class="container">
+    <div class="crm-sec-head reveal">
+      <p class="label">Як працюємо</p>
+      <h2>Три простих кроки</h2>
+    </div>
+    <ol class="steps steps-3">
+      <li class="step reveal d0"><span class="n">01</span><h3>Безкоштовний розбір</h3><p>Розповідаєте, як працюєте зараз і що заважає. Підкажемо, з чого почати.</p></li>
+      <li class="step reveal d1"><span class="n">02</span><h3>Прототип</h3><p>Показуємо, як виглядатиме ваша система, на ваших прикладах. Правимо, поки не стане зручно.</p></li>
+      <li class="step reveal d2"><span class="n">03</span><h3>Запуск</h3><p>Допомагаємо перенести дані, підключаємо потрібні сервіси й показуємо команді, як працювати.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section-alt" id="chomu">
+  <div class="container">
+    <div class="crm-sec-head reveal">
+      <p class="label">Чому ми</p>
+      <h2>Просто, зрозуміло, під вас</h2>
+    </div>
+    <ul class="why-list">
+      <li class="reveal d0"><h3>Під ваш процес</h3><p>Система підлаштовується під те, як ви вже працюєте, а не навпаки.</p></li>
+      <li class="reveal d1"><h3>Можна спробувати заздалегідь</h3><p>Демо CRM відкривається просто в браузері, без реєстрації.</p></li>
+      <li class="reveal d2"><h3>Простою мовою</h3><p>Пояснюємо без технічних слів. Ви розумієте, за що платите.</p></li>
+      <li class="reveal d3"><h3>Почати з малого</h3><p>Спершу один процес, який болить найбільше. Решту – коли буде потрібно.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-dark final" id="kontakt">
+  <div class="container">
+    <h2 class="reveal">Розкажіть, як ви працюєте зараз</h2>
+    <p class="lead reveal">Підкажемо, що варто автоматизувати і з чого почати. Безкоштовно, без зобов&#x27;язань.</p>
+    <div class="cta-row reveal"><a class="btn btn-gold btn-big btn-pulse" href="https://t.me/nanoit_alina?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%2C%20%D0%90%D0%BB%D1%96%D0%BD%D0%BE%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D0%B7%D0%BA%D0%BE%D1%88%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%B9%20%D1%80%D0%BE%D0%B7%D0%B1%D1%96%D1%80%3A%20CRM%20%D0%BF%D1%96%D0%B4%20%D0%BD%D0%B0%D1%88%20%D0%B1%D1%96%D0%B7%D0%BD%D0%B5%D1%81.%20%5Bnanoitstudio.com%2Fcrm%20%C2%B7%20UA%5D" data-tg="final" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.4l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.4 3.2c.9-.3 1.7.2 1.5 1.4Z"/></svg><span>Записатися на безкоштовний розбір</span></a><button type="button" class="btn btn-ghost btn-big" data-voice aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg><span>Зателефонувати</span></button></div>
+    <p class="call-note reveal">«Зателефонувати» – розмова з ШІ-менеджеркою Анною прямо в браузері, потрібен мікрофон.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="footer-brand"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="nbf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B1B1E"/><stop offset="1" stop-color="#09090A"/></linearGradient><linearGradient id="naf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2CF7A"/><stop offset="1" stop-color="#D2A443"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#nbf)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/><path d="M15 46V18l20 28V18" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="44" r="5.5" fill="url(#naf)"/></svg>NanoIT · CRM і автоматизація для бізнесу</span>
+    <nav aria-label="Footer"><a href="../../">Головна</a><a href="../../demos/crm/?lang=uk" data-demo="crm">Демо CRM</a></nav>
+    <span>© 2026 NanoIT</span>
+  </div>
+</footer>
+<a class="float-tg" href="https://t.me/nanoit_alina?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%2C%20%D0%90%D0%BB%D1%96%D0%BD%D0%BE%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D0%B7%D0%BA%D0%BE%D1%88%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%B9%20%D1%80%D0%BE%D0%B7%D0%B1%D1%96%D1%80%3A%20CRM%20%D0%BF%D1%96%D0%B4%20%D0%BD%D0%B0%D1%88%20%D0%B1%D1%96%D0%B7%D0%BD%D0%B5%D1%81.%20%5Bnanoitstudio.com%2Fcrm%20%C2%B7%20UA%5D" data-tg="float" target="_blank" rel="noopener" aria-label="Написати Аліні – Telegram"><span class="float-ava"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="nbfl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B1B1E"/><stop offset="1" stop-color="#09090A"/></linearGradient><linearGradient id="nafl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2CF7A"/><stop offset="1" stop-color="#D2A443"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#nbfl)"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/><path d="M15 46V18l20 28V18" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="44" r="5.5" fill="url(#nafl)"/></svg></span><span class="float-txt">Написати Аліні</span></a>
+<script src="../../site.js?v=ef00627f"></script>
+<script src="../../voice.js?v=ef00627f"></script>
+</body>
+</html>
