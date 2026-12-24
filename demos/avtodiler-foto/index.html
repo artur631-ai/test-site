@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NanoIT — демо ШІ-бота для автодилера (v2)</title>
+<meta name="claude:search" content="Інтерактивне демо ШІ-бота для автосалону в стилі Telegram. Головний сценарій: продати авто за фото. Бот показує живий аналіз фото по кроках, що видно на фото, ринок з демо-оголошеннями, ліквідність моделі, пропозицію викупу з налаштовуваною маржею дилера та картку для менеджера. Другий сценарій: підбір авто. Усі авто й цифри демонстраційні.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0e16;--panel:#121a28;--line:#223049;--txt:#e8eef7;--mut:#8a9bb4;--acc:#2aa5f0;--acc2:#7c5cff;--acc3:#22d3a6;--out:#2b5278;--in:#182333;--ok:#35c27a;--warn:#f5b84a;--bad:#ff6b6b}
+html,body{background:var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+body{background:radial-gradient(900px 500px at 12% -10%,#1b2f55aa,transparent),radial-gradient(800px 500px at 100% 0,#3f2b7a66,transparent),radial-gradient(700px 400px at 50% 110%,#0f3a3a55,transparent),var(--bg);min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+.notice{display:flex;gap:12px;align-items:flex-start;background:#3a2a0c;border:1px solid #8a6417;color:#ffd993;border-radius:12px;padding:12px 16px;font-size:14px}
+.notice b{color:#ffe7b8}
+.notice .ic{font-size:20px;line-height:1.2}
+.top{text-align:center;margin:16px 0 8px}
+.top h1{font-size:28px;letter-spacing:.2px;background:linear-gradient(90deg,#fff,#9fd6ff 60%,#b9a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{color:var(--mut);font-size:14px;margin-top:4px}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0 16px}
+.tab{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-size:15px;cursor:pointer;transition:.15s}
+.tab:hover{border-color:var(--acc)}
+.tab.on{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;font-weight:600;box-shadow:0 6px 22px #2aa5f044}
+.tab.reset{color:var(--mut)}
+.phone{width:390px;max-width:100%;height:min(860px,calc(100vh - 230px));min-height:560px;margin:0 auto;background:#05070b;border-radius:44px;padding:10px;border:2px solid #2a3750;box-shadow:0 30px 80px #000a,0 0 0 6px #0e1420,0 0 90px #2aa5f01c;display:flex}
+.screen{flex:1;min-width:0;background:#0e1621;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.notch{height:22px;flex:none;display:flex;justify-content:center;align-items:flex-end;background:#17212b}
+.notch i{width:90px;height:6px;border-radius:6px;background:#05070b;margin-bottom:4px}
+.hdr{flex:none;display:flex;align-items:center;gap:10px;padding:8px 14px 10px;background:#17212b;border-bottom:1px solid #0b121a}
+.av{flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff}
+.hdr .nm{font-weight:600;font-size:15px}
+.hdr .st{font-size:12px;color:#6ab3f3}
+#chat{flex:1;min-height:0;overflow-y:auto;padding:12px 10px 8px;display:flex;flex-direction:column;gap:7px;background:#0e1621;background-image:radial-gradient(#ffffff08 1px,transparent 1px);background-size:18px 18px;scroll-behavior:smooth;position:relative}
+#chat::-webkit-scrollbar{width:4px}#chat::-webkit-scrollbar-thumb{background:#2a3a52;border-radius:4px}
+.row{display:flex;gap:6px;align-items:flex-end;flex:none}
+.row.me{justify-content:flex-end}
+.row.crow{padding-left:32px}
+.row.crow>*{flex:1;min-width:0;max-width:340px}
+.row .mini{flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));font-size:10px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center}
+.bub{max-width:84%;padding:8px 12px;border-radius:16px;font-size:14.5px;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;animation:pop .22s ease-out}
+.bot .bub{background:var(--in);border-bottom-left-radius:4px}
+.me .bub{background:var(--out);border-bottom-right-radius:4px}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.bub b{font-weight:650}
+.bub small{display:block;color:var(--mut);font-size:12px;margin-top:4px}
+.typing-b{display:flex;gap:4px;padding:12px 14px}
+.typing-b i{width:7px;height:7px;border-radius:50%;background:#7e92ad;animation:bl 1.1s infinite}
+.typing-b i:nth-child(2){animation-delay:.18s}.typing-b i:nth-child(3){animation-delay:.36s}
+@keyframes bl{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+/* фото-плитки в повідомленні користувача */
+.bub.ph3{padding:6px;white-space:normal}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:min(100%,262px)}
+.tile{position:relative;border-radius:9px;overflow:hidden;aspect-ratio:300/130;background:#0b121c}
+.tile svg,.an-photo svg{display:block;width:100%;height:100%}
+.tile em,.an-photo .demo{position:absolute;left:3px;bottom:3px;font-style:normal;font-size:8.5px;line-height:1;background:#000b;color:#ffd993;padding:2px 5px;border-radius:999px}
+.cap{font-size:12.5px;color:#cfe3f7;margin-top:5px;padding:0 4px 2px}
+/* вибір фото */
+.quick{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px 2px;background:#0e1621;max-height:112px;overflow-y:auto}
+.quick:empty{display:none}
+.quick.pk{max-height:170px}
+.quick button{background:#17212b;color:#6ab3f3;border:1px solid #243449;border-radius:999px;padding:7px 13px;font-size:13.5px;cursor:pointer;transition:.12s}
+.quick button:hover{background:#1f2e40;border-color:#3b6ea5}
+.pkh{width:100%;font-size:12px;color:var(--mut);padding:0 2px}
+.quick button.pbtn{border-radius:14px;padding:5px;width:calc((100% - 12px)/3);text-align:left;color:var(--txt);display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:1.25}
+.pbtn .th{position:relative;border-radius:9px;overflow:hidden;aspect-ratio:300/130}
+.pbtn .th svg{display:block;width:100%;height:100%}
+.pbtn .th em{position:absolute;left:3px;bottom:3px;font-style:normal;font-size:8px;line-height:1;background:#000b;color:#ffd993;padding:2px 5px;border-radius:999px}
+.pbtn b{font-weight:650;font-size:12.5px;padding:0 3px}
+.pbtn small{color:var(--mut);padding:0 3px 2px;font-size:11px}
+.inp{flex:none;display:flex;gap:8px;align-items:center;padding:8px 10px 14px;background:#17212b}
+.inp input{flex:1;min-width:0;background:#0e1621;border:1px solid #243449;color:var(--txt);border-radius:22px;padding:11px 16px;font-size:15px;outline:none}
+.inp input:focus{border-color:var(--acc)}
+.inp button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:18px;cursor:pointer}
+/* ЖИВИЙ АНАЛІЗ */
+.an{background:linear-gradient(180deg,#112036,#0f1826);border:1px solid #2a5384;border-radius:16px;padding:10px;animation:pop .25s ease-out}
+.an-h{display:flex;justify-content:space-between;align-items:center;font-weight:650;font-size:14px;margin:9px 2px 0}
+.an-h em{font-style:normal;font-size:11px;color:var(--acc);border:1px solid #2a5384;border-radius:999px;padding:1px 9px;transition:.3s}
+.an-h em.done{color:var(--ok);border-color:var(--ok)}
+.an-photo{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:300/130}
+.scan{position:absolute;top:0;bottom:0;left:-40px;width:36px;background:linear-gradient(90deg,transparent,#2aa5f088);border-right:2px solid #8fdcff;box-shadow:6px 0 18px #2aa5f0;animation:sweep 1.5s linear infinite}
+.scan.off{display:none}
+@keyframes sweep{to{left:100%}}
+.pin{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--warn);color:#1a1200;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #f5b84a55;animation:pinpop .4s both}
+.pin.ok{background:var(--ok);color:#04200f;box-shadow:0 0 0 4px #35c27a55}
+@keyframes pinpop{from{opacity:0;transform:scale(.2)}70%{transform:scale(1.25)}to{opacity:1;transform:scale(1)}}
+.bar{height:4px;background:#1b2a40;border-radius:4px;overflow:hidden;margin:8px 0 6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc3));transition:width .45s}
+.steps{list-style:none;display:grid;gap:2px}
+.steps li{display:flex;gap:9px;align-items:flex-start;padding:4px 2px;font-size:13.5px;animation:slide .28s ease-out}
+@keyframes slide{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.ico{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:2px solid #2a4468;border-top-color:var(--acc);animation:spin .7s linear infinite;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#04200f}
+.ico.ok{animation:none;border:0;background:var(--ok);transform:scale(1);animation:tick .3s ease-out}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tick{from{transform:scale(.3)}70%{transform:scale(1.3)}to{transform:scale(1)}}
+.steps .tx{min-width:0}
+.steps .t{display:block}
+.steps .res{display:block;color:#7fd1ff;font-size:12px;margin-top:1px;opacity:0;transition:opacity .4s}
+.steps li.fin .res{opacity:1}
+.steps li:not(.fin) .t{color:#b9c8dd}
+/* спостереження */
+.box{background:var(--in);border:1px solid var(--line);border-radius:16px;padding:11px 12px;animation:pop .25s ease-out;font-size:13.5px}
+.box h4{font-size:14.5px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.tagd{font-size:10.5px;font-weight:600;color:#ffd993;border:1px solid #8a6417;background:#3a2a0c;border-radius:999px;padding:1px 8px}
+.obs{list-style:none;display:grid;gap:7px}
+.obs li{display:flex;gap:9px;align-items:flex-start;opacity:0;animation:slide .35s ease-out forwards}
+.obs .n{flex:none;width:20px;height:20px;border-radius:50%;background:var(--warn);color:#1a1200;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.obs .n.ok{background:var(--ok);color:#04200f}
+.obs .n.in{background:#7c8fb0;color:#0b1320;font-size:10px}
+/* ринок */
+.cmp{display:grid;gap:6px;margin-bottom:8px}
+.lst{display:grid;grid-template-columns:1fr auto;gap:1px 8px;background:#101a29;border:1px solid #1f3149;border-radius:10px;padding:7px 10px;opacity:0;animation:slide .35s ease-out forwards}
+.lst b{font-weight:650}
+.lst .p{font-weight:700;color:#7fd1ff;text-align:right;grid-row:1/3;grid-column:2;align-self:center}
+.lst span{color:var(--mut);font-size:12px}
+.avg{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px dashed var(--line);padding-top:8px;font-weight:600}
+.avg b{font-size:18px;color:#7fd1ff;white-space:nowrap}
+.scale{position:relative;height:42px;margin:6px 4px 2px}
+.scale .tr{position:absolute;left:0;right:0;top:19px;height:4px;border-radius:4px;background:#1f3149}
+.scale .dt{position:absolute;top:17px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#5f7799}
+.scale .mk{position:absolute;top:10px;width:3px;height:18px;margin-left:-1.5px;border-radius:2px;background:var(--acc)}
+.scale .mk.ow{background:var(--warn)}
+.scale .lb{position:absolute;font-size:10.5px;transform:translateX(-50%);white-space:nowrap;color:#7fd1ff}
+.scale .lb.up{top:-1px;color:var(--warn)}
+.scale .lb.dn{top:29px}
+.lq{margin-top:10px;border-top:1px dashed var(--line);padding-top:9px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;border:1px solid}
+.badge.fast{color:var(--ok);border-color:var(--ok);background:#35c27a1a}
+.badge.mid{color:var(--warn);border-color:var(--warn);background:#f5b84a1a}
+.badge.slow{color:var(--bad);border-color:var(--bad);background:#ff6b6b1a}
+.lq p{margin:6px 0 7px;color:#c4d0e2}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.chips div{background:#101a29;border:1px solid #1f3149;border-radius:9px;padding:5px 8px;font-size:12px;line-height:1.3}
+.chips small{display:block;color:var(--mut);font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;margin:0 0 1px}
+/* пропозиція */
+.offer{background:linear-gradient(160deg,#0f2a44,#14203a);border:1px solid #2a74b8;border-radius:16px;padding:12px;font-size:13.5px;animation:pop .25s ease-out}
+.offer.flash{animation:flash .6s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 0 #22d3a6aa}100%{box-shadow:0 0 0 14px #22d3a600}}
+.of-h{font-weight:650;font-size:14.5px;margin-bottom:6px}
+.of-t{color:#d6e4f5;margin-bottom:9px}
+.of-r{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #ffffff12}
+.of-r b{font-weight:650;white-space:nowrap}
+.of-big{margin:9px 0 7px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#0f6e57,#0e8f6e);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.of-big small{font-size:11.5px;color:#d3fff0;line-height:1.25}
+.of-big b{font-size:23px;letter-spacing:-.3px;white-space:nowrap}
+.of-calc{font-size:12.5px;color:#9fb6d3;margin-top:4px}
+.of-note{margin-top:8px;font-size:12px;color:var(--warn)}
+/* картка менеджера */
+.mgr{border-radius:18px;padding:2px;background:linear-gradient(135deg,var(--acc),var(--acc2),var(--acc3));box-shadow:0 10px 30px #2aa5f033;animation:pop .35s ease-out}
+.mgr .in{background:#0f1826;border-radius:16px;overflow:hidden;font-size:13px}
+.mgr-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;background:linear-gradient(135deg,#183a63,#2c2670)}
+.mgr-h b{font-size:14.5px}
+.mgr-h em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:var(--acc3);color:#04241b;border-radius:999px;padding:2px 9px}
+.mgr-car{display:flex;gap:10px;align-items:center;padding:10px 12px 4px}
+.mgr-car .th{flex:none;width:96px;border-radius:9px;overflow:hidden;aspect-ratio:300/130}
+.mgr-car .th svg{display:block;width:100%;height:100%}
+.mgr-car h3{font-size:16px;line-height:1.2}
+.mgr-car p{color:var(--mut);font-size:12px;margin-top:2px}
+.mgr-pr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px 12px}
+.mgr-pr div{background:#14213a;border:1px solid #1f3149;border-radius:10px;padding:6px 9px}
+.mgr-pr small{display:block;color:var(--mut);font-size:10.5px;text-transform:uppercase;letter-spacing:.4px}
+.mgr-pr b{font-size:15px}
+.mgr-pr .hi{grid-column:1/3;background:linear-gradient(135deg,#0f6e57,#0e8f6e);border-color:#22d3a6;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mgr-pr .hi small{color:#d3fff0;text-transform:none;font-size:11.5px;letter-spacing:0}
+.mgr-pr .hi b{font-size:21px;white-space:nowrap}
+.mgr dl{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;padding:6px 12px 8px}
+.mgr dt{color:var(--mut)}
+.mgr dd{overflow-wrap:anywhere}
+.mgr ul{list-style:none;display:grid;gap:3px}
+.mgr li::before{content:"● ";color:var(--warn);font-size:9px;vertical-align:1px}
+.mgr li.ok::before{color:var(--ok)}
+.mgr-f{padding:7px 12px 10px;color:var(--mut);font-size:11.5px;border-top:1px dashed var(--line)}
+.mgr-f b{color:#cfe6ff}
+/* карточки каталогу та заявки (з v1) */
+.car{background:var(--in);border:1px solid var(--line);border-radius:16px;overflow:hidden;width:min(86%,290px);animation:pop .2s ease-out}
+.car .pic{height:64px;background:linear-gradient(120deg,#26456e,#5b3f9a);display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:11px;color:#ffffffcc}
+.car .pic span:first-child{font-size:30px}
+.car .bd{padding:10px 12px}
+.car h4{font-size:15px}
+.car .sp{color:var(--mut);font-size:12.5px;margin:4px 0 6px;line-height:1.55}
+.car .pr{font-weight:700;font-size:17px;color:#7fd1ff}
+.car button{margin-top:8px;width:100%;background:#22364f;color:#cfe6ff;border:0;border-radius:10px;padding:8px;font-size:13.5px;cursor:pointer}
+.car button:hover{background:#2c4767}
+.lead{background:#101c2b;border:1px solid #2a6aa0;border-radius:16px;width:min(92%,330px);padding:12px 14px;animation:pop .2s ease-out;font-size:13.5px}
+.lead h4{font-size:14px;color:#7fd1ff;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lead h4 em{font-style:normal;font-size:11px;color:var(--ok);border:1px solid var(--ok);border-radius:999px;padding:1px 8px}
+.lead dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.lead dt{color:var(--mut)}
+.lead dd{word-break:break-word;overflow-wrap:anywhere}
+.lead .src{color:var(--mut);font-size:11.5px;margin-top:8px}
+/* під телефоном */
+.below{max-width:760px;margin:28px auto 0;display:grid;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h2{font-size:18px;margin-bottom:10px}
+.card p,.card li{font-size:14.5px;color:#c4d0e2}
+.card ul{padding-left:20px;display:grid;gap:7px}
+.dealer{border-color:#2a5384;background:linear-gradient(160deg,#122238,#121a28)}
+.dealer label{font-size:14px;color:#d6e4f5;display:block;margin-bottom:8px}
+.mrow{display:flex;gap:14px;align-items:center}
+.mrow input[type=range]{flex:1;min-width:0;accent-color:var(--acc);height:28px}
+.mrow .num{flex:none;display:flex;align-items:center;gap:6px;background:#0b1320;border:1px solid #2a4468;border-radius:10px;padding:4px 10px;font-weight:700}
+.mrow input[type=number]{width:74px;background:transparent;border:0;color:var(--txt);font-size:17px;font-weight:700;outline:none;text-align:right}
+.mnote{margin-top:10px;font-size:13.5px;color:#9fb6d3;background:#0b1320;border:1px dashed #35507a;border-radius:10px;padding:9px 12px}
+.mnote b{color:#9fe8d3}
+.foot{text-align:center;color:var(--mut);font-size:12.5px;margin-top:4px}
+@media(max-width:480px){
+ .wrap{padding:10px 0 32px}
+ .notice,.card{border-radius:12px;margin:0 10px}
+ .top h1{font-size:23px}
+ .phone{border-radius:0;border-left:0;border-right:0;padding:6px 0;box-shadow:none;height:calc(100vh - 20px);min-height:560px}
+ .screen{border-radius:22px}
+ .below{margin-top:22px}
+ .mrow{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){.scan{animation:none;display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="notice" role="note"><span class="ic">⚠️</span><div><b>Демонстрація NanoIT.</b> Усі авто, оголошення й цифри в демо умовні. У роботі бот бере ціни з реальних оголошень і бази дилера. Це демонстрація логіки, а не оцінка конкретного авто.</div></div>
+
+  <div class="top">
+    <h1>ШІ-бот для автодилера</h1>
+    <p>Інтерактивне демо від NanoIT: можна тиснути кнопки або писати текст</p>
+  </div>
+  <div class="tabs">
+    <button class="tab on" id="tabSell">📸 Продати авто за фото</button>
+    <button class="tab" id="tabBuy">🚗 Купити авто</button>
+    <button class="tab reset" id="tabReset">↺ Почати спочатку</button>
+  </div>
+
+  <div class="phone"><div class="screen">
+    <div class="notch"><i></i></div>
+    <div class="hdr"><div class="av">АС</div><div><div class="nm">Автосалон · бот</div><div class="st" id="status">бот</div></div></div>
+    <div id="chat" aria-live="polite"></div>
+    <div class="quick" id="quick"></div>
+    <form class="inp" id="form" autocomplete="off">
+      <input id="inp" type="text" placeholder="Повідомлення…" maxlength="200">
+      <button type="submit" aria-label="Надіслати">➤</button>
+    </form>
+  </div></div>
+
+  <div class="below">
+    <div class="card dealer" id="dealerCard">
+      <h2>⚙️ Налаштування дилера</h2>
+      <label for="mn">Маржа дилера, $ — від ринкової ціни віднімається при розрахунку пропозиції</label>
+      <div class="mrow">
+        <input type="range" id="mr" min="0" max="8000" step="100" value="2000" aria-label="маржа дилера, $">
+        <div class="num"><input type="number" id="mn" min="0" max="8000" step="100" value="2000"><span>$</span></div>
+      </div>
+      <div class="mnote" id="mnote"></div>
+    </div>
+    <div class="card">
+      <h2>Як це працює насправді</h2>
+      <ul>
+        <li>Модель, яка бачить зображення, читає фото: впізнає авто, рік, пробіг на приборці, дефекти й стан салону.</li>
+        <li>Ціни беруться з живих оголошень по цій моделі, а не з довідника.</li>
+        <li>Ліквідність моделі береться з історії продажів дилера.</li>
+        <li>Маржа — правило дилера, воно задається в налаштуваннях.</li>
+      </ul>
+    </div>
+    <div class="foot">Демо-прототип для презентації · усі авто та цифри вигадані</div>
+  </div>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var chat=$('chat'),quick=$('quick'),inp=$('inp'),statusEl=$('status');
+var NB=' ';
+
+/* ---------- утиліти ---------- */
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function num(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,NB)}
+function usd(n){return (n<0?'−':'')+num(Math.abs(n))+NB+'$'}
+function km(n){return num(n)+NB+'км'}
+function norm(s){return String(s).toLowerCase().replace(/ё/g,'е').trim()}
+function scroll(){chat.scrollTop=chat.scrollHeight}
+function scrollEl(el){if(el.offsetHeight>chat.clientHeight-16)chat.scrollTop=el.offsetTop-8;else scroll()}
+var state,timers=[],busy=false,margin=2000;
+function later(fn,ms){var t=setTimeout(fn,ms);timers.push(t)}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+
+/* ---------- SVG-силуети (демо-зображення) ---------- */
+var uid=0;
+var BODY={
+ sedan:{d:'M16 96 L22 84 Q30 78 62 74 L98 50 Q106 44 122 44 L186 44 Q202 44 212 52 L232 72 Q262 74 274 82 L284 92 L284 100 L16 100 Z',w:'M104 52 L120 49 L148 49 L148 70 L88 70 Z M156 49 L184 49 Q194 49 200 56 L214 70 L156 70 Z',wx:[70,232],r:17,hl:[19,84,10,5],tl:[275,82,8,6],door:152},
+ cross:{d:'M14 96 L18 82 Q26 76 58 72 L84 44 Q92 36 108 36 L216 36 Q230 36 238 46 L258 72 Q280 74 286 84 L288 100 L14 100 Z',w:'M90 46 L106 42 L150 42 L150 70 L72 70 Z M158 42 L214 42 Q222 42 228 50 L242 70 L158 70 Z',wx:[68,234],r:18,hl:[16,84,10,5],tl:[279,84,8,6],door:154},
+ suv:{d:'M12 98 L14 80 Q22 74 52 70 L78 38 Q84 32 100 32 L226 32 Q240 32 246 42 L262 68 Q282 70 288 80 L290 102 L12 102 Z',w:'M84 42 L100 38 L148 38 L148 68 L66 68 Z M156 38 L224 38 Q232 38 237 46 L250 68 L156 68 Z',wx:[68,238],r:19,hl:[13,80,10,6],tl:[282,80,8,7],door:152}
+};
+function carSVG(kind,col){
+ var P=BODY[kind],g='g'+(++uid),cy=P.d.indexOf('L290 102')>0?102:100,o='';
+ o+='<svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="демо-зображення авто"><defs>'
+  +'<linearGradient id="'+g+'s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a45"/><stop offset="1" stop-color="#46427a"/></linearGradient>'
+  +'<linearGradient id="'+g+'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>'
+  +'<rect width="300" height="130" fill="url(#'+g+'s)"/>'
+  +'<g fill="#0e1830" opacity=".6"><rect x="6" y="52" width="34" height="62"/><rect x="44" y="70" width="26" height="44"/><rect x="236" y="48" width="30" height="66"/><rect x="270" y="64" width="26" height="50"/></g>'
+  +'<rect y="112" width="300" height="18" fill="#171d2e"/><ellipse cx="150" cy="119" rx="140" ry="6" fill="#000" opacity=".45"/>'
+  +'<path d="'+P.d+'" fill="'+col+'"/><path d="'+P.d+'" fill="url(#'+g+'b)"/>'
+  +'<path d="'+P.w+'" fill="#18222f"/><path d="'+P.w+'" fill="#fff" opacity=".07" transform="translate(6,-1)"/>'
+  +'<line x1="'+P.door+'" y1="46" x2="'+P.door+'" y2="96" stroke="#000" stroke-opacity=".3" stroke-width="1.5"/>'
+  +'<rect x="'+(P.door-14)+'" y="76" width="9" height="2.6" rx="1.3" fill="#000" opacity=".35"/>'
+  +'<rect x="'+P.hl[0]+'" y="'+P.hl[1]+'" width="'+P.hl[2]+'" height="'+P.hl[3]+'" rx="2" fill="#ffe9a8"/>'
+  +'<rect x="'+P.tl[0]+'" y="'+P.tl[1]+'" width="'+P.tl[2]+'" height="'+P.tl[3]+'" rx="2" fill="#ff4b4b"/>';
+ P.wx.forEach(function(x){
+  o+='<circle cx="'+x+'" cy="'+cy+'" r="'+(P.r+4)+'" fill="#0d121c"/><circle cx="'+x+'" cy="'+cy+'" r="'+P.r+'" fill="#10141b"/><circle cx="'+x+'" cy="'+cy+'" r="'+(P.r*.6)+'" fill="#b9c2d0" stroke="#7d8798" stroke-width="1.5"/>';
+  for(var k=0;k<5;k++){var a=k*72*Math.PI/180;o+='<line x1="'+x+'" y1="'+cy+'" x2="'+(x+Math.cos(a)*P.r*.58).toFixed(1)+'" y2="'+(cy+Math.sin(a)*P.r*.58).toFixed(1)+'" stroke="#6c7587" stroke-width="2"/>'}
+  o+='<circle cx="'+x+'" cy="'+cy+'" r="3" fill="#444c5c"/>';
+ });
+ return o+'</svg>';
+}
+function dashSVG(n){
+ var o='<svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="демо-зображення приборної панелі"><rect width="300" height="130" fill="#0a0d13"/><rect x="8" y="10" width="284" height="112" rx="16" fill="#12171f"/>';
+ [[82,66],[218,66]].forEach(function(c,i){
+  o+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="46" fill="#0b0f16" stroke="#2a3345" stroke-width="3"/><circle cx="'+c[0]+'" cy="'+c[1]+'" r="37" fill="none" stroke="#8fa3c2" stroke-width="6" stroke-dasharray="1.6 7.1" opacity=".8"/>'
+   +'<line x1="'+c[0]+'" y1="'+c[1]+'" x2="'+(c[0]+(i?-24:22))+'" y2="'+(c[1]-(i?22:24))+'" stroke="#ff7a45" stroke-width="2.5" stroke-linecap="round"/><circle cx="'+c[0]+'" cy="'+c[1]+'" r="4" fill="#ff7a45"/>';
+ });
+ o+='<rect x="120" y="48" width="60" height="38" rx="5" fill="#07140f" stroke="#1d3a2e"/><text x="150" y="68" text-anchor="middle" font-family="monospace" font-size="13.5" fill="#6dffb0" font-weight="bold">'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'')+'</text><text x="150" y="81" text-anchor="middle" font-family="monospace" font-size="8" fill="#3fbf80">ODO km</text>';
+ o+='<circle cx="140" cy="102" r="3" fill="#35c27a"/><circle cx="160" cy="102" r="3" fill="#f5b84a" opacity=".4"/></svg>';
+ return o;
+}
+function salonSVG(){
+ return '<svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="демо-зображення салону"><rect width="300" height="130" fill="#1b1816"/><rect y="96" width="300" height="34" fill="#100e0d"/>'
+ +'<rect x="30" y="16" width="86" height="92" rx="16" fill="#4d4036"/><rect x="48" y="4" width="50" height="24" rx="10" fill="#5a4a3e"/><ellipse cx="46" cy="70" rx="10" ry="18" fill="#6d5b4c" opacity=".7"/><path d="M40 40 H106 M40 62 H106 M40 84 H106" stroke="#2c241d" stroke-width="1.5" stroke-dasharray="3 3"/>'
+ +'<circle cx="214" cy="64" r="38" fill="none" stroke="#0a0908" stroke-width="10"/><circle cx="214" cy="64" r="38" fill="none" stroke="#2a2724" stroke-width="2"/><rect x="198" y="52" width="32" height="24" rx="8" fill="#0a0908"/><circle cx="214" cy="64" r="5" fill="#8a8f99"/></svg>';
+}
+function tile(svg){return '<div class="tile">'+svg+'<em>демо-фото</em></div>'}
+
+/* ---------- демо-авто (усе вигадане) ---------- */
+var CARS=[
+ {id:'oct',kind:'sedan',col:'#6f8fb8',name:'Skoda Octavia',lbl:'Седан · 2019',year:2019,km:112480,
+  eng:'1.6 дизель · автомат (DSG) · передній привід',liq:'fast',
+  liqWhy:'Двигун — ходовий дизель; привід передній, просто й недорого обслуговувати; автомат звичний покупцю; попит стабільно високий.',
+  factors:[['Двигун','1.6 дизель, економний'],['Привід','передній, дешевий у сервісі'],['Коробка','автомат, масовий вибір'],['Попит','високий, купують швидко']],
+  comps:[{t:'Skoda Octavia',y:2019,k:98000,p:15900},{t:'Skoda Octavia',y:2018,k:120000,p:14600},{t:'Skoda Octavia',y:2019,k:105000,p:15400}],
+  presets:[17500,15500,14000],bodyRes:'2 дрібні дефекти, перефарбувань немає',salonRes:'легке зношення, чисто',
+  obs:[{t:'Скол на передньому бампері зліва, біля фари',s:'w',pin:[30,88]},
+       {t:'Подряпина на задньому лівому крилі: по лаку, без деформації',s:'w',pin:[240,80]},
+       {t:'Салон: сидіння водія з легким потертям, без плям і пошкоджень',s:'ok',pin:null},
+       {t:'Диски R16 оригінальні, бордюрні сліди на двох',s:'w',pin:[70,100]},
+       {t:'Колір кузова рівномірний, слідів фарбування не видно',s:'ok',pin:[150,48]}]},
+ {id:'qas',kind:'cross',col:'#a9b3c0',name:'Nissan Qashqai',lbl:'Кросовер · 2016',year:2016,km:148200,
+  eng:'1.6 дизель · механіка · передній привід',liq:'mid',
+  liqWhy:'Модель популярна, але схожих пропозицій на ринку багато; механіка й передній привід звужують коло покупців, тож продається не миттєво.',
+  factors:[['Двигун','1.6 дизель, відомий, але вимогливий'],['Привід','передній, достатньо для міста'],['Коробка','механіка, вужча аудиторія'],['Попит','стабільний, багато конкурентів']],
+  comps:[{t:'Nissan Qashqai',y:2016,k:135000,p:12400},{t:'Nissan Qashqai',y:2016,k:162000,p:11300},{t:'Nissan Qashqai',y:2015,k:150000,p:11500}],
+  presets:[13500,11800,10000],bodyRes:'3 зауваження, є сліди фарбування',salonRes:'зношені руль і сидіння',
+  obs:[{t:'Права передня дверка, ймовірно, перефарбована: інший блиск і відтінок',s:'w',pin:[112,76]},
+       {t:'Подряпина на задньому бампері',s:'w',pin:[278,90]},
+       {t:'Салон: потертий руль і ручка КПП, сидіння водія просіло',s:'w',pin:null},
+       {t:'Диски R17 легкосплавні, не оригінальні, дрібні подряпини',s:'w',pin:[68,100]},
+       {t:'Початкова корозія на арці заднього колеса',s:'w',pin:[252,88]}]},
+ {id:'x5',kind:'suv',col:'#3a4352',name:'BMW X5',lbl:'Преміум-позашляховик · 2012',year:2012,km:214900,
+  eng:'3.0 дизель · автомат · повний привід (xDrive)',liq:'slow',
+  liqWhy:'Дорогий в обслуговуванні дизель і повний привід, великий пробіг і вік: ремонти коштують дорого, покупців на таке авто мало.',
+  factors:[['Двигун','3.0 дизель, дорогий сервіс'],['Привід','повний, дорогі ремонти'],['Коробка','автомат, ризик на великому пробігу'],['Попит','вузький, довго шукають']],
+  comps:[{t:'BMW X5',y:2012,k:198000,p:14800},{t:'BMW X5',y:2011,k:225000,p:12900},{t:'BMW X5',y:2013,k:187000,p:15600}],
+  presets:[17000,14500,12000],bodyRes:'4 зауваження, сліди фарбування',salonRes:'шкіра зношена',
+  obs:[{t:'Сліди фарбування на капоті та лівому передньому крилі',s:'w',pin:[62,68]},
+       {t:'Кілька сколів від щебеню на капоті',s:'w',pin:[28,84]},
+       {t:'Салон: шкіра водійського сидіння протерта, руль потертий',s:'w',pin:null},
+       {t:'Диски R19 з бордюрними слідами',s:'w',pin:[238,102]},
+       {t:'Задня частина сидить трохи нижче: менеджеру перевірити підвіску',s:'w',pin:[268,82]}]}
+];
+var LIQ={fast:['швидко йде','fast'],mid:['середньо','mid'],slow:['стоїть довго','slow']};
+function carById(id){return CARS.filter(function(c){return c.id===id})[0]}
+function thumb(c){return carSVG(c.kind,c.col)}
+
+/* ---------- розрахунок пропозиції ---------- */
+function calc(){
+ var d=state.d,c=d.car,sum=0;c.comps.forEach(function(x){sum+=x.p});
+ var market=Math.round(sum/c.comps.length/100)*100;
+ var k=c.liq==='slow'?1.5:1,m=Math.round(margin*k);
+ var raw=Math.max(0,market-m),offer=Math.min(raw,d.price);
+ return {market:market,k:k,margin:m,raw:raw,offer:offer,capped:d.price<raw,diff:d.price-market};
+}
+function marginLine(r,c){
+ return r.k>1?('маржа '+usd(margin)+' × 1,5 (рідка модель) = '+usd(r.margin)):('маржа дилера '+usd(r.margin));
+}
+function offerInner(){
+ var d=state.d,c=d.car,r=calc(),v;
+ if(r.diff>500)v='Ваша ціна вища за ринок приблизно на '+usd(r.diff)+'. За такої ціни авто, найімовірніше, довго шукатиме покупця.';
+ else if(r.diff<-500)v='Ваша ціна нижча за ринок приблизно на '+usd(-r.diff)+'.';
+ else v='Ваша ціна в межах ринку.';
+ return '<div class="of-h">💬 Відповідь дилера</div>'
+  +'<div class="of-t">Ваша ціна '+usd(d.price)+', ринок приблизно '+usd(r.market)+', ми готові забрати сьогодні за <b>'+usd(r.offer)+'</b>.</div>'
+  +'<div class="of-r"><span>Ваша ціна</span><b>'+usd(d.price)+'</b></div>'
+  +'<div class="of-r"><span>Ринок (середнє по 3 демо-оголошеннях)</span><b>≈ '+usd(r.market)+'</b></div>'
+  +'<div class="of-big"><small>Наша пропозиція<br>забираємо сьогодні</small><b>'+usd(r.offer)+'</b></div>'
+  +'<div class="of-calc">Розрахунок: ринок '+usd(r.market)+' − '+marginLine(r,c)+' = '+usd(r.raw)+(r.capped?'. Ваша ціна нижча, тому беремо за вашою.':'')+'</div>'
+  +'<div class="of-calc">'+v+'</div>'
+  +'<div class="of-note">⚠️ Це попередня оцінка за фото, точна — після огляду. Демо-цифри.</div>';
+}
+function leadInner(){
+ var d=state.d,c=d.car,r=calc(),L=LIQ[c.liq];
+ return '<div class="in"><div class="mgr-h"><b>📋 Картка для менеджера</b><em>нова заявка</em></div>'
+  +'<div class="mgr-car"><div class="th">'+thumb(c)+'</div><div><h3>'+esc(c.name)+', '+c.year+'</h3><p>Викуп за фото · демо-фото</p></div></div>'
+  +'<div class="mgr-pr"><div><small>Ціна власника</small><b>'+usd(d.price)+'</b></div><div><small>Ринок (сер.)</small><b>≈ '+usd(r.market)+'</b></div>'
+  +'<div class="hi"><small>Наша пропозиція<br>('+marginLine(r,c)+')</small><b>'+usd(r.offer)+'</b></div></div>'
+  +'<dl><dt>Модель</dt><dd>'+esc(c.name)+'</dd><dt>Рік</dt><dd>'+c.year+'</dd><dt>Пробіг</dt><dd>'+km(c.km)+' (з приборки)</dd><dt>Двигун</dt><dd>'+esc(c.eng)+'</dd>'
+  +'<dt>Ліквідність</dt><dd><span class="badge '+L[1]+'">'+L[0]+'</span></dd>'
+  +'<dt>Що видно по фото</dt><dd><ul>'+c.obs.map(function(o){return '<li class="'+(o.s==='ok'?'ok':'')+'">'+esc(o.t)+'</li>'}).join('')+'</ul></dd>'
+  +'<dt>Контакт</dt><dd><b>'+esc(d.name||'')+'</b>, '+esc(d.phone||'')+'</dd></dl>'
+  +'<div class="mgr-f"><b>Попередня оцінка, точна після огляду.</b> Джерело: Telegram-бот · демо-дані</div></div>';
+}
+function refresh(){
+ var s=state;
+ if(s&&s.offerEl){s.offerEl.innerHTML=offerInner();s.offerEl.classList.remove('flash');void s.offerEl.offsetWidth;s.offerEl.classList.add('flash')}
+ if(s&&s.leadEl){s.leadEl.innerHTML=leadInner()}
+ var n=$('mnote');
+ if(s&&s.d&&s.d.car&&s.d.price){
+  var r=calc(),c=s.d.car;
+  n.innerHTML='Поточне авто: <b>'+esc(c.name)+' '+c.year+'</b>, ліквідність «'+LIQ[c.liq][0]+'». '+(r.k>1?'Для рідкої моделі маржа автоматично ×1,5: '+usd(margin)+' × 1,5 = <b>'+usd(r.margin)+'</b>. ':'Маржа без коригування: <b>'+usd(r.margin)+'</b>. ')+'Пропозиція клієнту: <b>'+usd(r.offer)+'</b>.';
+ }else n.innerHTML='Пройдіть сценарій у чаті: пропозиція перерахується тут і в чаті. Для моделей, що довго стоять, маржа автоматично збільшується ×1,5.';
+}
+function setMargin(v,src){
+ v=Math.max(0,Math.min(8000,Math.round(+v||0)));margin=v;
+ if(src!=='r')$('mr').value=v;if(src!=='n')$('mn').value=v;
+ refresh();
+}
+$('mr').addEventListener('input',function(){setMargin(this.value,'r')});
+$('mn').addEventListener('input',function(){if(this.value!=='')setMargin(this.value,'n')});
+$('mn').addEventListener('change',function(){setMargin(this.value,'x')});
+
+/* ---------- чат ---------- */
+function addRow(cls,html,mini){
+ var r=document.createElement('div');r.className='row '+cls;
+ r.innerHTML=(cls==='bot'&&mini?'<div class="mini">АС</div>':'')+html;
+ chat.appendChild(r);scroll();return r;
+}
+function userMsg(t){addRow('me','<div class="bub">'+esc(t)+'</div>')}
+function setQuick(arr){
+ quick.innerHTML='';quick.classList.remove('pk');
+ if(arr&&arr.picker){setPicker();return}
+ (arr||[]).forEach(function(q){
+  var b=document.createElement('button');b.type='button';b.textContent=q;
+  b.addEventListener('click',function(){handle(q)});quick.appendChild(b);
+ });
+ scroll();
+}
+function setPicker(){
+ quick.classList.add('pk');
+ var h=document.createElement('div');h.className='pkh';h.textContent='📎 Оберіть демо-фото авто (замість завантаження):';quick.appendChild(h);
+ CARS.forEach(function(c){
+  var b=document.createElement('button');b.type='button';b.className='pbtn';b.setAttribute('data-car',c.id);
+  b.innerHTML='<div class="th">'+thumb(c)+'<em>демо-фото</em></div><b>'+esc(c.lbl.split(' · ')[0])+'</b><small>'+c.year+'</small>';
+  b.addEventListener('click',function(){pickPhoto(c.id)});quick.appendChild(b);
+ });
+ scroll();
+}
+function botSay(items,quickAfter,done){
+ busy=true;setQuick([]);var i=0;
+ (function next(){
+  if(i>=items.length){busy=false;statusEl.textContent='бот';setQuick(quickAfter);if(done)done();return}
+  var it=items[i++];
+  statusEl.textContent='друкує…';
+  var tp=addRow('bot','<div class="bub typing-b"><i></i><i></i><i></i></div>',true);
+  later(function(){
+   tp.remove();
+   if(it.async){statusEl.textContent=it.status||'аналізує…';it.async(function(){later(next,it.gap||250)});return}
+   var r;
+   if(it.card){r=addRow('bot',it.card,false);r.classList.add('crow');if(it.ref)state[it.ref]=r.firstElementChild;scrollEl(r)}
+   else addRow('bot','<div class="bub">'+it.html+'</div>',true);
+   if(it.after)it.after();
+   later(next,it.gap||150);
+  },it.ms||(450+Math.min(700,(it.html||'').length*6)));
+ })();
+}
+function T(html,ms){return {html:html,ms:ms}}
+
+function start(mode){
+ clearTimers();busy=false;
+ chat.innerHTML='';quick.innerHTML='';quick.classList.remove('pk');inp.value='';statusEl.textContent='бот';
+ state={mode:mode,step:'',d:{}};
+ $('tabBuy').classList.toggle('on',mode==='buy');$('tabSell').classList.toggle('on',mode==='sell');
+ refresh();
+ if(mode==='buy'){
+  state.step='budget';
+  botSay([T('Привіт! 👋 Я бот автосалону — допоможу підібрати авто.'),T('Який у вас орієнтовний бюджет? Оберіть або напишіть суму, наприклад <b>20000</b> (у $).')],['до 15 000 $','15–25 000 $','25–40 000 $','понад 40 000 $']);
+ }else{
+  state.step='photo';
+  botSay([T('Привіт! 👋 Це бот автосалону. Допоможу швидко оцінити ваше авто за фото.'),T('Скиньте <b>фото авто</b> і назвіть <b>свою ціну</b>. У демо фото обираються кнопками нижче 👇')],{picker:true});
+ }
+}
+
+/* ---------- розбір відповідей ---------- */
+function parseMoney(t){
+ var s=norm(t).replace(/\s/g,'').replace(/[$₴]/g,'');
+ var m=s.match(/^(?:до|біля|около|~|хочу)?(\d+(?:[.,]\d+)?)(к|k|тис\.?)?(?:usd|дол\w*)?$/);if(!m)return null;
+ var n=parseFloat(m[1].replace(',','.'));if(m[2])n*=1000;else if(n<200)n*=1000;
+ return n>0?n:null;
+}
+function parseBudget(t){
+ var s=norm(t);
+ if(/^до 15/.test(s))return 15000;
+ if(/^15[–-]25/.test(s))return 25000;
+ if(/^25[–-]40/.test(s))return 40000;
+ if(/^понад/.test(s))return 80000;
+ return parseMoney(t);
+}
+function parseType(t){
+ var s=norm(t);
+ if(/седан|sedan/.test(s))return 'седан';
+ if(/кросов|позашл|suv|crossover|джип/.test(s))return 'кросовер';
+ if(/пікап|пикап|pickup|пiкап/.test(s))return 'пікап';
+ if(/будь|будь-як|все одно|не важ|любий/.test(s))return 'будь-який';
+ return null;
+}
+function parsePhone(t){var d=String(t).replace(/\D/g,'');if(d.length<10||d.length>13)return null;
+ if(d.length===10&&d[0]==='0')d='38'+d;else if(d.length===11&&d.slice(0,2)==='80')d='3'+d;
+ return '+'+d}
+function again(msg,q){botSay([T(msg)],q)}
+function handle(text){
+ if(busy)return;
+ text=String(text==null?'':text).replace(/\s+/g,' ').trim();
+ if(!text)return;
+ userMsg(text);
+ if(/^\/?(start|почати|почати спочатку|спочатку|reset)$/i.test(text)){start(state.mode);return}
+ try{(state.mode==='buy'?stepBuy:stepSell)(text)}
+ catch(e){console.warn(e);again('Ой, щось пішло не так 🙈 Спробуйте ще раз або натисніть «Почати спочатку».')}
+}
+function askName(){state.step='name';return botSay([T('Чудово! Як до вас звертатись? Напишіть ім’я.')],[])}
+
+/* ---------- сценарій «Купити авто» (з першої версії) ---------- */
+var CATALOG=[
+ {id:1,make:'Skoda Octavia',type:'седан',year:2019,km:96000,eng:'1.6 дизель, автомат',price:14200},
+ {id:2,make:'Toyota Camry',type:'седан',year:2020,km:78000,eng:'2.5 бензин, автомат',price:21800},
+ {id:3,make:'BMW 5 Series',type:'седан',year:2018,km:121000,eng:'2.0 дизель, автомат',price:23500},
+ {id:4,make:'Hyundai Tucson',type:'кросовер',year:2021,km:54000,eng:'1.6 бензин, автомат',price:22900},
+ {id:5,make:'Kia Sportage',type:'кросовер',year:2019,km:88000,eng:'2.0 дизель, автомат',price:17400},
+ {id:6,make:'Volkswagen Tiguan',type:'кросовер',year:2022,km:41000,eng:'2.0 дизель, 4Motion',price:31500},
+ {id:7,make:'Ford Ranger',type:'пікап',year:2020,km:92000,eng:'2.0 дизель, автомат',price:27800},
+ {id:8,make:'Toyota Hilux',type:'пікап',year:2018,km:134000,eng:'2.4 дизель, механіка',price:23900},
+ {id:9,make:'Mitsubishi L200',type:'пікап',year:2017,km:152000,eng:'2.4 дизель, механіка',price:17900}
+];
+var TYPEQ=['седан','кросовер','пікап','будь-який'];
+function stepBuy(t){
+ var d=state.d;
+ switch(state.step){
+ case 'budget':{
+  var b=parseBudget(t);
+  if(!b||b<3000||b>1000000){return again('Не розібрав суму 🤔 Напишіть бюджет цифрами, наприклад <b>20000</b>, або оберіть кнопку.',['до 15 000 $','15–25 000 $','25–40 000 $','понад 40 000 $'])}
+  d.budget=b;state.step='type';
+  return botSay([T('Супер, бюджет до <b>'+usd(b)+'</b> 👍'),T('Який тип кузова цікавить?')],TYPEQ);
+ }
+ case 'type':{
+  var ty=parseType(t);
+  if(!ty)return again('Оберіть, будь ласка: седан, кросовер чи пікап 🚙',TYPEQ);
+  d.type=ty;state.step='pick';
+  var list=CATALOG.filter(function(c){return (ty==='будь-який'||c.type===ty)}).sort(function(a,b){return Math.abs(a.price-d.budget*.85)-Math.abs(b.price-d.budget*.85)});
+  var within=list.filter(function(c){return c.price<=d.budget*1.05});
+  var shown=(within.length?within:list).slice(0,3).sort(function(a,b){return a.price-b.price});
+  d.shown=shown;
+  var items=[T(within.length?'Ось що є під ваш запит 👇':'Точно в бюджет нічого немає, але ось найближчі варіанти 👇')];
+  shown.forEach(function(c){items.push({card:carCard(c),ms:500})});
+  items.push(T('Хочете подивитись наживо? Оберіть авто — запишу вас на огляд. <small>Демо-каталог: авто та ціни вигадані.</small>'));
+  return botSay(items,shown.map(function(c){return 'Огляд: '+c.make}).concat(['Інші варіанти']));
+ }
+ case 'pick':{
+  var s=norm(t),car=null;
+  d.shown.forEach(function(c){if(s.indexOf(norm(c.make))>=0||s.indexOf(norm(c.make.split(' ').pop()))>=0)car=c});
+  if(!car&&/^[1-3]$/.test(s))car=d.shown[+s-1];
+  if(!car&&/^(так|да|ок|записа|хочу|давай|огляд)/.test(s)&&d.shown.length===1)car=d.shown[0];
+  if(/інш|друг|ще/.test(s)&&!car){state.step='budget';return botSay([T('Без проблем, підберемо ще раз. Який бюджет?')],['до 15 000 $','15–25 000 $','25–40 000 $','понад 40 000 $'])}
+  if(!car)return again('Натисніть «Записатись» на картці або на кнопку внизу — оберемо авто для огляду 🙂',d.shown.map(function(c){return 'Огляд: '+c.make}));
+  d.car=car;state.step='name';
+  return botSay([T('Чудовий вибір: <b>'+esc(car.make)+' '+car.year+'</b> 👌'),T('Як до вас звертатись? Напишіть ім’я.')],[]);
+ }
+ case 'name':{
+  var nm=t.replace(/[^A-Za-zА-Яа-яІіЇїЄєҐґ'’\-\s]/g,'').trim();
+  if(nm.length<2)return again('Напишіть, будь ласка, ім’я літерами 🙂',[]);
+  d.name=nm.slice(0,40);state.step='phone';
+  return botSay([T('Приємно, <b>'+esc(d.name)+'</b>! Залиште номер телефону для зв’язку, наприклад <b>0671234567</b> 📱')],[]);
+ }
+ case 'phone':{
+  var ph=parsePhone(t);
+  if(!ph)return again('Схоже, номер неповний 🤔 Потрібно 10 цифр, наприклад <b>0671234567</b>.',[]);
+  d.phone=ph;state.step='done';
+  var lead=[['Тип заявки','Купівля авто · запис на огляд'],['Клієнт',d.name],['Телефон',d.phone],['Бюджет','до '+usd(d.budget)],['Кузов',d.type],['Обране авто',d.car.make+' '+d.car.year+' · '+usd(d.car.price)+' (демо)']];
+  return botSay([T('Дякую! ✅ Заявку прийнято. Менеджер зв’яжеться з вами найближчим часом, щоб узгодити час огляду.'),T('Ось як вашу заявку побачить менеджер 👇'),{card:leadCard(lead),ms:700}],['Почати спочатку']);
+ }
+ default:
+  if(/початок|спочатку|заново|ще/.test(norm(t)))return start('buy');
+  return again('Заявку вже передано менеджеру ✅ Натисніть «Почати спочатку», щоб пройти демо ще раз.',['Почати спочатку']);
+ }
+}
+function carCard(c){
+ return '<div class="car"><div class="pic"><span>🚘</span><span>демо-каталог</span></div><div class="bd"><h4>'+esc(c.make)+'</h4><div class="sp">📅 '+c.year+' · 🛣 '+km(c.km)+'<br>⚙️ '+esc(c.eng)+'<br>🚙 '+esc(c.type)+'</div><div class="pr">'+usd(c.price)+'</div><button type="button" onclick="window.__pick('+c.id+')">Записатись на огляд</button></div></div>';
+}
+window.__pick=function(id){
+ var c=CATALOG.filter(function(x){return x.id===id})[0];
+ if(c&&state&&state.mode==='buy'&&state.step==='pick')handle('Огляд: '+c.make);
+};
+function leadCard(rows){
+ return '<div class="lead"><h4>📋 Картка заявки <em>нова</em></h4><dl>'+rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join('')+'</dl><div class="src">Джерело: Telegram-бот · демо-дані</div></div>';
+}
+
+/* ---------- сценарій «Продати авто за фото» ---------- */
+function pickPhoto(id){
+ if(busy||state.mode!=='sell'||state.step!=='photo')return;
+ var c=carById(id);state.d.car=c;state.step='price';
+ addRow('me','<div class="bub ph3"><div class="tiles">'+tile(thumb(c))+tile(salonSVG())+tile(dashSVG(c.km))+'</div><div class="cap">📷 3 фото: кузов, салон, приборка</div></div>');
+ quick.innerHTML='';
+ botSay([T('Фото отримав 📸 Дякую!'),T('Тепер скажіть, <b>яку ціну</b> ви хочете за авто? Напишіть суму в $ або оберіть варіант.')],c.presets.map(function(p){return usd(p)}));
+}
+function analysisItem(c){
+ return {ms:600,status:'аналізує фото…',gap:300,async:function(done){
+  var steps=[['Читаю фото…','3 фото, якість достатня',500],['Визначаю модель і рік…',c.name+', '+c.year,600],['Бачу пробіг на приборці…',km(c.km),450],['Оцінюю стан кузова…',c.bodyRes,700],['Перевіряю салон…',c.salonRes,550],['Порівнюю з ринком…','знайдено 3 схожі оголошення',650]];
+  var row=addRow('bot','<div class="an"><div class="an-photo">'+thumb(c)+'<div class="scan"></div><span class="demo">демо-фото</span></div>'
+   +'<div class="an-h"><span>🔎 Аналіз фото</span><em>триває…</em></div><div class="bar"><i></i></div><ul class="steps"></ul></div>',false);
+  row.classList.add('crow');
+  var an=row.firstElementChild,ul=an.querySelector('.steps'),bar=an.querySelector('.bar i'),em=an.querySelector('em'),i=0;
+  (function step(){
+   if(i>=steps.length){
+    an.querySelector('.scan').classList.add('off');em.textContent='готово ✓';em.className='done';
+    var ph=an.querySelector('.an-photo'),n=0;
+    c.obs.forEach(function(o,k){if(!o.pin)return;n++;
+     var p=document.createElement('span');p.className='pin'+(o.s==='ok'?' ok':'');p.textContent=k+1;
+     p.style.left=(o.pin[0]/3)+'%';p.style.top=(o.pin[1]/1.3)+'%';p.style.animationDelay=(n*120)+'ms';ph.appendChild(p)});
+    scroll();later(done,500);return;
+   }
+   var s=steps[i],li=document.createElement('li');
+   li.innerHTML='<span class="ico"></span><span class="tx"><span class="t">'+esc(s[0])+'</span><span class="res">'+esc(s[1])+'</span></span>';
+   ul.appendChild(li);scroll();
+   later(function(){
+    var ic=li.querySelector('.ico');ic.className='ico ok';ic.textContent='✓';li.classList.add('fin');
+    i++;bar.style.width=Math.round(i/steps.length*100)+'%';step();
+   },s[2]);
+  })();
+ }};
+}
+function obsCard(c){
+ return '<div class="box"><h4>👁 Що видно на фото</h4><ul class="obs">'+c.obs.map(function(o,k){
+  return '<li style="animation-delay:'+(k*160)+'ms"><span class="n '+(o.s==='ok'?'ok':(o.pin?'':'in'))+'">'+(o.pin||o.s==='ok'?(k+1):'🛋')+'</span><span>'+esc(o.t)+'</span></li>'}).join('')+'</ul></div>';
+}
+function marketCard(c){
+ var r=calc(),d=state.d,all=c.comps.map(function(x){return x.p}).concat([d.price,r.market]);
+ var lo=Math.min.apply(null,all)-900,hi=Math.max.apply(null,all)+900,pos=function(v){return ((v-lo)/(hi-lo)*100).toFixed(1)+'%'};
+ var L=LIQ[c.liq];
+ return '<div class="box"><h4>📊 Ринок <span class="tagd">демо-оголошення</span></h4><div class="cmp">'
+  +c.comps.map(function(x,k){return '<div class="lst" style="animation-delay:'+(k*220)+'ms"><b>'+esc(x.t)+', '+x.y+'</b><span>🛣 '+km(x.k)+' · демо-оголошення</span><div class="p">'+usd(x.p)+'</div></div>'}).join('')+'</div>'
+  +'<div class="avg"><span>Середня ціна по 3 оголошеннях</span><b>≈ '+usd(r.market)+'</b></div>'
+  +'<div class="scale"><div class="tr"></div>'+c.comps.map(function(x){return '<i class="dt" style="left:'+pos(x.p)+'"></i>'}).join('')
+  +'<i class="mk" style="left:'+pos(r.market)+'"></i><span class="lb dn" style="left:'+pos(r.market)+'">ринок</span>'
+  +'<i class="mk ow" style="left:'+pos(d.price)+'"></i><span class="lb up" style="left:'+pos(d.price)+'">ваша ціна</span></div>'
+  +'<div class="lq"><div>Ліквідність моделі: <span class="badge '+L[1]+'">'+L[0]+'</span></div><p>'+esc(c.liqWhy)+'</p><div class="chips">'
+  +c.factors.map(function(f){return '<div><small>'+esc(f[0])+'</small>'+esc(f[1])+'</div>'}).join('')+'</div></div></div>';
+}
+function stepSell(t){
+ var d=state.d;
+ switch(state.step){
+ case 'photo':
+  return botSay([T('Для демо оберіть фото кнопкою нижче: тут воно замінює завантаження 📎')],{picker:true});
+ case 'price':{
+  var p=parseMoney(t);
+  if(!p||p<1000||p>500000)return again('Не розібрав суму 🤔 Напишіть ціну цифрами, наприклад <b>'+num(d.car.presets[1])+'</b>, або оберіть кнопку.',d.car.presets.map(function(x){return usd(x)}));
+  d.price=Math.round(p);state.step='offer';var c=d.car;refresh();
+  var r=calc();
+  return botSay([
+   T('Беру в роботу: <b>'+usd(d.price)+'</b>. Дивлюсь на фото… 🔍',600),
+   analysisItem(c),
+   {card:obsCard(c),ms:700},
+   T('Тепер подивлюсь, що зараз є на ринку по цій моделі 👇',700),
+   {card:marketCard(c),ms:900},
+   {card:'<div class="offer">'+offerInner()+'</div>',ms:1000,ref:'offerEl',after:refresh},
+   T('Маржу дилера можна змінити під телефоном: пропозиція перерахується одразу. Забираємо авто сьогодні — залишите контакт для менеджера?',900)
+  ],['Так, залишити контакт','Подумаю']);
+ }
+ case 'offer':{
+  var s=norm(t);
+  if(/^(ні|нет|подум|не зараз|пізніше)/.test(s)){state.step='done';return botSay([T('Без питань 🙌 Пропозиція залишається в чаті. Напишіть, коли будете готові.')],['Почати спочатку'])}
+  if(/так|да|контакт|залиши|ок|давай|хочу/.test(s))return askName();
+  return again('Залишите контакт для менеджера?',['Так, залишити контакт','Подумаю']);
+ }
+ case 'name':{
+  var nm=t.replace(/[^A-Za-zА-Яа-яІіЇїЄєҐґ'’\-\s]/g,'').trim();
+  if(nm.length<2)return again('Напишіть, будь ласка, ім’я літерами 🙂',[]);
+  d.name=nm.slice(0,40);state.step='phone';
+  return botSay([T('Приємно, <b>'+esc(d.name)+'</b>! Залиште номер телефону, наприклад <b>0671234567</b> 📱')],[]);
+ }
+ case 'phone':{
+  var ph=parsePhone(t);
+  if(!ph)return again('Схоже, номер неповний 🤔 Потрібно 10 цифр, наприклад <b>0671234567</b>.',[]);
+  d.phone=ph;state.step='done';
+  return botSay([T('Дякую! ✅ Заявку прийнято. Менеджер зв’яжеться з вами, щоб узгодити огляд.'),T('Менеджер отримає не переписку, а готову картку 👇'),{card:'<div class="mgr">'+leadInner()+'</div>',ms:900,ref:'leadEl',after:function(){state.leadEl=state.leadEl.firstElementChild?state.leadEl:state.leadEl}}],['Почати спочатку']);
+ }
+ default:
+  if(/початок|спочатку|заново|ще/.test(norm(t)))return start('sell');
+  return again('Заявку вже передано менеджеру ✅ Натисніть «Почати спочатку», щоб пройти демо ще раз.',['Почати спочатку']);
+ }
+}
+
+/* ---------- події ---------- */
+$('form').addEventListener('submit',function(ev){ev.preventDefault();var v=inp.value;if(busy||!v.trim())return;inp.value='';handle(v)});
+$('tabBuy').addEventListener('click',function(){start('buy')});
+$('tabSell').addEventListener('click',function(){start('sell')});
+$('tabReset').addEventListener('click',function(){start(state.mode)});
+start('sell');
+})();
+</script>
+</body>
+</html>
