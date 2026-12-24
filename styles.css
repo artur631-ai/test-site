@@ -518,10 +518,11 @@ main section[id] { scroll-margin-top: 12px; }
 .float-ava svg { width: 48px; height: 48px; border-radius: 14px; }
 .float-ava::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 14px; height: 14px; border-radius: 50%; background: var(--ok); border: 3px solid var(--gold); }
 @media (max-width: 560px) {
-  .float-tg { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); min-height: 52px; padding: 6px 16px 6px 6px; font-size: 16px; gap: 9px; }
-  .float-ava, .float-ava svg { width: 40px; height: 40px; flex-basis: 40px; }
+  .float-tg { right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); min-height: 44px; padding: 5px 13px 5px 5px; font-size: 14.5px; gap: 8px; }
+  .float-ava, .float-ava svg { width: 34px; height: 34px; flex-basis: 34px; }
+  .float-ava::after { width: 10px; height: 10px; border-width: 2px; right: -2px; bottom: -2px; }
   /* damit der schwebende Knopf den letzten Textblock nicht verdeckt */
-  body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 }
 
 /* ---------- Demo im Fenster ---------- */
@@ -683,4 +684,25 @@ main > section, .site-footer {
         rgba(232, 192, 106, 0) 8%, rgba(232, 192, 106, .05) 20%, rgba(232, 192, 106, 0) 36%),
       linear-gradient(160deg, var(--pt-ink-2) 0%, var(--pt-ink) 72%);
   }
+}
+
+/* ---------- Pulsierender Telegram-Knopf (24.12, Alina) ---------- */
+.float-tg::before {
+  content: ""; position: absolute; inset: 0; border-radius: 999px; pointer-events: none;
+  box-shadow: 0 0 0 0 rgba(232, 192, 106, .55);
+}
+.float-tg.show::before { animation: tg-pulse 2.6s cubic-bezier(.22, .61, .36, 1) infinite; }
+.float-tg.show::after {
+  content: ""; position: absolute; inset: 0; border-radius: 999px; pointer-events: none;
+  box-shadow: 0 0 0 0 rgba(232, 192, 106, .35);
+  animation: tg-pulse 2.6s cubic-bezier(.22, .61, .36, 1) infinite .9s;
+}
+.float-tg:hover::before, .float-tg:hover::after, .float-tg:focus-visible::before, .float-tg:focus-visible::after { animation-play-state: paused; }
+@keyframes tg-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(232, 192, 106, .5); }
+  70% { box-shadow: 0 0 0 26px rgba(232, 192, 106, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(232, 192, 106, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-tg.show::before, .float-tg.show::after { animation: none; }
 }
