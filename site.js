@@ -228,7 +228,7 @@ window.dataLayer = window.dataLayer || [];
   function build(){
     if(!pick.niche&&!pick.chan&&!pick.pain) return null;
     var t='Вітаю, Аліно! У мене '+(pick.niche||'бізнес')+'.';
-    if(pick.chan) t+=' Клієнти пишуть переважно в '+pick.chan+'.';
+    if(pick.chan) t+=' Клієнти звертаються переважно через '+pick.chan+'.';
     if(pick.pain) t+=' Головна проблема: '+pick.pain+'.';
     t+=' Підкажіть, що тут можна віддати ШІ. '+tag;
     return t;
