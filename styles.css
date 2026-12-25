@@ -706,3 +706,15 @@ main > section, .site-footer {
 @media (prefers-reduced-motion: reduce) {
   .float-tg.show::before, .float-tg.show::after { animation: none; }
 }
+
+/* ---------- Конструктор звернення у фінальному блоці (25.12, Alina) ---------- */
+.brief{max-width:760px;margin:22px auto 26px;padding:18px 18px 14px;border:1px solid rgba(232,192,106,.28);border-radius:18px;background:rgba(255,255,255,.03);text-align:left}
+.brief-t{margin:0 0 14px;font-size:15px;opacity:.78;text-align:center}
+.brief-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 10px}
+.brief-q{flex:0 0 150px;font-size:14px;opacity:.68}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{appearance:none;cursor:pointer;font:inherit;font-size:13.5px;line-height:1;padding:8px 13px;border-radius:999px;color:inherit;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);transition:background .18s,border-color .18s,color .18s}
+.chip:hover{background:rgba(232,192,106,.14);border-color:rgba(232,192,106,.45)}
+.chip[aria-pressed="true"]{background:#e8c06a;border-color:#e8c06a;color:#140F06;font-weight:600}
+.brief-prev{margin:12px 0 2px;padding:11px 13px;border-radius:12px;background:rgba(0,0,0,.28);font-size:14px;line-height:1.5;opacity:.9}
+@media (max-width:560px){.brief{padding:15px 13px 12px;border-radius:15px}.brief-q{flex:1 0 100%;margin-bottom:2px}.chip{font-size:13px;padding:7px 11px}}

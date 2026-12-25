@@ -212,3 +212,41 @@ window.dataLayer = window.dataLayer || [];
     if (v) return send('call_click', { cta_position: v.closest('.hero') ? 'hero' : 'page', page_lang: (document.documentElement.lang || '').slice(0, 2) });
   });
 })();
+
+/* Конструктор звернення: збирає текст і підставляє його в фінальну кнопку Telegram (25.12, Alina) */
+(function(){
+  var box=document.getElementById('brief');
+  if(!box) return;
+  var btn=document.querySelector('.final .cta-row a.btn-gold');
+  if(!btn) return;
+  var base=btn.getAttribute('href');
+  var prev=document.getElementById('brief-prev');
+  var pick={};
+  /* мітку беремо з уже готового href (там може бути UTM-добавка з блоку 2 вище) */
+  var tag='[nanoitstudio.com · UA]';
+  try{ var m=(new URL(btn.href).searchParams.get('text')||'').match(/\[[^\]]*\]\s*$/); if(m) tag=m[0].trim(); }catch(e){}
+  function build(){
+    if(!pick.niche&&!pick.chan&&!pick.pain) return null;
+    var t='Вітаю, Аліно! У мене '+(pick.niche||'бізнес')+'.';
+    if(pick.chan) t+=' Клієнти пишуть переважно в '+pick.chan+'.';
+    if(pick.pain) t+=' Головна проблема: '+pick.pain+'.';
+    t+=' Підкажіть, що тут можна віддати ШІ. '+tag;
+    return t;
+  }
+  box.addEventListener('click',function(e){
+    var c=e.target.closest('.chip'); if(!c) return;
+    var g=c.parentNode.getAttribute('data-g');
+    var on=c.getAttribute('aria-pressed')==='true';
+    Array.prototype.forEach.call(c.parentNode.querySelectorAll('.chip'),function(x){x.setAttribute('aria-pressed','false');});
+    if(on){ delete pick[g]; } else { c.setAttribute('aria-pressed','true'); pick[g]=c.getAttribute('data-v'); }
+    var t=build();
+    if(t){
+      btn.setAttribute('href','https://t.me/nanoit_alina?text='+encodeURIComponent(t));
+      prev.textContent='Повідомлення: '+t.replace(' '+tag,'');
+      prev.hidden=false;
+    } else {
+      btn.setAttribute('href',base);
+      prev.hidden=true;
+    }
+  });
+})();
