@@ -713,11 +713,39 @@ main > section, .site-footer {
 .brief-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 10px}
 .brief-q{flex:0 0 150px;font-size:14px;opacity:.68}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{appearance:none;cursor:pointer;font:inherit;font-size:13.5px;line-height:1;padding:8px 13px;border-radius:999px;color:inherit;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);transition:background .18s,border-color .18s,color .18s}
+.chip{appearance:none;cursor:pointer;font:inherit;font-size:13.5px;line-height:1;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;color:inherit;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);transition:background .18s,border-color .18s,color .18s}
 .chip:hover{background:rgba(232,192,106,.14);border-color:rgba(232,192,106,.45)}
 .chip[aria-pressed="true"]{background:#e8c06a;border-color:#e8c06a;color:#140F06;font-weight:600}
 .brief-prev{margin:12px 0 2px;padding:11px 13px;border-radius:12px;background:rgba(0,0,0,.28);font-size:14px;line-height:1.5;opacity:.9}
 @media (max-width:560px){.brief{padding:15px 13px 12px;border-radius:15px}.brief-q{flex:1 0 100%;margin-bottom:2px}.chip{font-size:13px;padding:7px 11px}}
 .brief-row .chips{flex:1 1 0;min-width:0}
-.brief .chip{min-height:44px;font-size:15px;padding:10px 15px}
-@media (max-width:560px){.brief .chip{font-size:14.5px;padding:9px 13px}}
+.brief .chip{font-size:15px}
+@media (max-width:560px){.brief .chip{font-size:14.5px}}
+
+/* ---------- Ваша участь: що потрібно / чого не просимо (27.12, Alina) ---------- */
+.ask-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
+.ask { display: flex; flex-direction: column; border-radius: var(--radius); padding: 26px; background: var(--card); border: 1px solid var(--line); }
+.ask h3 { margin: 0 0 18px; font-size: clamp(21px, 2.2vw, 26px); }
+.ask ol { margin: 0; padding: 0; list-style: none; counter-reset: ask; }
+.ask ol li { counter-increment: ask; position: relative; padding-left: 44px; margin: 15px 0; font-size: 17px; color: var(--muted); }
+.ask ol li::before { content: counter(ask); position: absolute; left: 0; top: -1px; width: 30px; height: 30px; border-radius: 50%; background: var(--gold-soft); border: 1px solid var(--line); color: var(--gold); font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+.ask li strong { display: block; color: var(--text); margin-bottom: 1px; }
+.ask-no ul { list-style: none; padding: 0; margin: 0 0 18px; }
+.ask-no ul li { position: relative; padding-left: 34px; margin: 13px 0; font-size: 17px; color: var(--muted); }
+.ask-no ul li::before, .ask-no ul li::after { content: ""; position: absolute; left: 3px; top: 12px; width: 16px; height: 2px; border-radius: 2px; background: var(--gold-mid); }
+.ask-no ul li::before { transform: rotate(45deg); }
+.ask-no ul li::after { transform: rotate(-45deg); }
+.ask-why { font-size: 16px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 15px; margin: auto 0 0; }
+@media (max-width: 860px) { .ask-grid { grid-template-columns: 1fr; gap: 14px; margin-top: 26px; } .ask { padding: 22px 18px; } }
+
+/* ---------- З чим це з'єднується (27.12, Alina) ---------- */
+.stack { margin-top: 40px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 26px; }
+.stack h3 { margin: 0 0 10px; font-size: clamp(21px, 2.2vw, 26px); }
+.stack > .note { margin: 0 0 24px; max-width: 780px; }
+.stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 24px; }
+.stack-col h4 { margin: 0 0 12px; font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-text); }
+.stack-col ul { list-style: none; margin: 0; padding: 0; }
+.stack-col li { position: relative; padding-left: 19px; margin: 8px 0; font-size: 17px; color: var(--muted); }
+.stack-col li::before { content: ""; position: absolute; left: 0; top: 11px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold-mid); }
+@media (max-width: 980px) { .stack-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .stack { padding: 22px 18px; } .stack-grid { gap: 20px 16px; } .stack-col li { font-size: 16px; } }
